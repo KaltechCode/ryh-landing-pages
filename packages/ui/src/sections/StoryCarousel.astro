@@ -17,9 +17,10 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
 ---
 
 <Section tone="canvas" id={id}>
-  <div data-select-root>
+  <div data-select-root class="no-reveal">
     <div
-      class="reveal-view flex flex-col mobile-landscape:flex-row md:flex-row items-end justify-between gap-4"
+      data-reveal
+      class="flex flex-col mobile-landscape:flex-row md:flex-row items-end justify-between gap-4"
     >
       <Heading eyebrow={eyebrow} title={title} />
       <div class="flex shrink-0 gap-2">
@@ -49,13 +50,13 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
     </div>
 
     <div class="mt-8 grid gap-7 xl:gap-10 xl:grid-cols-[1.7fr_1fr] md:mt-10">
-      <div aria-live="polite" class="reveal-view min-w-0">
+      <div aria-live="polite" data-reveal class="min-w-0">
         {
           stories.map((story, index) => (
             <article
               data-select-panel
               hidden={index !== 0}
-              class="story-panel band-dark grid h-full overflow-hidden rounded-card bg-navy-900 text-white shadow-card md:min-h-[clamp(18rem,25vw,30rem)] md:grid-cols-[0.8fr_1.2fr]"
+              class="band-dark grid h-full overflow-hidden rounded-card bg-navy-900 text-white shadow-card md:min-h-[clamp(18rem,25vw,30rem)] md:grid-cols-[0.8fr_1.2fr]"
             >
               <div class="relative aspect-[6/5] bg-linear-to-br from-navy-700 to-navy-800 md:aspect-auto">
                 {story.image && (
@@ -70,7 +71,7 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
                 )}
               </div>
               <div class="flex flex-col justify-center gap-4 p-6 md:p-8">
-                <ul class="story-reveal flex flex-wrap gap-2" style="--i: 0">
+                <ul class="flex flex-wrap gap-2">
                   {story.tags.map((tag, tagIndex) => (
                     <li>
                       <Chip
@@ -82,10 +83,10 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
                     </li>
                   ))}
                 </ul>
-                <blockquote class="story-reveal parah-big-text leading-snug" style="--i: 1">
+                <blockquote class="parah-big-text leading-snug">
                   &ldquo;{story.quote}&rdquo;
                 </blockquote>
-                <p class="story-reveal" style="--i: 2">
+                <p>
                   <span class="block desc-text font-semibold">
                     {story.name}
                     {story.place ? `, ${story.place}` : ''}
@@ -101,7 +102,7 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
       <ul class="mt-6 flex flex-col gap-2 md:mt-0 md:gap-5 xl:h-full">
         {
           stories.map((story, index) => (
-            <li class="reveal-view xl:flex-1">
+            <li data-reveal class="xl:flex-1">
               <button
                 type="button"
                 data-select-trigger
@@ -122,7 +123,7 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
       </ul>
     </div>
   </div>
-  <p class="reveal-view mt-6 desc-text text-faint">{footnote}</p>
+  <p data-reveal class="mt-6 desc-text text-faint">{footnote}</p>
 </Section>
 
 <script>

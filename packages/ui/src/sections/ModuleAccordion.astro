@@ -29,6 +29,9 @@ const {
   openIndex = 1,
 } = Astro.props;
 
+/** The live list, then an invisible copy that reserves the tallest state. */
+const lists = [{ live: true }, { live: false }];
+
 const phaseTones = {
   navy: 'bg-navy-900 text-white',
   orange: 'bg-action text-white',
@@ -76,38 +79,71 @@ const phaseTones = {
       </div>
     </div>
 
-    <div class="rounded-card bg-white/60 p-2 shadow-card md:p-3">
-      <ol class="flex flex-col gap-1">
+    <div>
+      {
+        /*
+        The card is as tall as its tallest state, so opening an item never moves what follows.
+        The live list shares one grid cell with an invisible sizer: the same rows, all closed,
+        followed by every module's detail stacked in one cell, so it is as tall as the closed
+        list plus the longest detail. The sizer is inert and hidden from assistive tech, and has
+        no `name`, so it never joins the live exclusive group.
+      */
+      }
+      <div class="grid rounded-card bg-white/60 shadow-card">
         {
-          modules.map((module, index) => (
-            <li>
-              <details
-                name="modules"
-                open={index === openIndex}
-                class="accordion-item group rounded-control transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-card"
-              >
-                <summary class="flex cursor-pointer items-center gap-3 rounded-control p-3 md:gap-4 md:p-4">
-                  <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-canvas text-xs font-bold text-navy-800 transition-colors duration-300 group-open:bg-action group-open:text-white">
-                    {module.number}
-                  </span>
-                  <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="parah-big-text font-bold text-navy-900">{module.title}</span>
-                    <span class="desc-text text-muted md:text-sm">{module.summary}</span>
-                  </span>
-                  <Icon
-                    name="chevron-down"
-                    class="text-faint transition-transform duration-300 group-open:rotate-180"
-                  />
-                </summary>
-                <p class="px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
-                  {module.detail}
-                </p>
-              </details>
-            </li>
+          lists.map((list) => (
+            <div
+              class:list={[
+                'col-start-1 row-start-1 p-2 md:p-3',
+                !list.live && 'pointer-events-none invisible',
+              ]}
+              aria-hidden={list.live ? undefined : 'true'}
+              inert={!list.live}
+            >
+              <ol class="flex flex-col gap-1">
+                {modules.map((module, index) => (
+                  <li>
+                    <details
+                      name={list.live ? 'modules' : undefined}
+                      open={list.live && index === openIndex}
+                      class="accordion-item group rounded-control transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-card"
+                    >
+                      <summary class="flex cursor-pointer items-center gap-3 rounded-control p-3 md:gap-4 md:p-4">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-canvas text-xs font-bold text-navy-800 transition-colors duration-300 group-open:bg-action group-open:text-white">
+                          {module.number}
+                        </span>
+                        <span class="flex min-w-0 flex-1 flex-col">
+                          <span class="parah-big-text font-bold text-navy-900">{module.title}</span>
+                          <span class="desc-text text-muted md:text-sm">{module.summary}</span>
+                        </span>
+                        <Icon
+                          name="chevron-down"
+                          class="text-faint transition-transform duration-300 group-open:rotate-180"
+                        />
+                      </summary>
+                      {list.live && (
+                        <p class="px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
+                          {module.detail}
+                        </p>
+                      )}
+                    </details>
+                  </li>
+                ))}
+              </ol>
+              {!list.live && (
+                <div class="grid">
+                  {modules.map((module) => (
+                    <p class="col-start-1 row-start-1 px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
+                      {module.detail}
+                    </p>
+                  ))}
+                </div>
+              )}
+              <p class="px-3 pt-3 pb-2 desc-text text-faint">{footnote}</p>
+            </div>
           ))
         }
-      </ol>
-      <p class="px-3 pt-3 pb-2 desc-text text-faint">{footnote}</p>
+      </div>
     </div>
   </div>
 </Section>

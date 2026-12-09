@@ -44,22 +44,37 @@ const placed = wheel.nodes.map((node, index) => {
 });
 ---
 
-<Section tone="canvas" spacing="tight" class="">
-  <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:h-[100vh - 70px]">
+<Section hero tone="canvas" spacing="tight" class="">
+  <div class="grid items-center gap-10 xl:grid-cols-2 lg:gap-12 xl:h-[100vh - 70px]">
     <div class="flex flex-col items-start gap-6">
       <Chip tone="white" class="shadow-card">{badge}</Chip>
-      <Heading as="h1" size="display" title={title} class="md:w-full!" />
-      <p class="max-w-xl parah-text leading-relaxed text-muted 400:my-3">{body}</p>
-      <ActionRow actions={actions} fallback={['primary', 'secondary']} />
-      <div class="flex flex-wrap gap-x-5 gap-y-2 parah-text font-medium text-muted 400:mt-3">
-        {
-          checks.map((check) => (
-            <li class="inline-flex items-center gap-1.5">
-              <Icon name="check" class="text-success" />
-              {check}
-            </li>
-          ))
-        }
+      <Heading
+        as="h1"
+        size="display"
+        title={title}
+        class="md:w-full! lg:w-[80%] text-left lg:text-center xl:text-left"
+      />
+      <p
+        class="max-w-xl parah-text leading-relaxed text-muted 400:my-3 lg:text-center lg:w-[80%] lg:max-w-none lg:mx-auto xl:text-left xl:mx-0 text-left"
+      >
+        {body}
+      </p>
+      <div class="flex flex-col gap-4 w-full items-center xl:items-start">
+        <ActionRow
+          actions={actions}
+          fallback={['primary', 'secondary']}
+          class="justify-start lg:justify-center xl:justify-start"
+        />
+        <div class="flex flex-wrap gap-x-5 gap-y-2 parah-text font-medium text-muted 400:mt-3">
+          {
+            checks.map((check) => (
+              <li class="inline-flex items-center gap-1.5">
+                <Icon name="check" class="text-success" />
+                {check}
+              </li>
+            ))
+          }
+        </div>
       </div>
     </div>
 

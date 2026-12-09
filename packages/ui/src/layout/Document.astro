@@ -38,6 +38,23 @@ const canonical = new URL(publicPath, siteUrl).toString();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <!--
+      Turns the scroll reveal on before the first paint, unless the visitor asked for reduced
+      motion. If the reveal script has not started after five seconds the page shows
+      everything rather than leave it hidden.
+    -->
+    <script is:inline>
+      (function () {
+        var html = document.documentElement;
+        var allowed = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+        html.dataset.motion = allowed ? 'on' : 'off';
+        if (allowed) {
+          setTimeout(function () {
+            if (!('motionReady' in html.dataset)) html.dataset.motion = 'off';
+          }, 5000);
+        }
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,5 +63,10 @@ const canonical = new URL(publicPath, siteUrl).toString();
       <slot />
     </main>
     <slot name="footer" />
+    <script>
+      import { initReveal } from '../lib/reveal';
+
+      initReveal();
+    </script>
   </body>
 </html>

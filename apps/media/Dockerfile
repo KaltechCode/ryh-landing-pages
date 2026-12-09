@@ -12,6 +12,13 @@ ARG PUBLIC_API_URL=http://localhost:8000
 ARG PUBLIC_SITE_URL=http://localhost:3011
 ENV PUBLIC_API_URL=$PUBLIC_API_URL
 ENV PUBLIC_SITE_URL=$PUBLIC_SITE_URL
+# Optional origins for links between the sites in a test environment. Empty means the default.
+ARG PUBLIC_COACHING_URL=
+ARG PUBLIC_CONSULTATION_URL=
+ARG PUBLIC_MEDIA_URL=
+ENV PUBLIC_COACHING_URL=$PUBLIC_COACHING_URL
+ENV PUBLIC_CONSULTATION_URL=$PUBLIC_CONSULTATION_URL
+ENV PUBLIC_MEDIA_URL=$PUBLIC_MEDIA_URL
 RUN pnpm install --frozen-lockfile --ignore-scripts
 RUN pnpm turbo run build --filter=@ryh/media...
 

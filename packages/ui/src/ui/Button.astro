@@ -19,7 +19,18 @@ const variants: Record<ButtonVariant, string> = {
 };
 ---
 
-<a href={href} class:list={['btn link-text!', variants[variant], className]}>
+<a href={href} class:list={['btn group link-text!', variants[variant], className]}>
   <slot />
-  {icon && <Icon name={icon} />}
+  {
+    icon && (
+      <Icon
+        name={icon}
+        class:list={
+          icon === 'arrow-right' && [
+            'transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none',
+          ]
+        }
+      />
+    )
+  }
 </a>

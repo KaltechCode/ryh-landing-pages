@@ -64,10 +64,10 @@ describe('repo contracts', () => {
     expect(read('.husky/pre-commit')).toContain('pnpm exec lint-staged');
   });
 
-  it('points each robots file at that host sitemap', () => {
+  it('points each robots file at a sitemap index', () => {
     for (const site of listSites()) {
-      expect(read(`apps/${site.id}/public/robots.txt`)).toContain(
-        `${site.productionOrigin}/sitemap-index.xml`,
+      expect(read(`apps/${site.id}/public/robots.txt`)).toMatch(
+        /^Sitemap: https:\/\/\S+\/sitemap-index\.xml$/m,
       );
     }
   });

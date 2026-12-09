@@ -5,11 +5,11 @@ gateway in the API repo (`Kaltech/project/reclaim`). Service ports stay private.
 
 Tooling follows the API: pnpm workspaces, Turborepo, Husky, commitlint, and GitHub Actions.
 
-| Site         | Package             | Local                 | Production                            | What it is                                              |
-| ------------ | ------------------- | --------------------- | ------------------------------------- | ------------------------------------------------------- |
-| Coaching     | `@ryh/coaching`     | http://localhost:3000 | https://www.reclaimyourhealth.com     | The 12-week Metabolic Reset. This origin is `APP_URL`.  |
-| Consultation | `@ryh/consultation` | http://localhost:3010 | https://consult.reclaimyourhealth.com | The 30-minute Fit Consultation with a licensed MD.      |
-| Media        | `@ryh/media`        | http://localhost:3011 | https://media.reclaimyourhealth.com   | Plain-English video, channels, and the $97 Masterclass. |
+| Site         | Package             | Local                 | Deployed origin variable  | What it is                                              |
+| ------------ | ------------------- | --------------------- | ------------------------- | ------------------------------------------------------- |
+| Coaching     | `@ryh/coaching`     | http://localhost:3000 | `PUBLIC_COACHING_URL`     | The 12-week Metabolic Reset. This origin is `APP_URL`.  |
+| Consultation | `@ryh/consultation` | http://localhost:3010 | `PUBLIC_CONSULTATION_URL` | The 30-minute Fit Consultation with a licensed MD.      |
+| Media        | `@ryh/media`        | http://localhost:3011 | `PUBLIC_MEDIA_URL`        | Plain-English video, channels, and the $97 Masterclass. |
 
 Identity emails open on the coaching host:
 
@@ -43,8 +43,19 @@ Shared packages are TypeScript and Astro source. Vite bundles them. They do not 
 | Components | `packages/ui/src`                 | Props in, markup out. Never imports content.                    |
 
 Content is a factory, `createHome(link)`. The page passes `createLinker(siteId, PUBLIC_SITE_URL)`.
-A same-site link stays relative. A sibling link uses `localhost:<port>` on a local build and the
-production host otherwise, so no page ever links to the wrong environment.
+A same-site link stays relative. A sibling link uses `localhost:<port>` on a local build. No
+deployed origin is written in the code. Set the origin of each landing at build time, for
+production, staging or test alike, and every sibling link follows:
+
+```text
+PUBLIC_COACHING_URL=https://www.example.com
+PUBLIC_CONSULTATION_URL=https://consult.example.com
+PUBLIC_MEDIA_URL=https://media.example.com
+```
+
+Set all three on all three builds, next to that build's own `PUBLIC_SITE_URL`. A deployed build
+that is missing one stops with a message naming the variable, and a value that is not a URL
+stops the build too. Logic: `packages/sites`.
 
 Headlines use two accent marks, parsed by `@ryh/ui/lib/rich`: `*serif italic*` and `{bold orange}`.
 
@@ -81,7 +92,10 @@ Build one image from the repo root. Pass the public URLs when the image is for a
 
 ```powershell
 docker build -f apps/coaching/Dockerfile -t ryh-coaching `
-  --build-arg PUBLIC_SITE_URL=https://www.reclaimyourhealth.com `
+  --build-arg PUBLIC_SITE_URL=https://www.example.com `
+  --build-arg PUBLIC_COACHING_URL=https://www.example.com `
+  --build-arg PUBLIC_CONSULTATION_URL=https://consult.example.com `
+  --build-arg PUBLIC_MEDIA_URL=https://media.example.com `
   --build-arg PUBLIC_API_URL=https://ryh-gateway.onrender.com .
 ```
 

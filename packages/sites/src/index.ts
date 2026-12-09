@@ -17,7 +17,6 @@ export const sites = {
     name: 'Reclaim Your Health',
     description:
       'A physician-led 12-week metabolic reset: find what is holding your weight in place, then change it with a doctor and a small group.',
-    productionOrigin: 'https://www.reclaimyourhealth.com',
     localOrigin: 'http://localhost:3000',
     port: 3000,
   },
@@ -28,7 +27,6 @@ export const sites = {
     name: 'Reclaim Your Health',
     description:
       'A 30-minute Fit Consultation with a licensed MD who looks for the cause of your weight, not just the number on the scale.',
-    productionOrigin: 'https://consult.reclaimyourhealth.com',
     localOrigin: 'http://localhost:3010',
     port: 3010,
   },
@@ -39,7 +37,6 @@ export const sites = {
     name: 'Reclaim Your Health',
     description:
       'Metabolic health in plain English: weekly videos from a doctor who will tell you what does not work.',
-    productionOrigin: 'https://media.reclaimyourhealth.com',
     localOrigin: 'http://localhost:3011',
     port: 3011,
   },
@@ -66,21 +63,87 @@ export function isLocalOrigin(origin: string): boolean {
   return LOCAL_HOSTS.has(new URL(origin).hostname);
 }
 
-/** Sibling links stay on localhost when this build is a local origin. */
-export function siblingOrigin(target: Site, currentSiteUrl: string): string {
-  return isLocalOrigin(currentSiteUrl) ? target.localOrigin : target.productionOrigin;
+/**
+ * Where a link to another landing points, set per site from the environment of the build.
+ * This is the only source of a deployed origin: nothing is hardcoded, so production, staging
+ * and test each point at their own hosts.
+ */
+export type OriginOverrides = Partial<Record<SiteId, string>>;
+
+type Env = Record<string, string | undefined>;
+
+/** `PUBLIC_COACHING_URL`, `PUBLIC_CONSULTATION_URL` and `PUBLIC_MEDIA_URL`. */
+export function overrideVariable(id: SiteId): string {
+  return `PUBLIC_${id.toUpperCase()}_URL`;
 }
 
-export function siteHref(target: Site, current: Site, currentSiteUrl: string, path = '/'): string {
+/**
+ * Reads the origin overrides from the environment of the build. A variable that is unset or
+ * empty is skipped. Anything after the host is dropped, so `https://x.onrender.com/` and
+ * `https://x.onrender.com` are the same. A value that is not a URL stops the build, because a
+ * typo here would otherwise ship broken links.
+ */
+export function originOverridesFromEnv(env: Env = buildEnv()): OriginOverrides {
+  const overrides: OriginOverrides = {};
+  for (const site of listSites()) {
+    const name = overrideVariable(site.id);
+    const value = env[name]?.trim();
+    if (!value) continue;
+    try {
+      overrides[site.id] = new URL(value).origin;
+    } catch {
+      throw new Error(`${name} must be a full URL such as https://example.com, got "${value}".`);
+    }
+  }
+  return overrides;
+}
+
+/** The environment the build runs in. Empty in a browser, where the linker is not used. */
+function buildEnv(): Env {
+  return (globalThis as { process?: { env?: Env } }).process?.env ?? {};
+}
+
+/**
+ * Sibling links use the origin from the environment when one is set. Otherwise they stay on
+ * localhost for a local build. A deployed build with no origin for a sibling stops with a clear
+ * message, because linking to a guessed host would ship broken links.
+ */
+export function siblingOrigin(
+  target: Site,
+  currentSiteUrl: string,
+  overrides: OriginOverrides = {},
+): string {
+  const override = overrides[target.id];
+  if (override) return override;
+  if (isLocalOrigin(currentSiteUrl)) return target.localOrigin;
+  throw new Error(
+    `Set ${overrideVariable(target.id)} to the origin of the ${target.label} site, for example https://example.com. The build for ${currentSiteUrl} links to it.`,
+  );
+}
+
+export function siteHref(
+  target: Site,
+  current: Site,
+  currentSiteUrl: string,
+  path = '/',
+  overrides: OriginOverrides = {},
+): string {
   const suffix = path.startsWith('/') ? path : `/${path}`;
   if (target.id === current.id) return suffix;
-  return `${siblingOrigin(target, currentSiteUrl)}${suffix}`;
+  return `${siblingOrigin(target, currentSiteUrl, overrides)}${suffix}`;
 }
 
-/** Content never hardcodes an origin. Pages build one linker and pass it to the content factories. */
-export function createLinker(current: SiteId, currentSiteUrl: string): Linker {
+/**
+ * Content never hardcodes an origin. Pages build one linker and pass it to the content factories.
+ * Without `overrides` it reads them from the build environment (see `originOverridesFromEnv`).
+ */
+export function createLinker(
+  current: SiteId,
+  currentSiteUrl: string,
+  overrides: OriginOverrides = originOverridesFromEnv(),
+): Linker {
   return (ref) => {
     if (typeof ref === 'string') return ref;
-    return siteHref(sites[ref.site], sites[current], currentSiteUrl, ref.path ?? '/');
+    return siteHref(sites[ref.site], sites[current], currentSiteUrl, ref.path ?? '/', overrides);
   };
 }

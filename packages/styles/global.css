@@ -158,7 +158,8 @@
     transition:
       background-color 150ms ease,
       color 150ms ease,
-      box-shadow 150ms ease;
+      box-shadow 150ms ease,
+      translate 150ms ease;
   }
 
   .btn-primary {
@@ -393,7 +394,7 @@
     font-size: clamp(1.5rem, 1rem + 0.9vw, 4rem);
   }
   @media (min-width: 2000px) {
-    font-size: clamp(1rem, 1rem + 0.9vw, 4rem);
+    font-size: clamp(1rem, 1.3rem + 0.9vw, 4rem);
   }
 }
 
@@ -629,65 +630,107 @@
 }
 
 /*
- * Story carousel motion. Everything here moves with `opacity`, `translate` and `scale`, so
- * nothing shifts the layout. A panel replays its entrance each time it is shown, because
- * `hidden` removes it from rendering and showing it starts the animation again. The fill mode
- * is `backwards`, not `both`, so once an entrance ends the element goes back to its normal
- * styles and hover effects still work.
+ * Page motion, taken from the Reclaim client site (ryh-client.onrender.com). Everything moves
+ * with `opacity`, `translate` and `scale` only, so nothing shifts the layout.
+ *
+ *   rise    0.8s   The first section, on load. Items follow one another 120ms apart.
+ *   reveal  0.6s   Every other block, as it scrolls into view (see `lib/reveal.ts`). Blocks
+ *                  that arrive together are staggered by 90ms, up to four steps.
+ *   swap    0.36s  A carousel or playlist panel each time it is shown.
+ *   fade    0.48s  A carousel image.
+ *
+ * The reveal only hides anything once `data-motion="on"` is set on `<html>`, which the page
+ * does for people who have not asked for reduced motion. Without that, or without script,
+ * everything is simply visible.
  */
 @layer components {
-  .story-panel {
-    animation: story-in 450ms ease-out backwards;
-  }
-
-  .story-reveal {
-    animation: story-in 500ms ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 80ms + 120ms);
-  }
-
-  .story-image {
-    animation: story-image-in 800ms ease-out backwards;
-  }
-
-  @keyframes story-in {
-    from {
-      opacity: 0;
-      translate: 0 14px;
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in > :first-child > :first-child > *,
+    .hero-in > * > :not(:first-child),
+    .hero-in > :not(:first-child) > * {
+      animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-  }
 
-  @keyframes story-image-in {
-    from {
-      opacity: 0.4;
-      scale: 1.07;
+    .hero-in > :first-child > :first-child > :nth-child(2) {
+      animation-delay: 120ms;
+    }
+
+    .hero-in > :first-child > :first-child > :nth-child(3) {
+      animation-delay: 240ms;
+    }
+
+    .hero-in > :first-child > :first-child > :nth-child(4) {
+      animation-delay: 360ms;
+    }
+
+    .hero-in > :first-child > :first-child > :nth-child(n + 5) {
+      animation-delay: 480ms;
+    }
+
+    .hero-in > * > :not(:first-child) {
+      animation-delay: 240ms;
+    }
+
+    .hero-in > :not(:first-child) > * {
+      animation-delay: 360ms;
+    }
+
+    [data-select-panel]:not([hidden]) {
+      animation: swap 0.36s ease-out both;
+    }
+
+    .story-image {
+      animation: fade 0.48s ease-out both;
+    }
+
+    .btn:hover {
+      translate: 0 -1px;
+    }
+
+    .btn:active {
+      translate: 0 0;
     }
   }
 
   /*
-   * Rises into place as it scrolls into view. Browsers without scroll-driven animation show
-   * it as normal, with no motion.
+   * What gets revealed: the direct children of a section (`reveal-children`), or the items of
+   * a list that is one of them, plus anything marked `data-reveal`. Add `no-reveal` to a child
+   * that has its own motion.
    */
-  @supports (animation-timeline: view()) {
-    .reveal-view {
-      animation: reveal-view linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+  [data-motion='on'] [data-reveal],
+  [data-motion='on'] .reveal-children > :not(.no-reveal, ul, ol),
+  [data-motion='on'] .reveal-children > :is(ul, ol) > li {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition:
+      opacity 0.6s ease-out var(--reveal-delay, 0s),
+      translate 0.6s ease-out var(--reveal-delay, 0s);
   }
 
-  @keyframes reveal-view {
+  [data-motion='on'] [data-reveal][data-shown],
+  [data-motion='on'] .reveal-children > [data-shown],
+  [data-motion='on'] .reveal-children > :is(ul, ol) > li[data-shown] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @keyframes rise {
     from {
       opacity: 0;
-      translate: 0 20px;
+      translate: 0 1.5rem;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .story-panel,
-    .story-reveal,
-    .story-image,
-    .reveal-view {
-      animation: none;
+  @keyframes swap {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
 }

@@ -11,6 +11,11 @@ interface Props {
   spacing?: 'default' | 'tight' | 'none';
   class?: string;
   containerClass?: string;
+  /**
+   * The first section of a page. Its content is already on screen, so instead of waiting for a
+   * scroll it fades in once the page loads. Every other section reveals as it scrolls into view.
+   */
+  hero?: boolean;
 }
 
 const {
@@ -21,6 +26,7 @@ const {
   spacing = 'default',
   class: className,
   containerClass,
+  hero = false,
 } = Astro.props;
 
 const tones = {
@@ -45,7 +51,7 @@ const spacings = {
   aria-labelledby={labelledby}
   class:list={[tones[tone], spacings[spacing], className]}
 >
-  <Container class={containerClass}>
+  <Container class:list={[hero ? 'hero-in' : 'reveal-children', containerClass]}>
     <slot />
   </Container>
 </section>

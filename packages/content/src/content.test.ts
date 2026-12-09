@@ -5,19 +5,25 @@ import { createFooter, createPricingTiers, createRoutes, stories } from './index
 const sites = listSites();
 
 describe('shared content', () => {
-  it('sends sibling links to localhost on a local build and to production otherwise', () => {
+  const deployed = {
+    coaching: 'https://coaching.example.com',
+    consultation: 'https://consult.example.com',
+    media: 'https://media.example.com',
+  };
+
+  it('sends sibling links to localhost on a local build and to the env origin otherwise', () => {
     const local = createRoutes(createLinker('coaching', 'http://localhost:3000'));
     expect(local.coaching).toBe('/');
     expect(local.media).toBe('http://localhost:3011/');
     expect(local.book).toBe('http://localhost:3010/#pricing');
 
-    const live = createRoutes(createLinker('coaching', 'https://www.reclaimyourhealth.com'));
-    expect(live.media).toBe('https://media.reclaimyourhealth.com/');
+    const live = createRoutes(createLinker('coaching', deployed.coaching, deployed));
+    expect(live.media).toBe('https://media.example.com/');
     expect(JSON.stringify(live)).not.toContain('localhost');
   });
 
   it.each(sites)('keeps same-site links relative on $id', (site) => {
-    const routes = createRoutes(createLinker(site.id, site.productionOrigin));
+    const routes = createRoutes(createLinker(site.id, deployed[site.id], deployed));
     expect(routes[site.id]).toBe('/');
   });
 
@@ -36,7 +42,7 @@ describe('shared content', () => {
     const text = JSON.stringify([createFooter(link), createPricingTiers(link)]);
     for (const site of sites) {
       expect(isLocalOrigin(site.localOrigin)).toBe(true);
-      expect(text).not.toContain(site.productionOrigin);
+      expect(text).not.toContain(deployed[site.id]);
     }
   });
 

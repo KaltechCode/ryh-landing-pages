@@ -19,7 +19,7 @@ interface Props {
 const { badge, title, body, cta, latestLabel, playlistTitle, videos } = Astro.props;
 ---
 
-<Section tone="navy" spacing="none" class="py-10 mobile-landscape:py-8 md:py-14 4k:py-20">
+<Section hero tone="navy" spacing="none" class="py-10 mobile-landscape:py-8 md:py-14 4k:py-20">
   <div class="grid gap-6 lg:grid-cols-[1.9fr_1fr] lg:items-end lg:gap-4">
     <div class="flex max-w-3xl min-w-0 flex-col items-start gap-5">
       <Chip tone="outline-dark">{badge}</Chip>

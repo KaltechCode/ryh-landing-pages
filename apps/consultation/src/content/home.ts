@@ -30,8 +30,8 @@ export function createShell(link: Linker): ShellContent {
     header: {
       tone: 'dark',
       nav: [
-        { label: 'The approach', href: '#approach' },
-        { label: 'Four pillars', href: '#pillars' },
+        { label: 'Approach', href: '#approach' },
+        { label: 'Pillars', href: '#pillars' },
         { label: 'Stories', href: '#stories' },
         { label: 'Pricing', href: '#pricing' },
         { label: 'Coaching', href: routes.coaching },
