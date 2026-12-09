@@ -1,0 +1,56 @@
+---
+import Section from '../layout/Section.astro';
+import ActionRow from '../ui/ActionRow.astro';
+import Heading from '../ui/Heading.astro';
+import type { Cta, LadderStep } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  steps: LadderStep[];
+  actions: Cta[];
+}
+
+const { id, eyebrow, title, steps, actions } = Astro.props;
+
+/** From md up the cards stand at different heights like a staircase. Phones stack them. */
+const heights = ['md:min-h-28', 'md:min-h-36', 'md:min-h-44', 'md:min-h-60', 'md:min-h-40'];
+---
+
+<Section tone="navy" id={id}>
+  <Heading eyebrow={eyebrow} title={title} tone="dark" align="center" />
+  <ol
+    class="mx-auto mt-10 grid w-full grid-cols-2 gap-7 md:mt-14 md:flex md:max-w-none md:items-end md:gap-4 md:*:flex-1"
+  >
+    {
+      steps.map((step, index) => (
+        <li
+          class:list={[
+            'flex flex-col justify-end gap-1 rounded-panel p-4 400:p-7 md:p-5',
+            step.featured
+              ? 'order-first col-span-2 bg-action text-white shadow-float md:order-none md:col-span-1'
+              : 'bg-navy-800 text-white',
+            heights[index],
+          ]}
+        >
+          {step.badge && (
+            <span class="mb-1 self-start rounded-full bg-white px-2 py-0.5 section-eyebrow font-bold text-action">
+              {step.badge}
+            </span>
+          )}
+          <span class="box-title font-extrabold  mt-4">{step.price}</span>
+          <span class="parah-text font-bold mt-4">{step.name}</span>
+          <span class:list={['parah-text mt-4', step.featured ? 'text-white/85' : 'text-gray-100']}>
+            {step.note}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <ActionRow
+    actions={actions}
+    fallback={['primary', 'light']}
+    class="mt-10 400:mt-16 justify-center"
+  />
+</Section>

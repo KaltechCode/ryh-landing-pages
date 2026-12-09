@@ -1,0 +1,28 @@
+---
+import { createLinker } from '@ryh/sites';
+import { PUBLIC_SITE_URL } from 'astro:env/client';
+import CtaBand from '@ryh/ui/sections/CtaBand.astro';
+import DoctorFeature from '@ryh/ui/sections/DoctorFeature.astro';
+import HeroWheel from '@ryh/ui/sections/HeroWheel.astro';
+import ModuleAccordion from '@ryh/ui/sections/ModuleAccordion.astro';
+import PricingTiers from '@ryh/ui/sections/PricingTiers.astro';
+import QuoteTopics from '@ryh/ui/sections/QuoteTopics.astro';
+import StepCards from '@ryh/ui/sections/StepCards.astro';
+import StoryCards from '@ryh/ui/sections/StoryCards.astro';
+import { createHome, createShell } from '../content/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const link = createLinker('coaching', PUBLIC_SITE_URL);
+const home = createHome(link);
+---
+
+<BaseLayout title={home.meta.title} description={home.meta.description} shell={createShell(link)}>
+  <HeroWheel {...home.hero} />
+  <QuoteTopics {...home.quote} />
+  <StepCards {...home.steps} />
+  <DoctorFeature {...home.doctor} />
+  <ModuleAccordion {...home.curriculum} />
+  <StoryCards {...home.stories} />
+  <PricingTiers {...home.pricing} />
+  <CtaBand {...home.closing} />
+</BaseLayout>

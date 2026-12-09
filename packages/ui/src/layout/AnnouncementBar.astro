@@ -1,0 +1,26 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Link } from '../types';
+
+interface Props {
+  text: string;
+  link: Link;
+}
+
+const { text, link } = Astro.props;
+---
+
+<div class="band-dark bg-navy-950 text-white">
+  <p
+    class="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-2 px-5 py-2 text-center text-xs font-medium 400:text-[0.8125rem]"
+  >
+    <span>{text}</span>
+    <a
+      href={link.href}
+      class="inline-flex items-center gap-1 font-bold text-action hover:underline"
+    >
+      {link.label}
+      <Icon name="arrow-right" />
+    </a>
+  </p>
+</div>

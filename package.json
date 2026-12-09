@@ -1,26 +1,49 @@
 {
-  "name": "next-reclaim",
-  "version": "0.1.0",
+  "name": "ryh-web",
+  "version": "0.0.0",
   "private": true,
+  "description": "Reclaim Your Health websites: three Astro landings, each with its own host, talking only to the Kong API gateway.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "preview": "turbo run preview",
+    "sync": "turbo run sync",
+    "lint": "pnpm sync && eslint . --max-warnings 0",
+    "typecheck": "turbo run typecheck && tsc -p tsconfig.json --noEmit",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sites:up": "docker compose -f infra/docker-compose.yml up -d --build --wait",
+    "sites:down": "docker compose -f infra/docker-compose.yml down --remove-orphans",
+    "sites:ps": "docker compose -f infra/docker-compose.yml ps",
+    "sites:logs": "docker compose -f infra/docker-compose.yml logs -f",
+    "prepare": "husky"
   },
-  "dependencies": {
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
+  "packageManager": "pnpm@10.34.9",
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.4"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,astro,css,json,md,yml,yaml}": "prettier --write"
   }
 }

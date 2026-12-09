@@ -1,0 +1,46 @@
+---
+import Section from '../layout/Section.astro';
+import Chip from '../ui/Chip.astro';
+import Rich from '../ui/Rich.astro';
+
+interface Props {
+  quote: string;
+  attribution: string;
+  topicsLabel: string;
+  topics: string[];
+  note: string;
+}
+
+const { quote, attribution, topicsLabel, topics, note } = Astro.props;
+---
+
+<Section tone="white" spacing="default" label="What the program covers">
+  <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <blockquote class="flex flex-col">
+      <p
+        class="section-title font-sdy! leading-snug mobile-landscape:w-[80%] font-[400] text-navy-900"
+      >
+        &ldquo;<Rich text={quote} />&rdquo;
+      </p>
+      <footer class="section-eyebrow text-muted mt-5">{attribution}</footer>
+    </blockquote>
+
+    <div class="flex flex-col mt-7">
+      <p class="parah-bold-text tracking-[0.16em] text-navy-900 uppercase">{topicsLabel}</p>
+      <ul class="flex flex-wrap gap-4 mt-5">
+        {
+          topics.map((topic) => (
+            <li
+              class="
+        parah-text
+        "
+            >
+              <Chip class="py-1.5 px-3">{topic}</Chip>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="section-eyebrow text-faint mt-5">{note}</p>
+    </div>
+  </div>
+</Section>

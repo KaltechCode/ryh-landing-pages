@@ -1,0 +1,23 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+import type { Link } from '../types';
+
+interface Props {
+  title: string;
+  body: string;
+  home: Link;
+}
+
+const { title, body, home } = Astro.props;
+---
+
+<Section tone="canvas" class="flex min-h-[60vh] items-center">
+  <div class="flex max-w-xl flex-col items-start gap-5">
+    <p class="text-sm font-bold tracking-[0.16em] text-action uppercase">404</p>
+    <Heading as="h1" title={title} />
+    <p class="text-base leading-relaxed text-muted">{body}</p>
+    <Button href={home.href} variant="dark">{home.label}</Button>
+  </div>
+</Section>

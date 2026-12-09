@@ -1,0 +1,23 @@
+---
+import { parseRich } from '../lib/rich';
+
+interface Props {
+  text: string;
+}
+
+const segments = parseRich(Astro.props.text);
+---
+
+{
+  segments.map((segment) =>
+    segment.kind === 'serif' ? (
+      <em class="font-sdy! tracking-normal mobile-landscape:section-title text-action italic">
+        {segment.text}
+      </em>
+    ) : segment.kind === 'orange' ? (
+      <span class="text-action">{segment.text}</span>
+    ) : (
+      segment.text
+    ),
+  )
+}

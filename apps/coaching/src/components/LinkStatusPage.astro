@@ -1,0 +1,33 @@
+---
+import Button from '@ryh/ui/ui/Button.astro';
+import Section from '@ryh/ui/layout/Section.astro';
+import Heading from '@ryh/ui/ui/Heading.astro';
+import type { LinkKind } from '../scripts/link-status';
+
+interface Props {
+  kind: LinkKind;
+  title: string;
+  idle: string;
+}
+
+const { kind, title, idle } = Astro.props;
+---
+
+<Section tone="canvas" class="min-h-[60vh]">
+  <div class="mx-auto flex max-w-xl flex-col items-start gap-5">
+    <Heading as="h1" title={title} />
+    <p data-link-status data-kind={kind} role="status" class="text-base leading-relaxed text-muted">
+      {idle}
+    </p>
+    <Button href="/" variant="dark">Back to the program</Button>
+  </div>
+</Section>
+
+<script>
+  import { linkStatus, type LinkKind } from '../scripts/link-status';
+
+  const target = document.querySelector<HTMLElement>('[data-link-status]');
+  if (target) {
+    target.textContent = linkStatus(window.location.search, target.dataset.kind as LinkKind);
+  }
+</script>

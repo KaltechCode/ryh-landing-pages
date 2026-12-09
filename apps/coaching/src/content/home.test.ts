@@ -1,0 +1,49 @@
+import { createLinker } from '@ryh/sites';
+import { stripRich } from '@ryh/ui/lib/rich';
+import { describe, expect, it } from 'vitest';
+import { createHome, createShell } from './home';
+
+const link = createLinker('coaching', 'http://localhost:3000');
+const home = createHome(link);
+
+describe('coaching content', () => {
+  it('lists thirteen modules numbered in order', () => {
+    expect(home.curriculum.modules).toHaveLength(13);
+    expect(home.curriculum.modules.map((module) => module.number)).toEqual(
+      Array.from({ length: 13 }, (_, index) => String(index).padStart(2, '0')),
+    );
+  });
+
+  it('opens the accordion on a module that exists', () => {
+    expect(home.curriculum.modules[1]).toBeDefined();
+  });
+
+  it('marks exactly one step as the highlighted one', () => {
+    expect(home.steps.steps.filter((step) => step.highlight)).toHaveLength(1);
+  });
+
+  it('points every header link at this page or a sibling host, never a dead end', () => {
+    const { header } = createShell(link);
+    for (const item of [...header.nav, header.signIn, header.cta]) {
+      expect(item.href).toMatch(/^(#|\/|http:\/\/localhost:30\d\d\/)/);
+    }
+  });
+
+  it('has an h1 that reads as a sentence once the accent marks are stripped', () => {
+    expect(stripRich(home.hero.title)).toBe(
+      'Your weight is not a willpower problem. Here is why it is stuck.',
+    );
+  });
+
+  it('names a section id for every in-page link', () => {
+    const ids = new Set(
+      [home.steps.id, home.doctor.id, home.curriculum.id, home.stories.id, home.pricing.id].map(
+        (id) => `#${id}`,
+      ),
+    );
+    const { header } = createShell(link);
+    for (const item of header.nav.filter((entry) => entry.href.startsWith('#'))) {
+      expect(ids.has(item.href)).toBe(true);
+    }
+  });
+});

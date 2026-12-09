@@ -1,0 +1,87 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { PricingTier } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  tiers: PricingTier[];
+  footnote: string;
+  tone?: 'canvas' | 'white';
+}
+
+const { id, eyebrow, title, tiers, footnote, tone = 'canvas' } = Astro.props;
+---
+
+<Section tone={tone} id={id}>
+  <div class="w-[90%] 400:w-[80%] mobile-landscape:w-[60%] lg:w-[40%]">
+    <p class="section-eyebrow font-bold text-action">{eyebrow}</p>
+    <h3 class="section-title font-bold">{title}</h3>
+  </div>
+  <ul
+    class="mx-auto mt-8 grid gap-4 md:mt-12 mobile-landscape:grid-cols-2 lg:gap-10 lg:max-w-none lg:grid-cols-2 lg:items-end 1200:grid-cols-3 1200:gap-7 2xl:gap-7"
+  >
+    {
+      tiers.map((tier) => (
+        <li
+          class:list={[
+            'relative flex flex-col gap-7 rounded-card p-6 lg:p-8 lg:py-16 xl:p-10  shadow-card  md:p-7 hover:shadow-2xl transition-all duration-300 md:p-10',
+            tier.featured ? 'band-dark bg-navy-900 text-white' : 'bg-white text-navy-900',
+          ]}
+        >
+          {tier.badge && (
+            <span class="w-max rounded-full bg-action px-4 py-1.5 section-eyebrow font-bold text-white">
+              {tier.badge}
+            </span>
+          )}
+          <h3 class="parah-big-text font-bold">{tier.name}</h3>
+          <p class="flex items-baseline gap-2">
+            <span class="section-title font-extrabold">{tier.price}</span>
+            <span class:list={['desc-text', tier.featured ? 'text-gray-100' : 'text-faint']}>
+              {tier.priceNote}
+            </span>
+          </p>
+          {tier.installment && (
+            <p class="-mt-2 desc-text font-semibold text-action">{tier.installment}</p>
+          )}
+          <p
+            class:list={[
+              'desc-text leading-relaxed',
+              tier.featured ? 'text-gray-100' : 'text-muted',
+            ]}
+          >
+            {tier.blurb}
+          </p>
+          <ul class="flex flex-col gap-2.5 ">
+            {tier.features.map((feature) => (
+              <li class="flex items-start gap-2 section-eyebrow font-pry font-normal">
+                <Icon
+                  name="check"
+                  class:list={['mt-0.5', tier.featured ? 'text-action' : 'text-success']}
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <Button
+            href={tier.cta.href}
+            variant={tier.featured ? 'primary' : 'secondary'}
+            icon={tier.cta.icon}
+            class="mt-auto w-full "
+          >
+            {tier.cta.label}
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+  <p
+    class="mx-auto mt-8 mobile-landscape:mt-10 max-w-2xl text-center desc-text leading-relaxed text-faint"
+  >
+    {footnote}
+  </p>
+</Section>

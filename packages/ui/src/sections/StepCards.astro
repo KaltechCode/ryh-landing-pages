@@ -1,0 +1,72 @@
+---
+import Section from '../layout/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { Step } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  note: string;
+  steps: Step[];
+}
+
+const { id, eyebrow, title, note, steps } = Astro.props;
+---
+
+<Section tone="canvas" id={id}>
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div class="w-[70%] xl:w-[50%]">
+      <em class="section-eyebrow font-bold text-action uppercase">{eyebrow}</em>
+      <h2 class="[&_h2]:max-w-xl w-[100%] section-title font-pry! fonnt-bold">{title}</h2>
+    </div>
+    <p class="max-w-xs xl:max-w-md parah-text leading-relaxed text-muted">{note}</p>
+  </div>
+  <ol
+    class="mt-8 grid auto-rows-fr mobile-landscape:grid-cols-2 gap-7 mobile-landscape:gap-7 md:mt-10 md:grid-cols-2 lg:grid-cols-3 big-mobile:grid-cols-2 big-mobile:mt-16 big-mobile:py-7 1200:gap-4 1200:mt-20"
+  >
+    {
+      steps.map((step) => (
+        <li
+          class:list={[
+            'flex flex-col gap-3 w-full self-stretch mobile-landscape:gap-7 rounded-card p-6 shadow-card 400:aspect-16/10 400:p-10 big-mobile:aspect-16/10 big-mobile:p-10 xl:aspect-16/11',
+            step.highlight ? 'band-dark bg-navy-900 text-white' : 'bg-white text-navy-900',
+          ]}
+        >
+          <div class="flex items-start justify-between">
+            <span
+              class:list={[
+                'section-title font-extrabold',
+                step.highlight ? 'text-action' : 'text-navy-900/15',
+              ]}
+            >
+              {step.number}
+            </span>
+            {step.badge && (
+              <span class="rounded-full bg-action px-3 pt-1 pb-2 font-sdy! h-max section-eyebrow font-bold text-white">
+                {step.badge}
+              </span>
+            )}
+          </div>
+          <h3 class="box-title mt-4">{step.title}</h3>
+          <p
+            class:list={[
+              'parah-text leading-relaxed mt-4',
+              step.highlight ? 'text-gray-100' : 'text-muted',
+            ]}
+          >
+            {step.body}
+          </p>
+          <a
+            href={step.link.href}
+            class="mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold text-action hover:underline"
+          >
+            {step.link.label}
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

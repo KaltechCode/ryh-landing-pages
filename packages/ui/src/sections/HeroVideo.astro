@@ -1,0 +1,104 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import VideoThumb from '../ui/VideoThumb.astro';
+import type { Link, Video } from '../types';
+
+interface Props {
+  badge: string;
+  title: string;
+  body: string;
+  cta: Link;
+  latestLabel: string;
+  playlistTitle: string;
+  videos: Video[];
+}
+
+const { badge, title, body, cta, latestLabel, playlistTitle, videos } = Astro.props;
+---
+
+<Section tone="navy" spacing="none" class="py-10 mobile-landscape:py-8 md:py-14 4k:py-20">
+  <div class="grid gap-6 lg:grid-cols-[1.9fr_1fr] lg:items-end lg:gap-4">
+    <div class="flex max-w-3xl min-w-0 flex-col items-start gap-5">
+      <Chip tone="outline-dark">{badge}</Chip>
+      <Heading as="h1" size="" tone="dark" title={title} />
+    </div>
+    <div class="flex min-w-0 flex-col items-start gap-6 lg:px-5">
+      <p class="parah-text leading-relaxed text-gray-100">{body}</p>
+      <Button href={cta.href} icon="arrow-right" class="ml-auto">{cta.label}</Button>
+    </div>
+  </div>
+
+  <div data-select-root class="mt-10 grid gap-4 md:mt-12 lg:grid-cols-[1.9fr_1fr] xl:pt-16">
+    <div aria-live="polite" class="overflow-hidden rounded-panel shadow-float">
+      {
+        videos.map((video, index) => (
+          <article data-select-panel hidden={index !== 0}>
+            <div class="relative">
+              <VideoThumb
+                lines={video.thumb.lines}
+                accentLine={video.thumb.accentLine}
+                textClass="box-title mobile-landscape:section-title md:section-title 2xl:hero-text"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-action px-3 py-1 text-xs font-medium text-white">
+                {index === 0 ? latestLabel : video.topic}
+              </span>
+              {video.url && (
+                <a
+                  href={video.url}
+                  aria-label={`Watch: ${video.title}`}
+                  class="absolute inset-0  parah-text"
+                />
+              )}
+            </div>
+            <div class="flex flex-col gap-1 p-4 md:p-5">
+              <h2 class="text-base font-bold md:text-xl">{video.title}</h2>
+              <p class="text-xs text-gray-100">
+                {video.duration} &middot; {video.topic}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-5 rounded-panel bg-navy-800/60 p-4 ring-1 ring-white/10 md:p-5">
+      <h2 class="box-title font-bold">{playlistTitle}</h2>
+      <div class="-mx-2 flex flex-col gap-2">
+        {
+          videos.slice(0, 3).map((video, index) => (
+            <div>
+              <a
+                href={video.url}
+                class="flex w-full items-center gap-3 rounded-control p-2 text-left ring-1 ring-transparent hover:bg-white/5 aria-[current=true]:bg-white/10 aria-[current=true]:ring-action"
+              >
+                <span class="block w-[42%] max-w-48 shrink-0 overflow-hidden rounded-control md:max-w-60 lg:w-[45%] lg:max-w-none">
+                  <VideoThumb
+                    lines={video.thumb.lines}
+                    accentLine={video.thumb.accentLine}
+                    play={false}
+                    textClass="text-[10px] md:desc-text md:font-bold ipad-landscape:text-[9px] lg:text-[10px]"
+                  />
+                </span>
+                <span class="min-w-0">
+                  <span class="line-clamp-2 block parah-text ipad-landscape:section-eyebrow font-pry  leading-snug font-semibold">
+                    {video.title}
+                  </span>
+                  <span class="mt-0.5 block desc-text text-gray-100">{video.duration}</span>
+                </span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { initSelector } from '../lib/select';
+
+  document.querySelectorAll<HTMLElement>('[data-select-root]').forEach(initSelector);
+</script>

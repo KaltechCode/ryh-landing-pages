@@ -1,0 +1,96 @@
+---
+import Section from '../layout/Section.astro';
+import Heading from '../ui/Heading.astro';
+import VideoThumb from '../ui/VideoThumb.astro';
+import type { Video } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  videos: Video[];
+  filters: { value: string; label: string }[];
+  filterLabel: string;
+}
+
+const { id, eyebrow, title, videos, filters, filterLabel } = Astro.props;
+---
+
+<Section tone="white" id={id}>
+  <div data-filter-root>
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <Heading eyebrow={eyebrow} title={title} />
+      <ul aria-label={filterLabel} class="flex flex-wrap gap-2">
+        {
+          filters.map((filter, index) => (
+            <li>
+              <button
+                type="button"
+                data-filter={filter.value}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class="inline-flex min-h-10 items-center rounded-full bg-canvas px-4 text-sm font-semibold text-navy-900 ring-1 ring-line aria-pressed:bg-navy-900 aria-pressed:text-white aria-pressed:ring-navy-900"
+              >
+                {filter.label}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ul class="mt-8 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 md:mt-10">
+      {
+        videos.map((video) => {
+          const Tag = video.url ? 'a' : 'div';
+          return (
+            <li data-topic={video.topic}>
+              <Tag href={video.url} class="group flex flex-col gap-3">
+                <VideoThumb
+                  lines={video.thumb.lines}
+                  accentLine={video.thumb.accentLine}
+                  class="rounded-panel"
+                  textClass="text-sm md:box-title"
+                />
+                <span>
+                  <span class="block parah-text leading-snug font-bold text-navy-900 group-hover:text-action">
+                    {video.title}
+                  </span>
+                  <span class="mt-1 block section-eyebrow text-muted">
+                    {video.duration} &middot; {video.topic}
+                  </span>
+                </span>
+              </Tag>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p data-filter-empty hidden class="mt-8 text-sm text-muted">No episodes in this topic yet.</p>
+  </div>
+</Section>
+
+<script>
+  import { matchesFilter } from '../lib/select';
+
+  document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-topic]'));
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        buttons.forEach((other) => {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+        let visible = 0;
+        items.forEach((item) => {
+          const show = matchesFilter(item.dataset.topic ?? '', filter);
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (empty) empty.hidden = visible > 0;
+      });
+    });
+  });
+</script>

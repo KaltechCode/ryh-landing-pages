@@ -1,0 +1,38 @@
+name: ryh-web
+
+services:
+  coaching:
+    build:
+      context: ..
+      dockerfile: apps/coaching/Dockerfile
+    ports:
+      - '3000:8080'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  consultation:
+    build:
+      context: ..
+      dockerfile: apps/consultation/Dockerfile
+    ports:
+      - '3010:8080'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  media:
+    build:
+      context: ..
+      dockerfile: apps/media/Dockerfile
+    ports:
+      - '3011:8080'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5

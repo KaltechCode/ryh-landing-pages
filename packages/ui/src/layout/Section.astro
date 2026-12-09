@@ -1,0 +1,51 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  tone?: 'canvas' | 'white' | 'navy' | 'navy-800' | 'orange';
+  id?: string;
+  /** Names the section for screen readers when it has no visible heading id. */
+  label?: string;
+  labelledby?: string;
+  /** `none` lets a section such as a stat strip set its own spacing. */
+  spacing?: 'default' | 'tight' | 'none';
+  class?: string;
+  containerClass?: string;
+}
+
+const {
+  tone = 'canvas',
+  id,
+  label,
+  labelledby,
+  spacing = 'default',
+  class: className,
+  containerClass,
+} = Astro.props;
+
+const tones = {
+  canvas: 'bg-canvas text-ink',
+  white: 'bg-white text-ink',
+  navy: 'band-dark bg-navy-900 text-white',
+  'navy-800': 'band-dark bg-navy-800 text-white',
+  orange: 'band-dark bg-action text-white',
+} as const;
+
+const spacings = {
+  // Phones in landscape are short, so vertical room is trimmed there.
+  default: 'py-14 mobile-landscape:py-16 md:py-20 xl:py-40 4k:py-28',
+  tight: 'py-14 mobile-landscape:py-16 md:py-20 4k:py-28',
+  none: '',
+} as const;
+---
+
+<section
+  id={id}
+  aria-label={label}
+  aria-labelledby={labelledby}
+  class:list={[tones[tone], spacings[spacing], className]}
+>
+  <Container class={containerClass}>
+    <slot />
+  </Container>
+</section>

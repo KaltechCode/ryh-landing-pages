@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** `light` is for dark backgrounds, `dark` for light ones. */
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+
+const { variant = 'dark', class: className } = Astro.props;
+const source = variant === 'light' ? '/images/logo-light.png' : '/images/logo-dark.png';
+const size = variant === 'light' ? { width: 3514, height: 882 } : { width: 3984, height: 1000 };
+---
+
+<img
+  src={source}
+  width={size.width}
+  height={size.height}
+  alt="Reclaim Your Health"
+  class:list={['h-8 w-auto 400:h-9', className]}
+/>

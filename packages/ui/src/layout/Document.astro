@@ -1,0 +1,50 @@
+---
+import { sites, type SiteId } from '@ryh/sites';
+import { stripRich } from '../lib/rich';
+
+interface Props {
+  siteId: SiteId;
+  title: string;
+  description: string;
+  /** Absolute origin of this build. Used for the canonical link. */
+  siteUrl: string;
+  /** For pages that carry a one-time token. Search engines should skip them. */
+  noindex?: boolean;
+}
+
+const { siteId, title, description, siteUrl, noindex = false } = Astro.props;
+const site = sites[siteId];
+const plainTitle = stripRich(title);
+const fullTitle = plainTitle.includes(site.name) ? plainTitle : `${plainTitle} | ${site.name}`;
+// Pages build as files (`/auth/sign-in-link.html`) but nginx serves them without the extension.
+const publicPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+const canonical = new URL(publicPath, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#231F40" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

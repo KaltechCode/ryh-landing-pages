@@ -1,0 +1,54 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Rich from './Rich.astro';
+import type { Tone } from '../types';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  as?: 'h1' | 'h2';
+  size?: 'section' | 'display';
+  align?: 'left' | 'center';
+  tone?: Tone;
+  class?: string;
+}
+
+const {
+  title,
+  eyebrow,
+  description,
+  as: Tag = 'h2',
+  size = 'section',
+  align = 'left',
+  tone = 'light',
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={['flex flex-col gap-3', align === 'center' && 'items-center text-center ', className]}
+>
+  {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+  <Tag
+    class:list={[
+      'font-bold text-balance',
+      size === 'display' ? 'hero-text' : 'section-title',
+      tone === 'dark' ? 'text-white' : 'text-navy-900',
+    ]}
+  >
+    <Rich text={title} />
+  </Tag>
+  {
+    description && (
+      <p
+        class:list={[
+          'max-w-2xl parah-text leading-relaxed',
+          tone === 'dark' ? 'text-gray-100' : 'text-muted',
+        ]}
+      >
+        {description}
+      </p>
+    )
+  }
+</div>

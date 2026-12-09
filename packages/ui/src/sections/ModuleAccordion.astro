@@ -1,0 +1,113 @@
+---
+import Section from '../layout/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { CourseModule } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  phases: { label: string; tone: 'navy' | 'orange' | 'green' }[];
+  included: { title: string; items: string[] };
+  modules: CourseModule[];
+  footnote: string;
+  /** Which module opens first. */
+  openIndex?: number;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  body,
+  phases,
+  included,
+  modules,
+  footnote,
+  openIndex = 1,
+} = Astro.props;
+
+const phaseTones = {
+  navy: 'bg-navy-900 text-white',
+  orange: 'bg-action text-white',
+  green: 'bg-success text-white',
+} as const;
+---
+
+<Section tone="canvas" id={id}>
+  <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 xl:gap-[7%]">
+    <div class="flex flex-col items-start gap-5">
+      <div class="mobile-landscape:w-[83%] md:w-[70%]">
+        <Heading eyebrow={eyebrow} title={title} />
+      </div>
+
+      <p class="leading-relaxed text-muted parah-text mobile-landscape:max-w-[80%]">{body}</p>
+      <ul class="flex flex-wrap gap-5 mt-5">
+        {
+          phases.map((phase) => (
+            <li>
+              <span
+                class:list={[
+                  'inline-flex rounded-full px-3 pt-1 pb-1.5 section-eyebrow font-bold',
+                  phaseTones[phase.tone],
+                ]}
+              >
+                {phase.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="w-full rounded-card bg-white p-5 shadow-card">
+        <h3 class="parah-big-text font-bold text-navy-900">{included.title}</h3>
+        <ul class="mt-7 flex flex-col gap-3 parah-text text-muted">
+          {
+            included.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="mt-0.5 text-action" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="rounded-card bg-white/60 p-2 shadow-card md:p-3">
+      <ol class="flex flex-col gap-1">
+        {
+          modules.map((module, index) => (
+            <li>
+              <details
+                name="modules"
+                open={index === openIndex}
+                class="accordion-item group rounded-control transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-card"
+              >
+                <summary class="flex cursor-pointer items-center gap-3 rounded-control p-3 md:gap-4 md:p-4">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-canvas text-xs font-bold text-navy-800 transition-colors duration-300 group-open:bg-action group-open:text-white">
+                    {module.number}
+                  </span>
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="parah-big-text font-bold text-navy-900">{module.title}</span>
+                    <span class="desc-text text-muted md:text-sm">{module.summary}</span>
+                  </span>
+                  <Icon
+                    name="chevron-down"
+                    class="text-faint transition-transform duration-300 group-open:rotate-180"
+                  />
+                </summary>
+                <p class="px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
+                  {module.detail}
+                </p>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="px-3 pt-3 pb-2 desc-text text-faint">{footnote}</p>
+    </div>
+  </div>
+</Section>

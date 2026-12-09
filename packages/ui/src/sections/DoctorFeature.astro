@@ -1,0 +1,105 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+import type { Link, TimelinePoint } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  portrait: { src: string; alt: string };
+  tag: { value: string; label: string };
+  caption: { name: string; role: string };
+  timeline: TimelinePoint[];
+  cta: Link;
+  note: string;
+}
+
+const { id, eyebrow, title, body, portrait, tag, caption, timeline, cta, note } = Astro.props;
+---
+
+<Section tone="white" id={id}>
+  <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:gap-[7%]">
+    <div class="relative mx-auto w-full max-w-sm pb-6 md:max-w-md lg:max-w-none">
+      <div class="aspect-4/5 overflow-hidden rounded-panel bg-portrait shadow-card">
+        <img
+          src={portrait.src}
+          alt={portrait.alt}
+          width="508"
+          height="603"
+          loading="lazy"
+          class="size-full object-cover object-top"
+        />
+      </div>
+      <div
+        class="absolute top-4 -left-2 rounded-control bg-action px-3 py-2 text-white shadow-float md:-left-4"
+      >
+        <p class="parah-text leading-none font-extrabold">{tag.value}</p>
+        <p class="section-eyebrow font-semibold">{tag.label}</p>
+      </div>
+      <div
+        class="band-dark absolute right-2 bottom-0 rounded-card bg-navy-900 px-4 py-3 text-white shadow-float md:-right-4"
+      >
+        <p class="text-sm font-bold">{caption.name}</p>
+        <p class="text-xs text-gray-100">{caption.role}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start gap-5">
+      <Heading eyebrow={eyebrow} title={title} class="box-title" />
+      <p class="max-w-xl leading-relaxed text-muted parah-text">{body}</p>
+      <!-- The line runs down the left on mobile and across the top from `md` up. -->
+      <ol
+        class="relative mb-0.5 grid w-full gap-6 before:absolute before:top-2 before:bottom-2 mt-10 before:left-1.5 before:w-px before:bg-line md:grid-cols-3 md:gap-5 md:before:inset-x-0 md:before:bottom-auto md:before:left-0 md:before:h-px md:before:w-auto"
+      >
+        {
+          timeline.map((point) => (
+            <li class="relative pl-8 md:pt-5.5 md:pl-0">
+              <span aria-hidden="true" class="absolute top-0.5 left-0 size-3">
+                <span
+                  class:list={[
+                    'absolute left-1 size-full rounded-full',
+                    point.accent ? 'bg-action/25' : 'bg-navy-900/20',
+                  ]}
+                />
+                <span
+                  class:list={[
+                    'absolute inset-0 rounded-full',
+                    point.accent ? 'bg-action' : 'bg-navy-900',
+                  ]}
+                />
+              </span>
+              <p
+                class:list={[
+                  'font-pry leading-[1.35] font-extrabold tracking-wider',
+                  point.accent ? 'text-action' : 'text-navy-900',
+                ]}
+              >
+                {point.year}
+              </p>
+              <h3 class="mt-2 font-pry parah-text leading-snug font-bold text-navy-900">
+                {point.title}
+              </h3>
+              <p class="mt-2 font-pry section-eyebrow leading-normal font-light text-muted">
+                {point.body}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="flex flex-col items-start gap-3 400:flex-row 400:items-center 400:gap-3 mt-10">
+        <Button
+          href={cta.href}
+          variant="dark"
+          icon="arrow-right"
+          class="min-h-10.5 px-5 link-text [&_svg]:size-4 min-w-fit"
+        >
+          {cta.label}
+        </Button>
+        <p class="font-pry section-eyebrow font-light text-faint">{note}</p>
+      </div>
+    </div>
+  </div>
+</Section>

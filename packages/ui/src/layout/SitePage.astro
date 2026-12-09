@@ -1,0 +1,42 @@
+---
+import type { SiteId } from '@ryh/sites';
+import type { ShellContent } from '../types';
+import AnnouncementBar from './AnnouncementBar.astro';
+import Document from './Document.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  siteId: SiteId;
+  title: string;
+  description: string;
+  siteUrl: string;
+  shell: ShellContent;
+  noindex?: boolean;
+}
+
+const { siteId, title, description, siteUrl, shell, noindex } = Astro.props;
+const { announcement, header, footer } = shell;
+---
+
+<Document
+  siteId={siteId}
+  title={title}
+  description={description}
+  siteUrl={siteUrl}
+  noindex={noindex}
+>
+  <Fragment slot="header">
+    {
+      announcement && (
+        <AnnouncementBar
+          text={announcement.text}
+          link={{ label: announcement.label, href: announcement.href }}
+        />
+      )
+    }
+    <SiteHeader tone={header.tone} nav={header.nav} signIn={header.signIn} cta={header.cta} />
+  </Fragment>
+  <slot />
+  <SiteFooter slot="footer" content={footer} year={new Date().getFullYear()} />
+</Document>

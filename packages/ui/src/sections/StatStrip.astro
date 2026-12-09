@@ -1,0 +1,48 @@
+---
+import Section from '../layout/Section.astro';
+import type { Stat } from '../types';
+
+interface Props {
+  stats: Stat[];
+  label: string;
+}
+
+const { stats, label } = Astro.props;
+
+/** The list is drawn twice so the loop has no gap. The second copy is hidden from screen readers. */
+const copies = [false, true];
+/** About six seconds per stat keeps the pace readable however many there are. */
+const duration = `${stats.length * 6}s`;
+---
+
+<Section tone="navy-800" spacing="none" class="py-6 md:py-8" label={label}>
+  <div class="marquee overflow-hidden" style={`--marquee-duration:${duration}`}>
+    <div class="marquee-track flex w-max">
+      {
+        copies.map((isCopy) => (
+          <dl
+            class="flex min-w-[100cqw] shrink-0 items-center justify-around gap-x-10 pr-10 md:gap-x-16 md:pr-16"
+            aria-hidden={isCopy ? 'true' : undefined}
+            data-marquee-copy={isCopy ? '' : undefined}
+          >
+            {stats.map((stat) => (
+              <div class="flex shrink-0 items-center gap-2">
+                <dd
+                  class:list={[
+                    'order-1 box-title font-extrabold whitespace-nowrap',
+                    stat.accent ? 'text-action' : 'text-white',
+                  ]}
+                >
+                  {stat.value}
+                </dd>
+                <dt class="order-2 mb-1 parah-text leading-tight whitespace-nowrap text-gray-100 mobile-landscape:mt-1 mobile-landscape:mb-0 md:mt-1 md:mb-0">
+                  {stat.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        ))
+      }
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,80 @@
+---
+import Section from '../layout/Section.astro';
+import ActionRow from '../ui/ActionRow.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import type { Cta } from '../types';
+
+interface Props {
+  badge: string;
+  title: string;
+  body: string;
+  actions: Cta[];
+  proof: { initials: string[]; text: string };
+  portrait: { src: string; alt: string };
+  floats: { name: string; role: string; tag: string; note: string };
+}
+
+const { badge, title, body, actions, proof, portrait, floats } = Astro.props;
+---
+
+<Section
+  tone="navy"
+  spacing="none"
+  class="overflow-hidden py-10 mobile-landscape:py-8 md:py-36 4k:py-24"
+>
+  <div class="grid items-center gap-14 xl:grid-cols-[1.1fr_0.9fr]">
+    <div class="flex flex-col items-start gap-6">
+      <Chip tone="outline-dark">{badge}</Chip>
+      <Heading as="h1" size="display" tone="dark" title={title} class="" />
+      <p class="max-w-xl parah-text leading-relaxed text-gray-100 my-3">{body}</p>
+      <ActionRow actions={actions} fallback={['primary', 'light']} />
+      <div class="flex items-center gap-3 text-sm text-gray-100 mt-3">
+        <span class="flex -space-x-2" aria-hidden="true">
+          {
+            proof.initials.map((initial, index) => (
+              <span
+                class:list={[
+                  'flex size-8 items-center justify-center rounded-full text-xs font-bold text-white ring-2 ring-navy-900',
+                  ['bg-action', 'bg-navy-700', 'bg-success', 'bg-navy-800'][index % 4],
+                ]}
+              >
+                {initial}
+              </span>
+            ))
+          }
+        </span>
+        <span>{proof.text}</span>
+      </div>
+    </div>
+
+    <div
+      class="relative mobile-landscape:hidden md:hidden xl:block mx-auto w-full max-w-xs 400:max-w-sm md:max-w-md"
+    >
+      <div class="absolute -inset-6 -z-10 rounded-full bg-action/20 blur-3xl"></div>
+      <div
+        class="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-linear-to-b from-navy-700 to-navy-800 shadow-float"
+      >
+        <img
+          src={portrait.src}
+          alt={portrait.alt}
+          width="508"
+          height="603"
+          class="size-full object-cover object-top"
+        />
+      </div>
+      <div
+        class="absolute bottom-3 right-2 max-w-[11rem] rounded-card bg-white p-3 text-navy-900 shadow-float xl:right-4"
+      >
+        <p class="text-sm font-bold">{floats.name}</p>
+        <p class="text-xs text-muted">{floats.role}</p>
+      </div>
+
+      <!-- <div
+        class="absolute -bottom-3 left-2 max-w-[13rem] rounded-card bg-navy-950/90 p-3 text-xs text-gray-100 shadow-float ring-1 ring-white/10 md:-left-6"
+      >
+        {floats.note}
+      </div> -->
+    </div>
+  </div>
+</Section>

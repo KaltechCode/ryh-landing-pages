@@ -1,0 +1,16 @@
+{
+  "name": "@ryh/styles",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared Tailwind theme for the Reclaim landings.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./global.css": "./global.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.9",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
+    "tailwindcss": "^4.3.5"
+  }
+}

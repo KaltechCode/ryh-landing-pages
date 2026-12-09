@@ -1,0 +1,30 @@
+---
+import { createLinker } from '@ryh/sites';
+import { PUBLIC_SITE_URL } from 'astro:env/client';
+import ApproachCards from '@ryh/ui/sections/ApproachCards.astro';
+import ComparisonTable from '@ryh/ui/sections/ComparisonTable.astro';
+import CtaBand from '@ryh/ui/sections/CtaBand.astro';
+import HeroArch from '@ryh/ui/sections/HeroArch.astro';
+import PillarColumns from '@ryh/ui/sections/PillarColumns.astro';
+import PricingTiers from '@ryh/ui/sections/PricingTiers.astro';
+import StatStrip from '@ryh/ui/sections/StatStrip.astro';
+import StoryCarousel from '@ryh/ui/sections/StoryCarousel.astro';
+import TopicBand from '@ryh/ui/sections/TopicBand.astro';
+import { createHome, createShell } from '../content/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const link = createLinker('consultation', PUBLIC_SITE_URL);
+const home = createHome(link);
+---
+
+<BaseLayout title={home.meta.title} description={home.meta.description} shell={createShell(link)}>
+  <HeroArch {...home.hero} />
+  <StatStrip {...home.stats} />
+  <ComparisonTable {...home.comparison} />
+  <PillarColumns {...home.pillars} />
+  <ApproachCards {...home.approach} />
+  <StoryCarousel {...home.stories} />
+  <TopicBand {...home.topics} />
+  <PricingTiers {...home.pricing} />
+  <CtaBand {...home.closing} />
+</BaseLayout>

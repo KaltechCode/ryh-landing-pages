@@ -1,0 +1,26 @@
+---
+interface Props {
+  tone?: 'soft' | 'white' | 'orange' | 'peach' | 'outline-dark';
+  class?: string;
+}
+
+const { tone = 'soft', class: className } = Astro.props;
+
+const tones = {
+  soft: 'bg-canvas text-navy-900 ring-1 ring-line',
+  white: 'bg-white text-navy-900',
+  orange: 'bg-action text-white',
+  peach: 'bg-peach text-action',
+  'outline-dark': 'bg-white/10 text-white ring-1 ring-white/20',
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 section-eyebrow font-medium font-pry',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

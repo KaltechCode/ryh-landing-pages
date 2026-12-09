@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Headline printed on the thumbnail, one array item per line. */
+  lines: string[];
+  accentLine: number;
+  /** Hides the play button for tiles that sit inside a link or a larger control. */
+  play?: boolean;
+  class?: string;
+  textClass?: string;
+}
+
+const { lines, accentLine, play = true, class: className, textClass } = Astro.props;
+---
+
+<div
+  class:list={[
+    '@container relative isolate aspect-video w-full overflow-hidden bg-linear-to-br from-navy-700 to-navy-950',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <img
+    src="/images/doctor.png"
+    alt=""
+    width="508"
+    height="603"
+    loading="lazy"
+    class="absolute inset-y-0 right-0 h-full w-[52%] object-cover object-top"
+  />
+  <div class="absolute inset-0 bg-linear-to-r from-navy-950/90 via-navy-950/40 to-transparent">
+  </div>
+  <div
+    class:list={[
+      'absolute inset-y-0 left-0 flex w-[62%] font-pry flex-col justify-center gap-[1.5cqw] pl-[5cqw]',
+      textClass,
+    ]}
+  >
+    {
+      lines.map((line, index) => (
+        <span
+          class:list={[
+            'font-pry',
+            index === accentLine ? 'text-highlight' : 'text-white',
+            index > accentLine && '',
+            textClass,
+          ]}
+        >
+          {line}
+        </span>
+      ))
+    }
+  </div>
+  {
+    play && (
+      <span class="absolute right-[5%] bottom-[8%] flex size-[12cqw] min-h-8 min-w-8 items-center justify-center rounded-full bg-white text-action shadow-float">
+        <Icon name="play" filled class="size-[40%] translate-x-[8%]" />
+      </span>
+    )
+  }
+</div>

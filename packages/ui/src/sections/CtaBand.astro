@@ -1,0 +1,23 @@
+---
+import Section from '../layout/Section.astro';
+import ActionRow from '../ui/ActionRow.astro';
+import Heading from '../ui/Heading.astro';
+import type { Cta } from '../types';
+
+interface Props {
+  id?: string;
+  title: string;
+  body: string;
+  actions: Cta[];
+}
+
+const { id, title, body, actions } = Astro.props;
+---
+
+<Section tone="navy" id={id} class="text-center">
+  <div class="mx-auto flex max-w-3xl xl:max-w-[80%] flex-col items-center gap-5">
+    <Heading title={title} tone="dark" align="center" />
+    <p class="max-w-xl parah-text leading-relaxed text-gray-100 xl:mt-7">{body}</p>
+    <ActionRow actions={actions} fallback={['primary', 'light']} class="justify-center mt-7" />
+  </div>
+</Section>

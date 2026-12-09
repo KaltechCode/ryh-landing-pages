@@ -1,0 +1,28 @@
+---
+import { assertGatewayUrl } from '@ryh/api';
+import SitePage from '@ryh/ui/layout/SitePage.astro';
+import type { ShellContent } from '@ryh/ui/types';
+import { PUBLIC_API_URL, PUBLIC_SITE_URL } from 'astro:env/client';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  shell: ShellContent;
+}
+
+// Fail the build, not the visitor, if the API URL skips Kong.
+assertGatewayUrl(PUBLIC_API_URL);
+
+const { title, description, shell } = Astro.props;
+---
+
+<SitePage
+  siteId="media"
+  title={title}
+  description={description}
+  siteUrl={PUBLIC_SITE_URL}
+  shell={shell}
+>
+  <slot />
+</SitePage>

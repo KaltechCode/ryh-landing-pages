@@ -1,0 +1,27 @@
+---
+import { createLinker } from '@ryh/sites';
+import { PUBLIC_SITE_URL } from 'astro:env/client';
+import ChannelBanner from '@ryh/ui/sections/ChannelBanner.astro';
+import HeroVideo from '@ryh/ui/sections/HeroVideo.astro';
+import MasterclassPromo from '@ryh/ui/sections/MasterclassPromo.astro';
+import PlatformCards from '@ryh/ui/sections/PlatformCards.astro';
+import PriceLadder from '@ryh/ui/sections/PriceLadder.astro';
+import VideoGrid from '@ryh/ui/sections/VideoGrid.astro';
+import { createHome, createShell } from '../content/home';
+import VideoLatest from '@ryh/ui/sections/VideoLatest.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const link = createLinker('media', PUBLIC_SITE_URL);
+const home = createHome(link);
+---
+
+<BaseLayout title={home.meta.title} description={home.meta.description} shell={createShell(link)}>
+  <div id="latest">
+    <HeroVideo {...home.hero} />
+  </div>
+  <PlatformCards {...home.platforms} />
+  <ChannelBanner {...home.channel} />
+  <VideoGrid {...home.episodes} />
+  <MasterclassPromo {...home.masterclass} />
+  <PriceLadder {...home.ladder} />
+</BaseLayout>

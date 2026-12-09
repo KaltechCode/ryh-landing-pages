@@ -1,0 +1,97 @@
+---
+import Container from './Container.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import type { FooterContent } from '../types';
+
+interface Props {
+  content: FooterContent;
+  year: number;
+}
+
+const { content, year } = Astro.props;
+---
+
+<footer class="band-dark bg-navy-950 text-white">
+  <Container class="pt-4 pb-4 xl:pt-12 xl:pb-5">
+    <!--
+      A brand block and four link panels. Below xl the brand block sits above the panels and the
+      panels run two by two. From xl they share one row beside the brand block, and their type
+      eases down from 13px with the width of the screen.
+    -->
+    <div class="grid gap-8 xl:grid-cols-[1fr_3.1fr] xl:gap-3.5">
+      <div class="flex flex-col items-start gap-5">
+        <Logo variant="light" class="h-9 self-start xl:h-11" />
+        <p class="max-w-[19.5rem] font-pry desc-text leading-[1.55] font-light text-white">
+          {content.blurb}
+        </p>
+        <ul class="-mt-1 flex items-center gap-px xl:mt-0.5">
+          {
+            content.socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  aria-label={social.label}
+                  class="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:text-action"
+                >
+                  <Icon name={social.icon} filled={social.icon === 'tiktok'} class="size-5" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-3.5">
+        {
+          content.columns.map((column) => (
+            <div class="rounded-xl bg-[#151730] px-4 pt-5 pb-4 xl:px-5 xl:pt-5.5 xl:pb-7">
+              <h2 class="font-pry parah-text font-semibold text-white">{column.title}</h2>
+              <ul class="mt-4 flex flex-col gap-3.5 xl:gap-7.5">
+                {column.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="block font-pry desc-text leading-[1.4] font-light text-white/90 hover:text-white hover:underline"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div
+      id="legal"
+      class="mt-10 border-t border-white/10 pt-6 desc-text leading-relaxed text-gray-100/80"
+    >
+      <p>{content.legal}</p>
+      <p class="mt-7 section-eyebrow text-center">
+        &copy; {year} Reclaim Your Health. All rights reserved.
+      </p>
+    </div>
+
+    <!-- A large, faint wordmark that stretches to the full width of the footer at any size. -->
+    <!-- <svg
+      viewBox="0 0 1312 130"
+      class="mt-10 block h-auto w-full select-none xl:mt-14"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <text
+        x="3"
+        y="112"
+        textLength="1306"
+        lengthAdjust="spacingAndGlyphs"
+        font-size="150"
+        class="fill-white/10 font-pry font-extrabold"
+      >
+        Reclaim Your Health
+      </text>
+    </svg> -->
+  </Container>
+</footer>

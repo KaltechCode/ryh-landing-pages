@@ -1,0 +1,20 @@
+{
+  "name": "@ryh/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser boundary for the Reclaim API. Calls go to Kong, and errors stay RFC 9457.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "pnpm --dir ../.. exec eslint packages/api --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run packages/api"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

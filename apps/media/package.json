@@ -1,0 +1,34 @@
+{
+  "name": "@ryh/media",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Media landing, hosted apart from the other two.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "astro sync",
+    "lint": "astro sync \u0026\u0026 pnpm --dir ../.. exec eslint apps/media --max-warnings 0",
+    "typecheck": "astro check",
+    "test": "pnpm --dir ../.. exec vitest run apps/media"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@ryh/api": "workspace:*",
+    "@ryh/content": "workspace:*",
+    "@ryh/sites": "workspace:*",
+    "@ryh/styles": "workspace:*",
+    "@ryh/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "cookie": "^2.0.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

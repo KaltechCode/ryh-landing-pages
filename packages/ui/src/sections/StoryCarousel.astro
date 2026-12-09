@@ -1,0 +1,132 @@
+---
+import Section from '../layout/Section.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { Story } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  stories: Story[];
+  footnote: string;
+}
+
+const { id, eyebrow, title, stories, footnote } = Astro.props;
+---
+
+<Section tone="canvas" id={id}>
+  <div data-select-root>
+    <div
+      class="reveal-view flex flex-col mobile-landscape:flex-row md:flex-row items-end justify-between gap-4"
+    >
+      <Heading eyebrow={eyebrow} title={title} />
+      <div class="flex shrink-0 gap-2">
+        <button
+          type="button"
+          data-select-prev
+          aria-label="Previous story"
+          class="group inline-flex size-11 items-center justify-center rounded-full bg-white text-navy-900 shadow-card transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-white/80 hover:shadow-float active:translate-y-0 active:scale-95 motion-reduce:transition-none"
+        >
+          <Icon
+            name="chevron-left"
+            class="transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+          />
+        </button>
+        <button
+          type="button"
+          data-select-next
+          aria-label="Next story"
+          class="group inline-flex size-11 items-center justify-center rounded-full bg-navy-900 text-white shadow-card transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-float active:translate-y-0 active:scale-95 motion-reduce:transition-none"
+        >
+          <Icon
+            name="chevron-right"
+            class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-7 xl:gap-10 xl:grid-cols-[1.7fr_1fr] md:mt-10">
+      <div aria-live="polite" class="reveal-view min-w-0">
+        {
+          stories.map((story, index) => (
+            <article
+              data-select-panel
+              hidden={index !== 0}
+              class="story-panel band-dark grid h-full overflow-hidden rounded-card bg-navy-900 text-white shadow-card md:min-h-[clamp(18rem,25vw,30rem)] md:grid-cols-[0.8fr_1.2fr]"
+            >
+              <div class="relative aspect-[6/5] bg-linear-to-br from-navy-700 to-navy-800 md:aspect-auto">
+                {story.image && (
+                  <img
+                    src={story.image.src}
+                    alt={story.image.alt}
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                    class="story-image absolute inset-0 size-full object-cover"
+                  />
+                )}
+              </div>
+              <div class="flex flex-col justify-center gap-4 p-6 md:p-8">
+                <ul class="story-reveal flex flex-wrap gap-2" style="--i: 0">
+                  {story.tags.map((tag, tagIndex) => (
+                    <li>
+                      <Chip
+                        tone={tagIndex === 0 ? 'orange' : 'outline-dark'}
+                        class="section-eyebrow"
+                      >
+                        {tag}
+                      </Chip>
+                    </li>
+                  ))}
+                </ul>
+                <blockquote class="story-reveal parah-big-text leading-snug" style="--i: 1">
+                  &ldquo;{story.quote}&rdquo;
+                </blockquote>
+                <p class="story-reveal" style="--i: 2">
+                  <span class="block desc-text font-semibold">
+                    {story.name}
+                    {story.place ? `, ${story.place}` : ''}
+                  </span>
+                  <span class="block section-eyebrow text-gray-100">{story.role}</span>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <ul class="mt-6 flex flex-col gap-2 md:mt-0 md:gap-5 xl:h-full">
+        {
+          stories.map((story, index) => (
+            <li class="reveal-view xl:flex-1">
+              <button
+                type="button"
+                data-select-trigger
+                aria-current={index === 0 ? 'true' : undefined}
+                class="group flex size-full items-center gap-3 rounded-card bg-white p-3 text-left shadow-card ring-1 ring-transparent transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float aria-[current=true]:ring-action motion-reduce:transition-none md:py-5"
+              >
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white transition duration-200 ease-out group-hover:scale-105 group-aria-[current=true]:bg-action motion-reduce:transition-none">
+                  {story.name.slice(0, 1)}
+                </span>
+                <span class="min-w-0">
+                  <span class="block parah-bold-text font-bold text-navy-900">{story.name}</span>
+                  <span class="block truncate desc-text mt-1 text-muted">{story.summary}</span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="reveal-view mt-6 desc-text text-faint">{footnote}</p>
+</Section>
+
+<script>
+  import { initSelector } from '../lib/select';
+
+  document.querySelectorAll<HTMLElement>('[data-select-root]').forEach(initSelector);
+</script>

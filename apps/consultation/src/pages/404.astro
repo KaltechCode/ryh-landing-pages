@@ -1,0 +1,21 @@
+---
+import { createLinker } from '@ryh/sites';
+import { PUBLIC_SITE_URL } from 'astro:env/client';
+import NotFound from '@ryh/ui/sections/NotFound.astro';
+import { createShell } from '../content/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const shell = createShell(createLinker('consultation', PUBLIC_SITE_URL));
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page does not exist. Head back to the Fit Consultation."
+  shell={shell}
+>
+  <NotFound
+    title="That page {is not here.}"
+    body="The link may be old or mistyped. The Fit Consultation and everything around it is on the home page."
+    home={{ label: 'Back to the consultation', href: '/' }}
+  />
+</BaseLayout>

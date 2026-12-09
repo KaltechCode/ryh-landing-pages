@@ -1,0 +1,85 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import VideoThumb from '../ui/VideoThumb.astro';
+import type { Link, Video } from '../types';
+
+interface Props {
+  id?: string;
+  badge: string;
+  title: string;
+  body: string;
+  items: string[];
+  price: string;
+  priceNote: string;
+  cta: Link;
+  fineprint: string;
+  runtime: { value: string; label: string };
+  previews: Video[];
+}
+
+const { id, badge, title, body, items, price, priceNote, cta, fineprint, runtime, previews } =
+  Astro.props;
+---
+
+<Section tone="canvas" id={id} spacing="tight" class="md:py-16">
+  <div class="grid overflow-hidden rounded-panel bg-white shadow-card lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="flex flex-col items-start gap-5 p-6 md:p-10">
+      <Chip tone="peach">{badge}</Chip>
+      <Heading title={title} class="section-title" />
+      <p class="leading-relaxed text-muted parah-text">{body}</p>
+      <ul class="grid gap-2 desc-text text-navy-900 400:grid-cols-2 mt-4">
+        {
+          items.map((item) => (
+            <li class="flex items-start gap-2">
+              <Icon name="check" class="mt-0.5 text-action" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex flex-col gap-4 400:flex-row 400:items-center mt-4">
+        <p class="flex items-baseline gap-2">
+          <span class="box-title font-extrabold text-navy-900">{price}</span>
+          <span class="max-w-[8rem] text-xs leading-tight text-faint">{priceNote}</span>
+        </p>
+        <Button href={cta.href} icon="arrow-right">{cta.label}</Button>
+      </div>
+      <p class="desc-text text-faint">{fineprint}</p>
+    </div>
+    <div
+      class="band-dark relative flex min-h-64 items-center justify-center overflow-hidden bg-navy-900 p-6 md:p-10"
+    >
+      <div class="relative w-full max-w-sm">
+        {
+          previews.map((video, index) => (
+            <div
+              class:list={[
+                index === previews.length - 1 ? 'relative' : 'absolute inset-0',
+                index === 0 && '-translate-x-4 -translate-y-4 rotate-[-6deg] opacity-60',
+                index === 1 && '-translate-x-2 -translate-y-2 rotate-[-3deg] opacity-80',
+              ]}
+            >
+              <VideoThumb
+                lines={video.thumb.lines}
+                accentLine={video.thumb.accentLine}
+                play={index === previews.length - 1}
+                class="rounded-card shadow-float"
+                textClass="box-title"
+              />
+            </div>
+          ))
+        }
+        <span
+          class="absolute -right-2 -bottom-6 rounded-panel bg-action px-4 py-3 text-white shadow-float md:-right-6"
+        >
+          <span class="block text-lg leading-none font-extrabold">{runtime.value}</span>
+          <span class="text-xs font-semibold">{runtime.label}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,157 @@
+---
+import Section from '../layout/Section.astro';
+import ActionRow from '../ui/ActionRow.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { Cta, WheelNode } from '../types';
+
+interface Props {
+  badge: string;
+  title: string;
+  body: string;
+  actions: Cta[];
+  checks: string[];
+  wheel: { centerValue: string; centerLabel: string; nodes: WheelNode[]; caption: string };
+}
+
+const { badge, title, body, actions, checks, wheel } = Astro.props;
+
+/**
+ * The wheel is drawn on a 600 x 600 grid, then scaled with its container. Labels sit on the
+ * dotted circle and each spoke runs from the hub to a dot on the edge of the white ring.
+ */
+const size = 600;
+const center = size / 2;
+const labelRadius = 239;
+const hubRadius = 98;
+const dotRadius = 171;
+const placed = wheel.nodes.map((node, index) => {
+  const angle = (index / wheel.nodes.length) * Math.PI * 2 - Math.PI / 2;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  return {
+    ...node,
+    left: ((center + labelRadius * cos) / size) * 100,
+    top: ((center + labelRadius * sin) / size) * 100,
+    spoke: {
+      x1: center + hubRadius * cos,
+      y1: center + hubRadius * sin,
+      x2: center + dotRadius * cos,
+      y2: center + dotRadius * sin,
+    },
+  };
+});
+---
+
+<Section tone="canvas" spacing="tight" class="">
+  <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:h-[100vh - 70px]">
+    <div class="flex flex-col items-start gap-6">
+      <Chip tone="white" class="shadow-card">{badge}</Chip>
+      <Heading as="h1" size="display" title={title} class="md:w-full!" />
+      <p class="max-w-xl parah-text leading-relaxed text-muted 400:my-3">{body}</p>
+      <ActionRow actions={actions} fallback={['primary', 'secondary']} />
+      <div class="flex flex-wrap gap-x-5 gap-y-2 parah-text font-medium text-muted 400:mt-3">
+        {
+          checks.map((check) => (
+            <li class="inline-flex items-center gap-1.5">
+              <Icon name="check" class="text-success" />
+              {check}
+            </li>
+          ))
+        }
+      </div>
+    </div>
+
+    <figure
+      class="mx-auto hidden xl:flex w-full xl:max-w-[35.5rem] 2xl:max-w-[45.5rem] flex-col items-center [container-type:inline-size]"
+    >
+      <div
+        class="relative aspect-square w-full bg-[radial-gradient(circle_closest-side,#ffe3d8_54%,rgb(255_227_216/0)_98%)]"
+        role="img"
+        aria-label={`${wheel.centerValue} ${wheel.centerLabel}: ${wheel.nodes.map((node) => node.label).join(', ')}`}
+      >
+        <div
+          class="absolute inset-[21.9%] rounded-full bg-white shadow-[0_0_0_1px_#ebe6ec,0_1.6rem_3rem_-1.5rem_rgb(255_92_40/0.2)]"
+        >
+        </div>
+
+        <svg
+          viewBox={`0 0 ${size} ${size}`}
+          class="absolute inset-0 size-full"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx={center}
+            cy={center}
+            r={labelRadius}
+            stroke="#c6c1d2"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="0.1 7"></circle>
+          {
+            placed.map((node) => (
+              <line
+                x1={node.spoke.x1.toFixed(2)}
+                y1={node.spoke.y1.toFixed(2)}
+                x2={node.spoke.x2.toFixed(2)}
+                y2={node.spoke.y2.toFixed(2)}
+                stroke={node.active ? '#ff5c28' : '#e6e3ea'}
+                stroke-width="2"
+              />
+            ))
+          }
+          {
+            placed.map((node) => (
+              <circle
+                cx={node.spoke.x2.toFixed(2)}
+                cy={node.spoke.y2.toFixed(2)}
+                r="5.5"
+                fill={node.active ? '#ff5c28' : '#b1aec5'}
+              />
+            ))
+          }
+        </svg>
+
+        <div
+          class="absolute inset-[33.67%] flex flex-col items-center justify-center rounded-full bg-navy-900 text-center text-white"
+        >
+          <span
+            class="font-pry text-[length:max(1.5rem,8.4cqw)] leading-none font-extrabold tracking-tight"
+          >
+            {wheel.centerValue}
+          </span>
+          <span
+            class="mt-[2.3cqw] font-pry text-sm 2xl:text-lg leading-none font-normal text-gray-100"
+          >
+            {wheel.centerLabel}
+          </span>
+        </div>
+
+        {
+          placed.map((node) => (
+            <span
+              style={`left:${node.left.toFixed(2)}%;top:${node.top.toFixed(2)}%`}
+              class:list={[
+                'absolute inline-flex h-[2.56em] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full px-[1.05em] font-pry text-[13px] 2xl:text-[16px] leading-none font-bold whitespace-nowrap',
+                node.active
+                  ? 'bg-action text-white shadow-[0_0.4em_0.9em_-0.4em_rgb(255_92_40/0.5)]'
+                  : 'bg-white text-navy-900 shadow-[0_0_0_1px_#f0edf3,0_0.3em_0.9em_-0.3em_rgb(35_31_64/0.18)]',
+              ]}
+            >
+              {node.label}
+            </span>
+          ))
+        }
+      </div>
+
+      <figcaption
+        class="-mt-[1.13cqw] inline-flex max-w-full items-center gap-[0.87em] rounded-[0.53em] bg-white py-[0.82em] pr-[1.27em] pl-[1.27em] font-pry desc-text leading-snug text-navy-900 shadow-[0_0_0_1px_#ece9f0,0_0.3em_0.9em_-0.4em_rgb(35_31_64/0.15)]"
+      >
+        <span aria-hidden="true" class="size-[0.67em] shrink-0 rounded-full bg-action"></span>
+        {wheel.caption}
+      </figcaption>
+    </figure>
+  </div>
+</Section>

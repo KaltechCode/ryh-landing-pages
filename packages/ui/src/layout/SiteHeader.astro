@@ -1,0 +1,145 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import type { Link, Tone } from '../types';
+
+interface Props {
+  tone: Tone;
+  nav: Link[];
+  signIn: Link;
+  cta: Link;
+  homeHref?: string;
+}
+
+const { tone, nav, signIn, cta, homeHref = '/' } = Astro.props;
+const dark = tone === 'dark';
+
+const shell = dark
+  ? 'band-dark bg-navy-900/95 text-white border-white/10'
+  : 'bg-canvas/95 text-navy-900 border-line';
+const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:text-action';
+---
+
+<header class:list={['sticky top-0 z-40 border-b backdrop-blur', shell]} data-site-header>
+  <div
+    class="mx-auto flex items-center justify-between ipad-landscape:gap-2 gap-4 py-3 w-[95%] xl:w-[90%] xl:py-5 4k:w-[85%] 5k:w-[80%]"
+  >
+    <a href={homeHref} class="shrink-0" aria-label="Reclaim Your Health, home">
+      <Logo variant={dark ? 'light' : 'dark'} />
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-6 link-text ipad-landscape:gap-2 xl:gap-12">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class:list={['transition-colors', linkTone]}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 lg:flex">
+      <a href={signIn.href} class:list={['link-text', linkTone]}>{signIn.label}</a>
+      <Button href={cta.href} class="min-h-10 px-4 py-2 text-sm">{cta.label}</Button>
+    </div>
+
+    <button
+      type="button"
+      class:list={[
+        'inline-flex size-14 items-center justify-center rounded-control lg:hidden',
+        dark ? 'hover:bg-white/10' : 'hover:bg-navy-900/5',
+      ]}
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      data-menu-button
+    >
+      <span data-icon-open><Icon name="menu" class="size-8" /></span>
+      <span data-icon-close class="hidden"><Icon name="x" class="size-8" /></span>
+    </button>
+  </div>
+
+  <!--
+    The panel stays in the DOM so it can fade. Closed, it is invisible and `inert` (no focus,
+    no clicks). `data-open` drives the transition. It hangs under the header so it never
+    adds height to the sticky bar.
+  -->
+  <div
+    id="mobile-menu"
+    inert
+    data-open="false"
+    class:list={[
+      'group/menu absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t bg-white mobile-landscape:max-h-max lg:hidden',
+      'invisible -translate-y-2 opacity-0 transition-[opacity,translate,visibility] duration-300 ease-out',
+      'data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100',
+      'motion-reduce:translate-y-0 motion-reduce:transition-none',
+      dark ? 'border-white/10 bg-navy-900' : 'border-line bg-canvas',
+    ]}
+  >
+    <nav
+      aria-label="Mobile"
+      class="mx-auto mt-3 flex w-[95%] flex-col gap-3 mobile-landscape:gap-2 mobile-landscape:pb-20"
+    >
+      {
+        [...nav, signIn].map((item, index) => (
+          <a
+            href={item.href}
+            style={`--i:${index}`}
+            class:list={[
+              'menu-item rounded-control px-3 py-3 mobile-landscape:py-2 link-text text-muted font-semibold',
+              linkTone,
+            ]}
+            data-menu-link
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="menu-item mt-5" style={`--i:${nav.length + 1}`}>
+        <Button href={cta.href} class="w-full mobile-landscape:max-w-[50%]">{cta.label}</Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const button = header?.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = header?.querySelector<HTMLElement>('#mobile-menu');
+  const iconOpen = header?.querySelector('[data-icon-open]');
+  const iconClose = header?.querySelector('[data-icon-close]');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  const setOpen = (open: boolean): void => {
+    if (!button || !panel) return;
+    panel.dataset.open = String(open);
+    panel.inert = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  };
+
+  button?.addEventListener('click', () => {
+    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+  panel?.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setOpen(false);
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setOpen(false);
+      button?.focus();
+    }
+  });
+  desktop.addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>

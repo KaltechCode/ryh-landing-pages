@@ -1,0 +1,73 @@
+---
+import Section from '../layout/Section.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import type { Story } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  note: string;
+  stories: Story[];
+  /** Index of the card shown on a dark background. */
+  featuredIndex?: number;
+}
+
+const { id, eyebrow, title, note, stories, featuredIndex = 1 } = Astro.props;
+---
+
+<Section tone="white" id={id}>
+  <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div class="w-[70%] mobile-landscape:w-[40%] lg:w-[30%]">
+      <p class="section-eyebrow font-bold text-action">{eyebrow}</p>
+      <h3 class="section-title font-bold">{title}</h3>
+    </div>
+    <p class="max-w-xs xl:max-w-[20rem] parah-text leading-relaxed text-muted">{note}</p>
+  </div>
+  <ul
+    class="mt-8 grid gap-7 md:mt-10 md:grid-cols-2 lg:grid-cols-3 mobile-landscape:grid-cols-2 big-mobile:grid-cols-2 big-mobile:mt-16 big-mobile:py-7"
+  >
+    {
+      stories.map((story, index) => {
+        const dark = index === featuredIndex;
+        return (
+          <li
+            class:list={[
+              'flex flex-col gap-7 rounded-card p-6',
+              dark ? 'band-dark bg-navy-900 text-white' : 'bg-canvas text-navy-900',
+            ]}
+          >
+            <span class="font-serif section-title leading-none text-action" aria-hidden="true">
+              &ldquo;
+            </span>
+            <blockquote class="parah-text leading-snug">{story.quote}</blockquote>
+            <ul class="flex flex-wrap gap-2">
+              {story.tags.map((tag) => (
+                <li>
+                  <Chip tone={dark ? 'outline-dark' : 'white'} class="font-thin! section-eyebrow!">
+                    {tag}
+                  </Chip>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto flex items-center gap-3 pt-2">
+              <span
+                class="flex size-10 items-center justify-center rounded-full bg-action desc-text text-white"
+                aria-hidden="true"
+              >
+                {story.name.slice(0, 1)}
+              </span>
+              <p class="desc-text">
+                <span class="block font-bold">{story.name}</span>
+                <span class:list={['block text-xs', dark ? 'text-gray-100' : 'text-muted']}>
+                  {story.place ?? story.role}
+                </span>
+              </p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</Section>

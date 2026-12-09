@@ -1,0 +1,64 @@
+---
+import Section from '../layout/Section.astro';
+import ActionRow from '../ui/ActionRow.astro';
+import Chip from '../ui/Chip.astro';
+import Heading from '../ui/Heading.astro';
+import VideoThumb from '../ui/VideoThumb.astro';
+import type { Cta, Video } from '../types';
+import VerticalVideoThumb from '../ui/VerticalVideoThumb.astro';
+
+interface Props {
+  badge: string;
+  title: string;
+  body: string;
+  facts: { value: string; label: string }[];
+  actions: Cta[];
+  note: string;
+  video: Video;
+  videoTag: string;
+}
+
+const { badge, title, body, facts, actions, note, video, videoTag } = Astro.props;
+---
+
+<Section tone="canvas" spacing="tight" class="md:py-16">
+  <div
+    class="band-dark grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel bg-navy-900 text-white shadow-float md:grid-cols-2"
+  >
+    <div class="flex min-w-0 flex-col items-start gap-5 p-6 md:p-16 2xl:p-20 2xl:px-15">
+      <Chip tone="outline-dark">{badge}</Chip>
+      <Heading title={title} tone="dark" class="" />
+      <p class="parah-text leading-relaxed text-gray-100">{body}</p>
+      <dl class="grid w-full grid-cols-1 gap-2 400:grid-cols-3 my-7">
+        {
+          facts.map((fact) => (
+            <div class="rounded-control bg-white/10 p-3">
+              <dd class="parah-big-text">{fact.value}</dd>
+              <dt class="section-eyebrow text-gray-100">{fact.label}</dt>
+            </div>
+          ))
+        }
+      </dl>
+      <ActionRow actions={actions} fallback={['primary', 'light']} />
+      <p class="desc-text text-gray-100/80 mt-7">{note}</p>
+    </div>
+    <div class="relative min-h-56 md:min-h-full mt-10 md:mt-0">
+      <VideoThumb
+        lines={video.thumb.lines}
+        accentLine={video.thumb.accentLine}
+        class="h-full min-h-56 md:hidden md:aspect-auto 2xl:block"
+        textClass="box-title mobile-landscape:section-title 2xl:section-title font-pry md:font-bold md:leading-[2]"
+      />
+      <VerticalVideoThumb
+        title={video.title}
+        description={video.description}
+        author={video.author}
+        duration={video.duration}
+        class="hidden h-full min-h-56 md:flex md:aspect-auto 2xl:hidden"
+      />
+      <span class="absolute top-4 left-4">
+        <Chip tone="outline-dark"> {videoTag} </Chip>
+      </span>
+    </div>
+  </div>
+</Section>

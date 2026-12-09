@@ -1,0 +1,60 @@
+---
+import Section from '../layout/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { ComparisonRow } from '../types';
+
+interface Props {
+  id?: string;
+  title: string;
+  columns: { topic: string; typical: string; reclaim: string };
+  rows: ComparisonRow[];
+}
+
+const { id, title, columns, rows } = Astro.props;
+---
+
+<Section tone="canvas" id={id}>
+  <Heading title={title} align="center" class="mx-auto 2xl:w-[50%]!" />
+
+  <!--
+    One card per topic, built with flex and grid only. The two answers sit in their own panels
+    and each panel carries its own label, so nothing depends on column alignment:
+    - phones: cards stack, panels stack
+    - sm: cards stack, panels sit side by side
+    - md: cards in two columns, panels stack (an odd last card spans both columns)
+    - xl: one card per row, topic on the left and the two panels on the right
+  -->
+  <ul
+    class="mx-auto mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5 xl:grid-cols-1 [&>li:last-child:nth-child(odd)]:md:col-span-2 xl:[&>li:last-child:nth-child(odd)]:col-span-1"
+  >
+    {
+      rows.map((row) => (
+        <li class="flex flex-col gap-4 md:[&:last-child:nth-child(odd)>div]:grid-cols-2 rounded-card bg-white p-5 shadow-card xl:grid xl:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] xl:items-center xl:gap-8 xl:p-6">
+          <h3 class="parah-big-text font-bold text-navy-900">{row.topic}</h3>
+
+          <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 xl:gap-4">
+            <div class="flex flex-col gap-1.5 rounded-control bg-canvas p-4">
+              <p class="section-eyebrow font-pry font-bold tracking-wide text-faint uppercase">
+                {columns.typical}
+              </p>
+              <p class="parah-text leading-snug text-muted">{row.typical}</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5 rounded-control bg-peach p-4 ring-1 ring-action/20">
+              <p class="section-eyebrow font-pry font-bold tracking-wide text-action uppercase">
+                {columns.reclaim}
+              </p>
+              <p class="flex items-start gap-2 parah-text leading-snug font-semibold text-navy-900">
+                <span class="mt-[0.2em] flex size-5 shrink-0 items-center justify-center rounded-full bg-action text-white">
+                  <Icon name="check" class="size-3" />
+                </span>
+                {row.reclaim}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

@@ -1,0 +1,20 @@
+{
+  "name": "@ryh/sites",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The three Reclaim landing hosts and the rule that keeps them off API service ports.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "pnpm --dir ../.. exec eslint packages/sites --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run packages/sites"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

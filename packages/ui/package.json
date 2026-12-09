@@ -1,0 +1,28 @@
+{
+  "name": "@ryh/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reusable Astro components for the three Reclaim landings. Props in, markup out.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./types": "./src/types.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./layout/*": "./src/layout/*",
+    "./ui/*": "./src/ui/*",
+    "./sections/*": "./src/sections/*"
+  },
+  "scripts": {
+    "lint": "pnpm --dir ../.. exec eslint packages/ui --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run packages/ui"
+  },
+  "dependencies": {
+    "@ryh/sites": "workspace:*",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

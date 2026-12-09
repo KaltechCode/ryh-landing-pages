@@ -1,0 +1,27 @@
+---
+import type { Cta } from '../types';
+import Button from './Button.astro';
+
+interface Props {
+  actions: Cta[];
+  class?: string;
+  /** Applies when a call to action has no variant of its own. */
+  fallback?: [Cta['variant'], Cta['variant']];
+}
+
+const { actions, class: className, fallback = ['primary', 'secondary'] } = Astro.props;
+---
+
+<div class:list={['flex gap-3 w-full 400:flex-row', className]}>
+  {
+    actions.map((action, index) => (
+      <Button
+        href={action.href}
+        variant={action.variant ?? fallback[index] ?? 'secondary'}
+        icon={action.icon}
+      >
+        {action.label}
+      </Button>
+    ))
+  }
+</div>
