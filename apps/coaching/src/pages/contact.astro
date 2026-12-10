@@ -1,0 +1,23 @@
+---
+import { apiPath } from '@ryh/api';
+import { createLinker } from '@ryh/sites';
+import ContactSection from '@ryh/ui/sections/ContactSection.astro';
+import { PUBLIC_API_URL, PUBLIC_SITE_URL } from 'astro:env/client';
+import { CONTACT_PATH, createContactPage } from '../content/contact';
+import { createShell } from '../content/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const link = createLinker('coaching', PUBLIC_SITE_URL);
+const page = createContactPage(link, apiPath(PUBLIC_API_URL, CONTACT_PATH));
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description} shell={createShell(link)}>
+  <ContactSection
+    eyebrow={page.eyebrow}
+    title={page.title}
+    intro={page.intro}
+    details={[...page.details]}
+    image={page.image}
+    form={page.form}
+  />
+</BaseLayout>

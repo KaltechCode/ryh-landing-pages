@@ -1,0 +1,122 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import type { Link, OfferFeature } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  features: OfferFeature[];
+  cta: Link;
+  /** The price as one line, for example `$1,497 or 3 × $549`. */
+  price: string;
+  image: { src: string; alt: string; width: number; height: number };
+  /** The white card under the photo: one fact about when or how it runs. */
+  aside: { label: string; title: string; note: string };
+  /** Small print under the section, such as "not medical advice". */
+  footnote?: string;
+}
+
+const { id, eyebrow, title, body, features, cta, price, image, aside, footnote } = Astro.props;
+---
+
+<!--
+  One service, its price and what is in it. The same section serves each landing page with its own
+  copy. On phones everything stacks: the text, the list, the price box, then the photo and card.
+-->
+<Section
+  tone="navy"
+  id={id}
+  spacing="none"
+  class="relative isolate overflow-hidden py-10 md:py-12 lg:py-14 4k:py-20"
+  containerClass="grid gap-x-5 gap-y-8 lg:grid-cols-[1.84fr_1fr]"
+>
+  <!-- Soft diagonal light across the dark background. -->
+  <div
+    aria-hidden="true"
+    class="no-reveal pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(115deg,transparent_28%,rgb(255_255_255/0.05)_38%,transparent_46%,transparent_62%,rgb(255_255_255/0.04)_70%,transparent_76%)]"
+  >
+  </div>
+
+  <div class="flex min-w-0 flex-col gap-6 lg:gap-7">
+    <div class="flex flex-col gap-3">
+      <p class="font-pry section-eyebrow font-bold tracking-[0.1em] text-action-hover uppercase">
+        {eyebrow}
+      </p>
+      <h2
+        class="font-pry text-[clamp(2rem,1.2rem+2.4vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.035em] text-white"
+      >
+        {title}
+      </h2>
+      <p class="max-w-2xl parah-text text leading-[1.6] font-light text-white/85">
+        {body}
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-2.5 mt-7">
+      {
+        features.map((feature) => (
+          <li class="group/feature flex items-center gap-3.5 rounded-control  px-4 py-3.5 desc-text leading-snug font-medium text-white transition-colors duration-200 hover:bg-white/[0.11] motion-reduce:transition-none">
+            <Icon
+              name={feature.icon}
+              class="size-6 bg-success p-1 rounded-full text-white transition-transform duration-200 group-hover/feature:scale-110 motion-reduce:transition-none"
+            />
+            {feature.text}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="flex mt-7 w-max flex-col gap-4 rounded-control border border-white/25 p-4 transition-colors duration-200 hover:border-white/50 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+    >
+      <Button
+        href={cta.href}
+        class="w-full min-h-12 bg-action-hover px-7 text-white hover:bg-action-active sm:w-auto"
+      >
+        {cta.label}
+      </Button>
+      <p class="font-pry text-base font-bold text-white">{price}</p>
+    </div>
+  </div>
+
+  <div class="flex min-w-0 flex-col gap-5">
+    <!-- The photo keeps its own shape and only grows if the text beside it is taller. -->
+    <div
+      class="group relative aspect-325/294 flex-auto overflow-hidden rounded-card bg-navy-800 hidden lg:block"
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+      />
+    </div>
+    <div
+      class="lift rounded-card bg-white px-6 py-6 text-navy-900 transition-shadow duration-200 hover:shadow-float lg:px-7"
+    >
+      <p class="font-pry text-[0.625rem] font-bold tracking-[0.1em] text-action uppercase">
+        {aside.label}
+      </p>
+      <p
+        class="mt-3 font-pry text-[clamp(1.35rem,1.05rem+0.8vw,1.75rem)] leading-tight font-bold tracking-[-0.02em]"
+      >
+        {aside.title}
+      </p>
+      <p class="mt-5 border-t border-line pt-4 text-xs text-faint">{aside.note}</p>
+    </div>
+  </div>
+
+  {
+    footnote && (
+      <p class="max-w-2xl section-eyebrow font-pry leading-relaxed text-white/60 lg:col-span-2">
+        {footnote}
+      </p>
+    )
+  }
+</Section>

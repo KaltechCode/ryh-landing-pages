@@ -1,0 +1,745 @@
+---
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import type { IconName, Link } from '../types';
+
+interface Props {
+  id?: string;
+  /** The step number in the small pill above the title. */
+  number: string;
+  title: string;
+  body: string;
+  points: string[];
+  cta: Link;
+  doctor: { name: string; role: string; portrait: string };
+  /** What the picture shows, for screen readers. The picture itself is hidden from them. */
+  previewLabel: string;
+}
+
+const { id, number, title, body, points, cta, doctor, previewLabel } = Astro.props;
+
+/**
+ * The dashboard is drawn in markup, not a screenshot, so it stays sharp at every size. Its words
+ * are an illustration, not content, so they live here and not in the page content file.
+ */
+const tabs: { label: string; icon: IconName; active?: boolean }[] = [
+  { label: 'Home', icon: 'home', active: true },
+  { label: 'Consultations', icon: 'calendar' },
+  { label: 'Learn', icon: 'video' },
+  { label: 'Reports', icon: 'file-text' },
+  { label: 'Messages', icon: 'message-square' },
+];
+
+const countdown = [
+  { value: '3', unit: 'days' },
+  { value: '14', unit: 'hrs' },
+  { value: '22', unit: 'min' },
+];
+
+const rows: {
+  icon: IconName;
+  tone: 'grey' | 'green' | 'yellow' | 'rose';
+  title: string;
+  detail: string;
+  done?: boolean;
+}[] = [
+  {
+    icon: 'clipboard',
+    tone: 'grey',
+    title: 'Your assessment answers',
+    detail: 'Submitted Sun 22 Nov · 4 answers. Dr. Dieter has a copy',
+    done: true,
+  },
+  {
+    icon: 'credit-card',
+    tone: 'green',
+    title: 'Receipt',
+    detail: '$149.00 paid · Visa •••• 4242 · Sun 22 Nov',
+  },
+  {
+    icon: 'video',
+    tone: 'yellow',
+    title: 'Consultation details',
+    detail: 'How to join, what to have ready, how to reschedule',
+  },
+  {
+    icon: 'calendar',
+    tone: 'rose',
+    title: 'About the 12-week program',
+    detail: 'Your $149 fee is credited if you enroll in the Reset within 7 days',
+  },
+];
+---
+
+<Section
+  tone="white"
+  id={id}
+  containerClass="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 xl:gap-[6%]"
+>
+  <div class="flex flex-col items-start gap-5 lg:gap-6">
+    <h2
+      class="max-w-[12em] font-pry section-title leading-[1.15] font-bold tracking-[-0.03em] text-navy-900"
+    >
+      {title}
+    </h2>
+    <p class="max-w-md parah-text leading-[1.6] font-light text-muted lg:max-w-none">
+      {body}
+    </p>
+    <ul class="flex flex-col gap-5 mt-7">
+      {
+        points.map((point) => (
+          <li class="group/point flex items-center gap-3 font-pry parah-text font-medium text-navy-900">
+            <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-success text-white transition-colors duration-200 group-hover/point:bg-success group-hover/point:text-white motion-reduce:transition-none">
+              <Icon name="check" class="size-3.5" />
+            </span>
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="h-15">
+      <Button
+        href={cta.href}
+        variant="secondary"
+        class="bg-action text-white px-6 py-3 border-panel hover:border-navy-900 mt-7 hover:mt-5 transition-all duration-500 hover:bg-white hover:text-action"
+      >
+        {cta.label}
+      </Button>
+    </div>
+  </div>
+
+  <!--
+    Everything inside is drawn from one unit, --pv, which is 1/526 of the figure's width. Sizes are
+    written as multiples of it, so the whole window scales smoothly from a phone to a desktop.
+  -->
+  <figure
+    role="img"
+    aria-label={previewLabel}
+    class="pv-figure lift w-full rounded-[0.8rem] shadow-card"
+  >
+    <div class="pv" aria-hidden="true">
+      <div class="pv-bar"><i></i><i></i><i></i></div>
+      <div class="pv-app">
+        <div class="pv-head">
+          <img
+            src="/images/logo-dark.png"
+            alt=""
+            width="3984"
+            height="1000"
+            loading="lazy"
+            class="pv-logo"
+          />
+          <nav class="pv-tabs">
+            {
+              tabs.map((tab) => (
+                <span class:list={['pv-tab', tab.active && 'is-on']}>
+                  <Icon name={tab.icon} />
+                  {tab.label}
+                </span>
+              ))
+            }
+          </nav>
+          <div class="pv-user">
+            <span class="pv-bell"><Icon name="bell" /></span>
+            <span class="pv-avatar">T</span>
+            Tolu
+            <Icon name="chevron-down" class="pv-caret" />
+          </div>
+        </div>
+
+        <div class="pv-body">
+          <div class="pv-intro">
+            <div>
+              <p class="pv-date">Monday, 23 November</p>
+              <p class="pv-hello">Good morning, Tolu</p>
+              <p class="pv-sub">
+                You’re booked in. Just one small thing to do before your consultation.
+              </p>
+            </div>
+            <span class="pv-confirmed">
+              <Icon name="shield-check" />
+              Booking confirmed · RYH-24811
+            </span>
+          </div>
+
+          <div class="pv-main">
+            <div class="pv-next">
+              <p class="pv-label"><Icon name="video" />Your next consultation</p>
+              <p class="pv-title">Metabolic Reset Fit<br />Consultation</p>
+              <p class="pv-meta">
+                <span><Icon name="calendar" />Thu 26 Nov</span>
+                <span><Icon name="clock" />10:30 AM MST</span>
+                <span><Icon name="video" />30 min</span>
+              </p>
+              <div class="pv-count">
+                {
+                  countdown.map((item) => (
+                    <span>
+                      <b>{item.value}</b>
+                      {item.unit}
+                    </span>
+                  ))
+                }
+              </div>
+              <p class="pv-actions">
+                <span class="pv-orange"><Icon name="calendar" />Add to calendar</span>
+                <span>Reschedule</span>
+              </p>
+              <div class="pv-photo">
+                <img src={doctor.portrait} alt="" width="508" height="603" loading="lazy" />
+                <p class="pv-chip">
+                  <i></i>
+                  <span>
+                    <b>{doctor.name}</b>
+                    {doctor.role}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div class="pv-todo">
+              <p class="pv-todo-label">1 thing to do</p>
+              <svg class="pv-cam" viewBox="0 0 48 46" fill="none">
+                <rect x="26" y="0" width="21" height="14" rx="5" fill="#4a3aa7"></rect>
+                <path d="M31 13.5 29 18l5.5-4z" fill="#4a3aa7"></path>
+                <circle cx="32" cy="7" r="1.4" fill="#fff"></circle>
+                <circle cx="36.5" cy="7" r="1.4" fill="#fff"></circle>
+                <circle cx="41" cy="7" r="1.4" fill="#fff"></circle>
+                <rect x="1" y="16" width="33" height="28" rx="8" fill="#4a3aa7"></rect>
+                <path d="M36 27.5 46 21v20l-10-6.5z" fill="#4a3aa7"></path>
+                <circle cx="17.5" cy="30" r="9.5" fill="#f26a21"></circle>
+                <circle cx="17.5" cy="30" r="5.2" fill="#c9440f"></circle>
+                <circle cx="15.4" cy="27.8" r="1.4" fill="#fff" opacity=".8"></circle>
+              </svg>
+              <p class="pv-todo-title">Test your camera</p>
+              <p class="pv-todo-sub">About 1 minute. It saves time on the day.</p>
+              <p class="pv-todo-chips">
+                <span><Icon name="check" />Assessment</span>
+                <span><Icon name="check" />Payment</span>
+              </p>
+              <p class="pv-start">
+                Start test <Icon name="arrow-right" />
+              </p>
+            </div>
+          </div>
+
+          <ul class="pv-list">
+            {
+              rows.map((row) => (
+                <li>
+                  <span class:list={['pv-ico', `is-${row.tone}`]}>
+                    <Icon name={row.icon} />
+                  </span>
+                  <span class="pv-text">
+                    <b>{row.title}</b>
+                    {row.detail}
+                  </span>
+                  {row.done && (
+                    <span class="pv-done">
+                      <Icon name="check" />
+                      Complete
+                    </span>
+                  )}
+                  <span class="pv-more">
+                    <Icon name="chevron-down" />
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </figure>
+</Section>
+
+<style is:global>
+  /* One unit = 1/526 of the figure width, so every number below is a pixel in the 526px design. */
+  .pv-figure {
+    container-type: inline-size;
+  }
+
+  .pv {
+    --pv: calc(100cqw / 526);
+    position: relative;
+    aspect-ratio: 526 / 349;
+    overflow: hidden;
+    border: 1px solid #dcdbe5;
+    border-radius: inherit;
+    background: #fff;
+    color: #231f40;
+    font-family: var(--font-pry);
+    line-height: 1.25;
+    font-size: calc(var(--pv) * 6.5);
+  }
+
+  .pv svg {
+    display: block;
+    flex-shrink: 0;
+    stroke-width: 2;
+  }
+
+  /* Browser bar */
+  .pv-bar {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pv) * 4.5);
+    height: calc(var(--pv) * 22);
+    padding-left: calc(var(--pv) * 8);
+  }
+  .pv-bar i {
+    width: calc(var(--pv) * 7);
+    height: calc(var(--pv) * 7);
+    border-radius: 50%;
+    background: #d6d5de;
+  }
+
+  /* App */
+  .pv-app {
+    position: absolute;
+    inset: calc(var(--pv) * 22) 0 0;
+    background: #f7f6fb;
+  }
+
+  .pv-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: calc(var(--pv) * 26);
+    padding: 0 calc(var(--pv) * 19);
+    border-bottom: 1px solid #ebeaf1;
+    background: #fff;
+  }
+  .pv-logo {
+    width: auto;
+    height: calc(var(--pv) * 14);
+  }
+  .pv-tabs {
+    display: flex;
+    gap: calc(var(--pv) * 1);
+    padding: calc(var(--pv) * 2);
+    border-radius: calc(var(--pv) * 6);
+    background: #efeef5;
+  }
+  .pv-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 3);
+    padding: calc(var(--pv) * 3.5) calc(var(--pv) * 9);
+    border-radius: calc(var(--pv) * 4);
+    color: #5c5870;
+    font-size: calc(var(--pv) * 6.2);
+    white-space: nowrap;
+  }
+  .pv-tab svg {
+    width: calc(var(--pv) * 6.5);
+    height: calc(var(--pv) * 6.5);
+  }
+  .pv-tab.is-on {
+    background: #fff;
+    color: #231f40;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgb(35 31 64 / 0.1);
+  }
+  .pv-user {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--pv) * 5);
+    font-size: calc(var(--pv) * 6.2);
+    font-weight: 600;
+  }
+  .pv-bell {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pv) * 13);
+    height: calc(var(--pv) * 15);
+    margin-right: calc(var(--pv) * 4);
+    border: 1px solid #dcdbe6;
+    border-radius: calc(var(--pv) * 4);
+    background: #fff;
+  }
+  .pv-bell svg {
+    width: calc(var(--pv) * 7);
+    height: calc(var(--pv) * 7);
+  }
+  .pv-avatar {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pv) * 12);
+    height: calc(var(--pv) * 12);
+    border-radius: 50%;
+    background: #ffd5c6;
+    color: #a23909;
+    font-size: calc(var(--pv) * 6);
+    font-weight: 700;
+  }
+  .pv-caret {
+    width: calc(var(--pv) * 6);
+    height: calc(var(--pv) * 6);
+    color: #77738a;
+  }
+
+  /* Page */
+  .pv-body {
+    padding: calc(var(--pv) * 13) calc(var(--pv) * 58) 0 calc(var(--pv) * 59);
+  }
+  .pv-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .pv-date {
+    color: #77738a;
+    font-size: calc(var(--pv) * 5.6);
+  }
+  .pv-hello {
+    margin-top: calc(var(--pv) * 2);
+    font-size: calc(var(--pv) * 14);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .pv-sub {
+    margin-top: calc(var(--pv) * 2);
+    color: #5c5870;
+    font-size: calc(var(--pv) * 6);
+  }
+  .pv-confirmed {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 3);
+    padding: calc(var(--pv) * 3) calc(var(--pv) * 6);
+    border: 1px solid #bfe6cf;
+    border-radius: calc(var(--pv) * 3);
+    background: #e3f5ea;
+    color: #1f7a4d;
+    font-size: calc(var(--pv) * 5.4);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pv-confirmed svg {
+    width: calc(var(--pv) * 6);
+    height: calc(var(--pv) * 6);
+  }
+
+  .pv-main {
+    display: grid;
+    grid-template-columns: 270fr 132fr;
+    gap: calc(var(--pv) * 7);
+    height: calc(var(--pv) * 138);
+    margin-top: calc(var(--pv) * 9);
+  }
+
+  /* Next consultation (positioned in design pixels from the card's top-left corner) */
+  .pv-next {
+    position: relative;
+    border-radius: calc(var(--pv) * 5);
+    background: #1d1b37;
+    color: #fff;
+  }
+  .pv-next > * {
+    position: absolute;
+    left: calc(var(--pv) * 15);
+  }
+  .pv-label {
+    top: calc(var(--pv) * 16);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pv) * 3);
+    color: #c9c6dc;
+    font-size: calc(var(--pv) * 5.6);
+  }
+  .pv-label svg,
+  .pv-meta svg {
+    width: calc(var(--pv) * 6);
+    height: calc(var(--pv) * 6);
+  }
+  .pv-title {
+    top: calc(var(--pv) * 31);
+    font-size: calc(var(--pv) * 12);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+  .pv-meta {
+    top: calc(var(--pv) * 60);
+    display: flex;
+    gap: calc(var(--pv) * 9);
+    color: #d8d6e6;
+    font-size: calc(var(--pv) * 5.4);
+  }
+  .pv-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 3);
+  }
+  .pv-count {
+    top: calc(var(--pv) * 77);
+    display: flex;
+    gap: calc(var(--pv) * 8);
+  }
+  .pv-count span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(var(--pv) * 29);
+    height: calc(var(--pv) * 28);
+    padding-top: calc(var(--pv) * 10);
+    overflow: hidden;
+    border-radius: calc(var(--pv) * 3);
+    background: #34306a;
+    color: #bdbad6;
+    font-size: calc(var(--pv) * 4.6);
+    position: relative;
+  }
+  .pv-count span::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--pv) * 7);
+    background: #f1a58c;
+  }
+  .pv-count b {
+    color: #fff;
+    font-size: calc(var(--pv) * 10.5);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+  .pv-actions {
+    top: calc(var(--pv) * 109);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pv) * 8);
+    font-size: calc(var(--pv) * 5.8);
+    font-weight: 600;
+  }
+  .pv-orange {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 4);
+    height: calc(var(--pv) * 18);
+    padding: 0 calc(var(--pv) * 9);
+    border-radius: calc(var(--pv) * 3);
+    background: #e84b1a;
+    font-weight: 700;
+  }
+  .pv-orange svg {
+    width: calc(var(--pv) * 6.5);
+    height: calc(var(--pv) * 6.5);
+  }
+  .pv-photo {
+    top: calc(var(--pv) * 15);
+    left: calc(var(--pv) * 170);
+    width: calc(var(--pv) * 84);
+    height: calc(var(--pv) * 108);
+    overflow: hidden;
+    border-radius: calc(var(--pv) * 4);
+    background: #e08a45;
+  }
+  .pv-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .pv-chip {
+    position: absolute;
+    left: calc(var(--pv) * 6);
+    bottom: calc(var(--pv) * 5);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pv) * 4);
+    padding: calc(var(--pv) * 3) calc(var(--pv) * 6) calc(var(--pv) * 3) calc(var(--pv) * 4);
+    border-radius: calc(var(--pv) * 3);
+    background: #fff;
+    color: #231f40;
+  }
+  .pv-chip i {
+    width: calc(var(--pv) * 8);
+    height: calc(var(--pv) * 8);
+    border-radius: 50%;
+    background: #e84b1a;
+  }
+  .pv-chip span {
+    display: flex;
+    flex-direction: column;
+    color: #77738a;
+    font-size: calc(var(--pv) * 4);
+  }
+  .pv-chip b {
+    color: #231f40;
+    font-size: calc(var(--pv) * 5);
+    font-weight: 700;
+  }
+
+  /* One thing to do */
+  .pv-todo {
+    position: relative;
+    border-radius: calc(var(--pv) * 5);
+    background: #fde3da;
+    text-align: center;
+  }
+  .pv-todo > * {
+    position: absolute;
+  }
+  .pv-todo-label {
+    top: calc(var(--pv) * 13);
+    left: calc(var(--pv) * 12);
+    color: #d04114;
+    font-size: calc(var(--pv) * 5);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  .pv-cam {
+    top: calc(var(--pv) * 20);
+    left: 50%;
+    width: calc(var(--pv) * 38);
+    height: calc(var(--pv) * 36);
+    transform: translateX(-50%);
+  }
+  .pv-todo-title {
+    top: calc(var(--pv) * 62);
+    inset-inline: 0;
+    font-size: calc(var(--pv) * 9);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .pv-todo-sub {
+    top: calc(var(--pv) * 76);
+    inset-inline: 0;
+    color: #5c5870;
+    font-size: calc(var(--pv) * 5);
+  }
+  .pv-todo-chips {
+    top: calc(var(--pv) * 91);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--pv) * 5);
+  }
+  .pv-todo-chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 2);
+    padding: calc(var(--pv) * 2) calc(var(--pv) * 4);
+    border: 1px solid #f3c9bb;
+    border-radius: calc(var(--pv) * 3);
+    background: #fff;
+    font-size: calc(var(--pv) * 4.6);
+    font-weight: 600;
+  }
+  .pv-todo-chips svg {
+    width: calc(var(--pv) * 5);
+    height: calc(var(--pv) * 5);
+    color: #1f7a4d;
+  }
+  .pv-start {
+    top: calc(var(--pv) * 109);
+    inset-inline: calc(var(--pv) * 12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pv) * 4);
+    height: calc(var(--pv) * 18);
+    border-radius: calc(var(--pv) * 3);
+    background: #e84b1a;
+    color: #fff;
+    font-size: calc(var(--pv) * 5.8);
+    font-weight: 700;
+  }
+  .pv-start svg {
+    width: calc(var(--pv) * 7);
+    height: calc(var(--pv) * 7);
+  }
+
+  /* List of steps. The window is cut off partway down the last row, as in the design. */
+  .pv-list {
+    margin-top: calc(var(--pv) * 11);
+    border: 1px solid #e8e7ef;
+    border-radius: calc(var(--pv) * 5);
+    background: #fff;
+    list-style: none;
+  }
+  .pv-list li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pv) * 8);
+    height: calc(var(--pv) * 27);
+    padding: 0 calc(var(--pv) * 9) 0 calc(var(--pv) * 8);
+  }
+  .pv-list li + li {
+    border-top: 1px solid #efeef4;
+  }
+  .pv-ico {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pv) * 14);
+    height: calc(var(--pv) * 14);
+    border-radius: calc(var(--pv) * 3);
+  }
+  .pv-ico svg {
+    width: calc(var(--pv) * 8);
+    height: calc(var(--pv) * 8);
+  }
+  .pv-ico.is-grey {
+    background: #dedde6;
+    color: #4a4660;
+  }
+  .pv-ico.is-green {
+    background: #b9ecd0;
+    color: #1f7a4d;
+  }
+  .pv-ico.is-yellow {
+    background: #ffd84d;
+    color: #4a3d00;
+  }
+  .pv-ico.is-rose {
+    background: #e4dedc;
+    color: #4a4660;
+  }
+  .pv-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    color: #77738a;
+    font-size: calc(var(--pv) * 5.3);
+  }
+  .pv-text b {
+    margin-bottom: calc(var(--pv) * 1.5);
+    color: #231f40;
+    font-size: calc(var(--pv) * 6.6);
+    font-weight: 700;
+  }
+  .pv-done {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pv) * 2.5);
+    padding: calc(var(--pv) * 2.5) calc(var(--pv) * 5);
+    border: 1px solid #bfe6cf;
+    border-radius: calc(var(--pv) * 3);
+    background: #e3f5ea;
+    color: #1f7a4d;
+    font-size: calc(var(--pv) * 5);
+    font-weight: 600;
+  }
+  .pv-done svg {
+    width: calc(var(--pv) * 5);
+    height: calc(var(--pv) * 5);
+  }
+  .pv-more {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pv) * 11);
+    height: calc(var(--pv) * 11);
+    border-radius: 50%;
+    background: #e9e8ef;
+  }
+  .pv-more svg {
+    width: calc(var(--pv) * 6);
+    height: calc(var(--pv) * 6);
+  }
+</style>

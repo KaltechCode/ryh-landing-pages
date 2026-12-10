@@ -53,14 +53,17 @@ const { id, badge, title, body, items, price, priceNote, cta, fineprint, runtime
     <div
       class="band-dark relative flex min-h-64 items-center justify-center overflow-hidden bg-navy-900 p-6 md:p-10"
     >
-      <div class="relative w-full max-w-sm">
+      <div class="group relative w-full max-w-sm">
         {
           previews.map((video, index) => (
             <div
               class:list={[
+                'transition duration-500 ease-out motion-reduce:transition-none',
                 index === previews.length - 1 ? 'relative' : 'absolute inset-0',
-                index === 0 && '-translate-x-4 -translate-y-4 rotate-[-6deg] opacity-60',
-                index === 1 && '-translate-x-2 -translate-y-2 rotate-[-3deg] opacity-80',
+                index === 0 &&
+                  '-translate-x-4 -translate-y-4 rotate-[-6deg] opacity-60 group-hover:-translate-x-8 group-hover:-translate-y-6 group-hover:rotate-[-10deg] group-hover:opacity-80',
+                index === 1 &&
+                  '-translate-x-2 -translate-y-2 rotate-[-3deg] opacity-80 group-hover:-translate-x-4 group-hover:-translate-y-3 group-hover:rotate-[-5deg]',
               ]}
             >
               <VideoThumb
@@ -74,7 +77,7 @@ const { id, badge, title, body, items, price, priceNote, cta, fineprint, runtime
           ))
         }
         <span
-          class="absolute -right-2 -bottom-6 rounded-panel bg-action px-4 py-3 text-white shadow-float md:-right-6"
+          class="absolute -right-2 -bottom-6 rounded-panel bg-action px-4 py-3 text-white shadow-float transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none md:-right-6"
         >
           <span class="block text-lg leading-none font-extrabold">{runtime.value}</span>
           <span class="text-xs font-semibold">{runtime.label}</span>

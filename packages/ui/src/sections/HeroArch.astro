@@ -36,7 +36,7 @@ const { badge, title, body, actions, proof, portrait, floats } = Astro.props;
             proof.initials.map((initial, index) => (
               <span
                 class:list={[
-                  'flex size-8 items-center justify-center rounded-full text-xs font-bold text-white ring-2 ring-navy-900',
+                  'flex size-8 items-center justify-center rounded-full text-xs font-bold text-white ring-2 ring-navy-900 transition-transform duration-200 hover:z-10 hover:-translate-y-1 motion-reduce:transition-none',
                   ['bg-action', 'bg-navy-700', 'bg-success', 'bg-navy-800'][index % 4],
                 ]}
               >
@@ -54,14 +54,14 @@ const { badge, title, body, actions, proof, portrait, floats } = Astro.props;
     >
       <div class="absolute -inset-6 -z-10 rounded-full bg-action/20 blur-3xl"></div>
       <div
-        class="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-linear-to-b from-navy-700 to-navy-800 shadow-float"
+        class="group relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-linear-to-b from-navy-700 to-navy-800 shadow-float"
       >
         <img
           src={portrait.src}
           alt={portrait.alt}
           width="508"
           height="603"
-          class="size-full object-cover object-top"
+          class="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
         />
       </div>
       <div

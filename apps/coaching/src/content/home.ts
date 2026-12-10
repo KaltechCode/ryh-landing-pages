@@ -1,6 +1,5 @@
 import {
   createFooter,
-  createPricingTiers,
   createRoutes,
   doctor,
   pricingFootnote,
@@ -8,7 +7,16 @@ import {
   storiesDisclaimer,
 } from '@ryh/content';
 import { sites, type Linker } from '@ryh/sites';
-import type { Cta, CourseModule, ShellContent, Step, WheelNode } from '@ryh/ui/types';
+import type {
+  Cta,
+  CourseModule,
+  CoursePhase,
+  OfferFeature,
+  ShellContent,
+  Step,
+  WheelNode,
+} from '@ryh/ui/types';
+import { main_url } from '../../../../packages/content/src/routes';
 
 /**
  * Everything the 12-week coaching page says. No markup here and no hardcoded origins.
@@ -234,16 +242,76 @@ export function createHome(link: Linker) {
       cta: { label: 'Watch his story', href: '#stories' },
       note: 'Personal experience, not a promise of results.',
     },
+    doctorHistory: {
+      id: 'story',
+      eyebrow: 'My story',
+      title: "I understand because *I've been there.*",
+      note: 'My struggle with stubborn weight and metabolic health is personal. And the frustrating part? I was a physician.',
+      image: {
+        src: '/images/doctor-history.png',
+        alt: `${doctor.shortName} in 2019, in April 2025 and in June 2025.`,
+        width: 1200,
+        height: 800,
+      },
+      caption: {
+        left: `${doctor.shortName}, 2019 to 2025`,
+        right: 'Personal photos · individual results vary',
+      },
+      quote: {
+        text: "The biggest transformation wasn't what happened on the scale. It was what happened in my *understanding.*",
+        body: 'I realized that I had spent years fighting my body without fully understanding why it was fighting back. That experience changed the direction of my work as a physician.',
+      },
+      entries: [
+        {
+          period: '2019',
+          title: 'The heaviest I had ever been.',
+          body: '220 pounds. Early prediabetes, a protruding belly, and a sweet tooth and cravings almost every day. I knew medicine, but I was still struggling with my own health.',
+          tags: ['220 lb', 'Early prediabetes'],
+        },
+        {
+          period: 'The extreme months',
+          title: 'I went to extremes. It looked like success.',
+          body: "Extreme dieting and intense exercise for about six months. I lost 50 pounds, but I couldn't sustain the way I had gotten there.",
+          tags: ['−50 lb', 'Not sustainable'],
+        },
+        {
+          period: 'April 2025',
+          title: 'I was lighter, but I was still stuck.',
+          body: 'The cravings were still there. Poor sleep, low energy, digestive trouble. I started accepting it as my new normal: maybe this is just where my weight is going to stay.',
+        },
+        {
+          period: 'June 2025',
+          title: 'I stopped trying harder, and started understanding.',
+          body: 'In two months, another 14 pounds and, for the first time, my ideal body-weight range. My prediabetes reversed. Cravings improved, sleep and energy came back.',
+          tags: ['−14 lb more', 'Prediabetes reversed'],
+        },
+      ],
+    },
+    coachingDashboard: {
+      id: 'coaching',
+      number: '05',
+      title: 'Coached by a physician, live',
+      body: 'Weekly group coaching with a licensed MD and a small cohort of 12, plus a private community between sessions.',
+      points: ['Live weekly sessions', '12 places per cohort', 'Private member community'],
+      cta: { label: 'Meet your care team', href: '#doctor' },
+      doctor: {
+        name: doctor.shortName,
+        role: 'Lead Physician',
+        portrait: doctor.portrait.src,
+      },
+      previewLabel:
+        'A preview of the member dashboard: your next consultation with a countdown, one task to finish before it, and your assessment, receipt and visit details.',
+    },
     curriculum: {
       id: 'curriculum',
       eyebrow: 'The curriculum',
       title: 'Thirteen modules. One experiment a week.',
       body: 'Each week pairs a short lesson with one small experiment you run in your own life, then bring back to the group.',
       phases: [
-        { label: 'Weeks 0–4 · Understand', tone: 'navy' as const },
-        { label: 'Weeks 5–8 · Reset', tone: 'orange' as const },
-        { label: 'Weeks 9–12 · Sustain', tone: 'green' as const },
-      ],
+        { name: 'Understand', weeks: 'Weeks 0–4', tone: 'navy', from: 0, to: 4 },
+        { name: 'Reset', weeks: 'Weeks 5–8', tone: 'orange', from: 5, to: 8 },
+        { name: 'Sustain', weeks: 'Weeks 9–12', tone: 'green', from: 9, to: 12 },
+      ] satisfies CoursePhase[],
       included: {
         title: 'What is included',
         items: [
@@ -265,11 +333,32 @@ export function createHome(link: Linker) {
       note: storiesDisclaimer,
       stories,
     },
-    pricing: {
+    /** The price and what the Reset includes. `pricing` is the id the page's buttons jump to. */
+    offer: {
       id: 'pricing',
-      eyebrow: 'Pricing',
-      title: 'Start small, or start the Reset.',
-      tiers: createPricingTiers(link),
+      eyebrow: 'The 12-week Metabolic Reset',
+      title: 'A coaching, not a diet.',
+      body: 'Twelve weeks with Dr. Dieter and a small group working on the same thing. You learn why your body does what it does, then change it one habit at a time.',
+      features: [
+        { icon: 'users', text: 'Live group coaching with Dr. Dieter every week' },
+        { icon: 'calendar-check', text: 'Cohorts capped at 12, so coaching stays useful' },
+        { icon: 'file-text', text: 'The Complete Metabolic Course included: 55 lessons' },
+        { icon: 'copy', text: 'A weekly experiment, reflection prompts and check-ins' },
+        { icon: 'target', text: 'Full-color Participant Workbook and a 90-day Reclaim Roadmap' },
+      ] satisfies OfferFeature[],
+      cta: { label: 'Explore the coaching', href: '#curriculum' },
+      price: '$1,497 or 3 × $549',
+      image: {
+        src: '/images/coaching-group.png',
+        alt: 'Three women sitting outdoors, laughing together.',
+        width: 315,
+        height: 285,
+      },
+      aside: {
+        label: 'Next cohort',
+        title: 'Starts Mon, 11 January',
+        note: 'Weekly live coaching · 12 places per cohort',
+      },
       footnote: pricingFootnote,
     },
     closing: {

@@ -1,7 +1,6 @@
 import {
   channels,
   createFooter,
-  createPricingTiers,
   createRoutes,
   doctor,
   pricingFootnote,
@@ -13,6 +12,7 @@ import type {
   ApproachCard,
   ComparisonRow,
   Cta,
+  OfferFeature,
   Pillar,
   ShellContent,
   Stat,
@@ -208,13 +208,32 @@ export function createHome(link: Linker) {
         { label: 'All episodes', href: routes.media, icon: 'video' },
       ] satisfies Cta[],
     },
-    pricing: {
+    /** The price and what the Fit Consultation includes. `pricing` is the id the buttons jump to. */
+    offer: {
       id: 'pricing',
-      eyebrow: 'Pricing',
-      title: 'Talk to a doctor first, or start the Reset.',
-      tiers: createPricingTiers(link),
+      eyebrow: 'The Fit Consultation',
+      title: 'Thirty minutes, one clear answer.',
+      body: 'Talk it through one-to-one with Dr. Dieter and leave knowing which metabolic drivers are most likely holding your weight in place.',
+      features: [
+        { icon: 'user', text: 'One-to-one with Dr. Dieter, a licensed MD' },
+        { icon: 'message-square', text: 'A plain-English read of your drivers' },
+        { icon: 'video', text: 'Thirty minutes, held online' },
+        { icon: 'credit-card', text: 'Credited if you enroll in the Reset within 7 days' },
+      ] satisfies OfferFeature[],
+      cta: { label: 'Book a Fit Consultation', href: routes.book },
+      price: '$149 · 30 minutes',
+      image: {
+        src: doctor.portrait.src,
+        alt: doctor.portrait.alt,
+        width: 508,
+        height: 603,
+      },
+      aside: {
+        label: 'Then, if it fits',
+        title: 'Join the 12-week Reset',
+        note: 'Your $149 is credited when you enroll within 7 days',
+      },
       footnote: pricingFootnote,
-      tone: 'white' as const,
     },
     closing: {
       title: 'Understand the cause. Then {change it.}',

@@ -32,7 +32,7 @@ const { content, year } = Astro.props;
                 <a
                   href={social.href}
                   aria-label={social.label}
-                  class="flex size-10 items-center justify-center rounded-full text-white transition-colors hover:text-action"
+                  class="flex size-10 items-center justify-center rounded-full text-white transition duration-200 hover:-translate-y-0.5 hover:scale-110 hover:text-action motion-reduce:transition-none"
                 >
                   <Icon name={social.icon} filled={social.icon === 'tiktok'} class="size-5" />
                 </a>
@@ -45,14 +45,14 @@ const { content, year } = Astro.props;
       <nav aria-label="Footer" class="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-3.5">
         {
           content.columns.map((column) => (
-            <div class="rounded-xl bg-[#151730] px-4 pt-5 pb-4 xl:px-5 xl:pt-5.5 xl:pb-7">
+            <div class="rounded-xl bg-[#151730] px-4 pt-5 pb-4 transition-colors duration-300 hover:bg-[#1b1e3d] xl:px-5 xl:pt-5.5 xl:pb-7">
               <h2 class="font-pry parah-text font-semibold text-white">{column.title}</h2>
               <ul class="mt-4 flex flex-col gap-3.5 xl:gap-7.5">
                 {column.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
-                      class="block font-pry section-eyebrow leading-[1.4] font-light text-white/90 hover:text-white hover:underline"
+                      class="block font-pry section-eyebrow leading-[1.4] font-light text-white/90 transition duration-200 hover:translate-x-1 hover:text-white hover:underline motion-reduce:transition-none"
                     >
                       {link.label}
                     </a>

@@ -35,7 +35,9 @@ const { quote, attribution, topicsLabel, topics, note } = Astro.props;
         parah-text
         "
             >
-              <Chip class="py-1.5 px-3">{topic}</Chip>
+              <Chip class="py-3 px-6 desc-text! font-medium! transition-colors duration-200 hover:bg-white hover:text-action hover:ring-action/30">
+                {topic}
+              </Chip>
             </li>
           ))
         }

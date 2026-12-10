@@ -14,8 +14,15 @@ describe('coaching content', () => {
     );
   });
 
-  it('opens the accordion on a module that exists', () => {
-    expect(home.curriculum.modules[1]).toBeDefined();
+  it('puts every module in exactly one step, with no gaps between steps', () => {
+    const { phases, modules } = home.curriculum;
+    for (const module of modules) {
+      const week = Number(module.number);
+      expect(phases.filter((phase) => week >= phase.from && week <= phase.to)).toHaveLength(1);
+    }
+    phases.slice(1).forEach((phase, index) => {
+      expect(phase.from).toBe(phases[index]!.to + 1);
+    });
   });
 
   it('marks exactly one step as the highlighted one', () => {
@@ -37,7 +44,7 @@ describe('coaching content', () => {
 
   it('names a section id for every in-page link', () => {
     const ids = new Set(
-      [home.steps.id, home.doctor.id, home.curriculum.id, home.stories.id, home.pricing.id].map(
+      [home.steps.id, home.doctor.id, home.curriculum.id, home.stories.id, home.offer.id].map(
         (id) => `#${id}`,
       ),
     );

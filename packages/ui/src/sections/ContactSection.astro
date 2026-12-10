@@ -1,0 +1,257 @@
+---
+import Section from '../layout/Section.astro';
+import FormField from '../ui/FormField.astro';
+import Icon from '../ui/Icon.astro';
+import { MESSAGE_LIMIT, REQUEST_TYPES } from '../lib/contact-form';
+import type { ContactDetail, Link } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  details: ContactDetail[];
+  image: { src: string; alt: string; width: number; height: number };
+  form: {
+    title: string;
+    note: string;
+    /** The full URL the request is posted to. */
+    endpoint: string;
+    submitLabel: string;
+    consent: string;
+    privacy: Link;
+    /** Shown when sending fails, so nobody is left with nowhere to go. */
+    fallbackEmail: string;
+  };
+}
+
+const { id, eyebrow, title, intro, details, image, form } = Astro.props;
+---
+
+<!--
+  One column on phones in this order: heading and intro, the form, then the contact details. The
+  photo only appears from tablets up. From `lg` the form takes the right column across both rows.
+-->
+<Section
+  tone="canvas"
+  id={id}
+  spacing="tight"
+  containerClass="grid gap-x-12 gap-y-10 lg:grid-cols-[1.3fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 xl:gap-x-[4.5%]"
+>
+  <div class="flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:gap-5">
+    <p class="font-pry section-eyebrow font-bold tracking-[0.14em] text-action uppercase">
+      {eyebrow}
+    </p>
+    <h1 class="font-pry section-title leading-[1.02] font-bold tracking-[-0.04em] text-navy-900">
+      {title}
+    </h1>
+    <p class="max-w-md parah-text leading-[1.6] font-light text-muted lg:max-w-none">
+      {intro}
+    </p>
+  </div>
+
+  <div
+    data-contact-form
+    data-endpoint={form.endpoint}
+    data-fallback-email={form.fallbackEmail}
+    class="rounded-card border border-line bg-white p-5 shadow-card sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start xl:p-8"
+  >
+    <div data-view="form" class="px-5 py-7">
+      <h2 class="font-pry box-title leading-tight font-bold tracking-[-0.02em] text-navy-900">
+        {form.title}
+      </h2>
+      <p class="mt-1 parah-text text-muted">{form.note}</p>
+
+      <form novalidate class="mt-7 flex flex-col gap-10" aria-label={form.title}>
+        <FormField
+          name="name"
+          label="Full name"
+          hint="As you’d like us to address you."
+          autocomplete="name"
+          required
+        />
+
+        <div class="grid gap-5 sm:grid-cols-2 sm:gap-4">
+          <FormField
+            name="email"
+            label="Email"
+            hint="We reply here first."
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            required
+          />
+          <FormField
+            name="phone"
+            label="Phone"
+            hint="Only if a call is easier."
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+          />
+        </div>
+
+        <FormField
+          name="requestType"
+          label="Request type"
+          hint="Consultation, coaching, courses, billing, technical help or other."
+          as="select"
+          options={REQUEST_TYPES}
+          emptyLabel="Choose a request type"
+          required
+        />
+
+        <FormField
+          name="message"
+          label="Additional info / description"
+          hint={`Optional · up to ${MESSAGE_LIMIT} characters`}
+          as="textarea"
+          rows={4}
+        />
+
+        <!-- A person never sees this field. A bot that fills it in is ignored. -->
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label>
+            Leave this field empty
+            <input type="text" name="company" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <div data-field="consent" class="group flex flex-col">
+          <label class="group/check flex cursor-pointer items-start gap-3 parah-text text-muted">
+            <input
+              type="checkbox"
+              name="consent"
+              id="contact-consent"
+              aria-describedby="contact-consent-hint"
+              class="peer sr-only"
+            />
+            <span
+              aria-hidden="true"
+              class="mt-px flex size-4 shrink-0 items-center justify-center rounded-[0.2rem] border border-navy-900/40 bg-white transition-colors duration-200 group-hover/check:border-navy-900 peer-checked:border-action peer-checked:bg-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action group-data-[invalid=true]:border-red-600 motion-reduce:transition-none"
+            >
+              <Icon
+                name="check"
+                class="size-3 scale-50 text-white opacity-0 transition duration-150 group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100 motion-reduce:transition-none"
+              />
+            </span>
+            <span class="transition-colors duration-200 group-hover/check:text-navy-900"
+              >{form.consent}</span
+            >
+          </label>
+          <p
+            id="contact-consent-hint"
+            data-hint
+            data-default=""
+            aria-live="polite"
+            class="mt-1.5 section-text leading-snug font-medium text-red-700 empty:hidden"
+          >
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <p
+            data-form-error
+            role="alert"
+            hidden
+            class="rounded-panel border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+          >
+          </p>
+          <button
+            type="submit"
+            data-submit
+            data-label={form.submitLabel}
+            class="w-full cursor-pointer rounded-panel bg-action-hover px-4 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-action-active hover:shadow-lg hover:shadow-action/30 focus-visible:outline-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <span data-submit-label>{form.submitLabel}</span>
+          </button>
+        </div>
+
+        <p class="section-text leading-snug text-faint">
+          We use your details only to answer this request. Read our
+          <a
+            href={form.privacy.href}
+            class="underline underline-offset-2 transition-colors duration-200 hover:text-action"
+            >{form.privacy.label}</a
+          >.
+        </p>
+      </form>
+    </div>
+
+    <div
+      data-view="done"
+      hidden
+      tabindex="-1"
+      role="status"
+      class="flex flex-col items-start gap-4 py-6 outline-none sm:py-10"
+    >
+      <span
+        class="flex size-12 items-center justify-center rounded-full bg-success/15 text-success"
+      >
+        <Icon name="check" class="size-6" />
+      </span>
+      <h2 class="font-pry box-title leading-tight font-bold tracking-[-0.02em] text-navy-900">
+        Thank you, <span data-done-name></span>.
+      </h2>
+      <p class="max-w-sm text-sm leading-relaxed text-muted">
+        Your request is with the care team. A reply will reach you within one working day.
+      </p>
+      <button
+        type="button"
+        data-again
+        class="cursor-pointer rounded-panel border border-navy-900/30 bg-white px-4 py-2.5 text-sm font-bold text-navy-900 transition-colors duration-200 hover:border-navy-900 hover:bg-canvas"
+      >
+        Send another request
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 lg:col-start-1 lg:row-start-2 lg:gap-16 lg:mt-16">
+    <ul class="flex flex-col gap-7">
+      {
+        details.map((detail) => (
+          <li class="group/detail flex items-center gap-3.5">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-[#dcdaf0] text-navy-900 transition-colors duration-200 group-hover/detail:bg-action-hover group-hover/detail:text-white motion-reduce:transition-none">
+              <Icon
+                name={detail.icon}
+                class="size-[1.125rem] transition-transform duration-200 group-hover/detail:scale-110 motion-reduce:transition-none"
+              />
+            </span>
+            <div class="flex min-w-0 flex-col">
+              <span class="parah-text leading-tight text-faint">{detail.label}</span>
+              {detail.href ? (
+                <a
+                  href={detail.href}
+                  class="desc-text leading-snug font-bold break-words text-navy-900 underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-action hover:decoration-current"
+                >
+                  {detail.value}
+                </a>
+              ) : (
+                <span class="desc-text leading-snug font-bold text-navy-900">{detail.value}</span>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="group relative hidden xl:min-h-none flex-1 overflow-hidden rounded-control md:block"
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        class="absolute inset-0 size-full object-cover w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+      />
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { initContactForm } from '../lib/init-contact-form';
+
+  document.querySelectorAll<HTMLElement>('[data-contact-form]').forEach(initContactForm);
+</script>

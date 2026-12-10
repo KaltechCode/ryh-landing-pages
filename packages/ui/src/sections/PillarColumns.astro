@@ -26,7 +26,7 @@ const { id, eyebrow, title, cta, pillars } = Astro.props;
   >
     {
       pillars.map((pillar) => (
-        <li class="flex flex-col gap-3 border px-5 py-7 rounded-card border-white/15 pt-5">
+        <li class="lift flex flex-col gap-3 border px-5 py-7 rounded-card border-white/15 pt-5 hover:border-white/40 hover:bg-white/5">
           <span class="text-4xl font-extrabold text-action">{pillar.number}</span>
           <h3 class="box-title font-medium mt-3">{pillar.title}</h3>
           <p class="parah-text leading-relaxed text-gray-100 my-5">{pillar.body}</p>

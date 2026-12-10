@@ -29,7 +29,7 @@ const { id, eyebrow, title, tiers, footnote, tone = 'canvas' } = Astro.props;
       tiers.map((tier) => (
         <li
           class:list={[
-            'relative flex flex-col gap-7 rounded-card p-6 lg:p-8 lg:py-16 xl:p-10  shadow-card  md:p-7 hover:shadow-2xl transition-all duration-300 md:p-10',
+            'relative flex flex-col gap-7 rounded-card p-6 lg:p-8 lg:py-16 xl:p-10  shadow-card  md:p-7 lift md:p-10',
             tier.featured ? 'band-dark bg-navy-900 text-white' : 'bg-white text-navy-900',
           ]}
         >

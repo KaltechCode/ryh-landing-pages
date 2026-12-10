@@ -1,0 +1,136 @@
+---
+import Section from '../layout/Section.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { parseRich } from '../lib/rich';
+import type { HistoryEntry } from '../types';
+
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  note: string;
+  image: { src: string; alt: string; width: number; height: number };
+  caption: { left: string; right: string };
+  quote: { text: string; body: string };
+  entries: HistoryEntry[];
+  /** Which year is open first. Defaults to the last one. */
+  openIndex?: number;
+}
+
+const { id, eyebrow, title, note, image, caption, quote, entries, openIndex } = Astro.props;
+const firstOpen = openIndex ?? 0;
+
+/** In this section an accent is italic in the action color, in the same sans as the headline. */
+const accent = (text: string) => parseRich(text);
+---
+
+<Section
+  tone="white"
+  id={id}
+  containerClass="grid gap-x-10 gap-y-16 lg:gap-y-8 lg:grid-cols-2 lg:gap-x-[4.6%]"
+>
+  <div class="flex flex-col gap-3 lg:mb-6">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2
+      class="font-pry text-[clamp(2rem,1.2rem+2.6vw,3.75rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-navy-900"
+    >
+      {
+        accent(title).map((part) =>
+          part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
+        )
+      }
+    </h2>
+  </div>
+  <p class="parah-text leading-[1.6] font-light text-muted lg:mb-6 lg:self-center lg:pl-[26%]">
+    {note}
+  </p>
+
+  <figure class="lg:col-start-1 lg:row-start-2">
+    <div class="group overflow-hidden rounded-card">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        class="aspect-3/2 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+      />
+    </div>
+    <figcaption
+      class="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 font-pry text-xs font-light text-faint"
+    >
+      <span>{caption.left}</span>
+      <span>{caption.right}</span>
+    </figcaption>
+  </figure>
+
+  <blockquote
+    class="lift flex flex-col gap-4 rounded-card bg-canvas p-6 md:p-8 xl:p-10 lg:col-start-1 lg:row-start-3"
+  >
+    <span
+      aria-hidden="true"
+      class="block h-8 font-pry text-7xl leading-[0.9] font-extrabold text-action">&ldquo;</span
+    >
+    <p class="box-title leading-[1.3] font-semibold text-navy-900">
+      {
+        accent(quote.text).map((part) =>
+          part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
+        )
+      }
+    </p>
+    <p class="parah-text leading-[1.65] font-light text-muted">
+      {quote.body}
+    </p>
+  </blockquote>
+
+  <ol
+    data-hover-accordion
+    class="relative flex flex-col gap-10 before:absolute before:top-2 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-line lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:justify-between lg:gap-0"
+  >
+    {
+      entries.map((entry, index) => (
+        <li>
+          <details name="history" open={index === firstOpen} class="accordion-item group relative">
+            <summary class="relative flex cursor-pointer flex-col gap-2 py-2 pl-8 xl:pl-10">
+              <span
+                aria-hidden="true"
+                class="absolute top-2.5 left-0 flex size-4 items-center justify-center rounded-full border-2 border-line bg-white transition-colors duration-300 group-open:border-action group-open:bg-action"
+              >
+                <span class="size-1.5 rounded-full bg-faint transition-colors duration-300 group-open:bg-white" />
+              </span>
+              <span class="font-pry parah-text leading-none font-bold tracking-[0.12em] text-faint uppercase transition-colors duration-300 group-open:text-action">
+                {entry.period}
+              </span>
+              <span class="parah-text leading-[1.25] font-bold tracking-[-0.01em] text-navy-900">
+                {entry.title}
+              </span>
+              <p class="parah-text leading-[1.65] font-light text-muted xl:w-[80%] hidden lg:block  mt-3 ">
+                {entry.body}
+              </p>
+            </summary>
+            <div class="flex flex-col gap-3 pt-1 pb-3 pl-8 xl:pl-10">
+              <p class="parah-text leading-[1.65] font-light text-muted xl:w-[80%] 400:w-[80%] lg:hidden">
+                {entry.body}
+              </p>
+              {entry.tags && entry.tags.length > 0 && (
+                <ul class="flex flex-wrap gap-2 mt-3">
+                  {entry.tags.map((tag) => (
+                    <li class="inline-flex rounded-panel px-4 py-2 font-pry link-text font-bold text-white bg-action">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<script>
+  import { initHoverAccordion } from '../lib/hover-accordion';
+
+  document.querySelectorAll<HTMLElement>('[data-hover-accordion]').forEach(initHoverAccordion);
+</script>

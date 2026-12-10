@@ -30,7 +30,7 @@ const { id, title, columns, rows } = Astro.props;
   >
     {
       rows.map((row) => (
-        <li class="flex flex-col gap-4 md:[&:last-child:nth-child(odd)>div]:grid-cols-2 rounded-card bg-white p-5 shadow-card xl:grid xl:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] xl:items-center xl:gap-8 xl:p-6">
+        <li class="lift flex flex-col gap-4 md:[&:last-child:nth-child(odd)>div]:grid-cols-2 rounded-card bg-white p-5 shadow-card xl:grid xl:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] xl:items-center xl:gap-8 xl:p-6">
           <h3 class="parah-big-text font-bold text-navy-900">{row.topic}</h3>
 
           <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 xl:gap-4">

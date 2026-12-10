@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  label: string;
+  /** Shown under the field until something is wrong. Errors replace it. */
+  hint: string;
+  as?: 'input' | 'textarea' | 'select';
+  type?: string;
+  autocomplete?: string;
+  inputmode?: 'text' | 'email' | 'tel';
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+  options?: readonly { value: string; label: string }[];
+  /** The text of the empty first option of a select. */
+  emptyLabel?: string;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  hint,
+  as: Tag = 'input',
+  type = 'text',
+  autocomplete,
+  inputmode,
+  placeholder,
+  required = false,
+  rows = 4,
+  options = [],
+  emptyLabel,
+  class: className,
+} = Astro.props;
+
+const id = `contact-${name}`;
+const hintId = `${id}-hint`;
+
+/**
+ * Hover darkens the border, focus turns it orange with a soft ring, and an error turns it red
+ * and stays red through hover and focus. `invalid:` is the empty required select (placeholder).
+ */
+const control = [
+  'block w-full rounded-panel border border-navy-900/30 bg-white px-3 py-2.5 text-base text-navy-900 md:text-sm',
+  'placeholder:text-faint transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none',
+  'hover:border-navy-900/70 focus:border-action focus:ring-2 focus:ring-action/25 focus:outline-none',
+  'aria-invalid:border-red-600 aria-invalid:hover:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/25',
+].join(' ');
+---
+
+<div data-field={name} class:list={['group flex flex-col', className]}>
+  <label for={id} class="mb-2.5 parah-text font-bold text-navy-900">{label}</label>
+  {
+    Tag === 'textarea' ? (
+      <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        autocomplete={autocomplete}
+        aria-describedby={hintId}
+        class:list={[control, 'min-h-28 resize-y']}
+      />
+    ) : Tag === 'select' ? (
+      <div class="relative">
+        <select
+          id={id}
+          name={name}
+          required={required}
+          aria-required={required ? 'true' : undefined}
+          aria-describedby={hintId}
+          class:list={[control, 'cursor-pointer appearance-none pr-10 invalid:text-faint']}
+        >
+          <option value="" class="text-navy-900">
+            {emptyLabel}
+          </option>
+          {options.map((option) => (
+            <option value={option.value} class="text-navy-900">
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <Icon
+          name="chevron-down"
+          class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-navy-900 transition-transform duration-200 group-hover:translate-y-[-40%] motion-reduce:transition-none"
+        />
+      </div>
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autocomplete={autocomplete}
+        inputmode={inputmode}
+        placeholder={placeholder}
+        required={required}
+        aria-required={required ? 'true' : undefined}
+        aria-describedby={hintId}
+        class:list={[control]}
+      />
+    )
+  }
+  <p
+    id={hintId}
+    data-hint
+    data-default={hint}
+    aria-live="polite"
+    class="mt-1.5 section-eyebrow font-pry leading-snug text-faint group-data-[invalid=true]:font-medium group-data-[invalid=true]:text-red-700"
+  >
+    {hint}
+  </p>
+</div>

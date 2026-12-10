@@ -2,41 +2,50 @@
 import Section from '../layout/Section.astro';
 import Heading from '../ui/Heading.astro';
 import Icon from '../ui/Icon.astro';
-import type { CourseModule } from '../types';
+import type { CourseModule, CoursePhase } from '../types';
 
 interface Props {
   id?: string;
   eyebrow: string;
   title: string;
   body: string;
-  phases: { label: string; tone: 'navy' | 'orange' | 'green' }[];
+  /** The steps the modules are split into, in order. Each takes the modules in its week range. */
+  phases: CoursePhase[];
   included: { title: string; items: string[] };
   modules: CourseModule[];
   footnote: string;
-  /** Which module opens first. */
-  openIndex?: number;
 }
 
-const {
-  id,
-  eyebrow,
-  title,
-  body,
-  phases,
-  included,
-  modules,
-  footnote,
-  openIndex = 1,
-} = Astro.props;
+const { id, eyebrow, title, body, phases, included, modules, footnote } = Astro.props;
 
-/** The live list, then an invisible copy that reserves the tallest state. */
-const lists = [{ live: true }, { live: false }];
+/** Each step with its own modules. A module belongs to the step whose week range holds its number. */
+const steps = phases.map((phase, index) => ({
+  ...phase,
+  index,
+  modules: modules.filter((module) => {
+    const week = Number(module.number);
+    return week >= phase.from && week <= phase.to;
+  }),
+  prev: phases[index - 1],
+  next: phases[index + 1],
+}));
 
-const phaseTones = {
-  navy: 'bg-navy-900 text-white',
-  orange: 'bg-action text-white',
-  green: 'bg-success text-white',
+/**
+ * What colours the selected step, by tone. White text must keep at least 4.5:1 against each, so the
+ * green is a deeper shade than the brand `success` (which only gives about 3.5:1 with white).
+ */
+const selectedTones = {
+  navy: 'aria-selected:bg-navy-900',
+  orange: 'aria-selected:bg-action',
+  green: 'aria-selected:bg-[#1d7a4f]',
 } as const;
+
+/** Previous and next buttons share this look. The height matches the sizer below. */
+const stepButtonClass =
+  'flex h-12 min-w-0 cursor-pointer items-center gap-2 rounded-control px-3 transition-colors duration-200 hover:bg-white focus-visible:bg-white';
+
+const detailClass =
+  'px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]';
 ---
 
 <Section tone="canvas" id={id}>
@@ -47,24 +56,8 @@ const phaseTones = {
       </div>
 
       <p class="leading-relaxed text-muted parah-text mobile-landscape:max-w-[80%]">{body}</p>
-      <ul class="flex flex-wrap gap-5 mt-5">
-        {
-          phases.map((phase) => (
-            <li>
-              <span
-                class:list={[
-                  'inline-flex rounded-full px-3 pt-1 pb-1.5 section-eyebrow font-bold',
-                  phaseTones[phase.tone],
-                ]}
-              >
-                {phase.label}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
 
-      <div class="w-full rounded-card bg-white p-5 shadow-card">
+      <div class="mt-5 w-full rounded-card bg-white p-5 shadow-card">
         <h3 class="parah-big-text font-bold text-navy-900">{included.title}</h3>
         <ul class="mt-7 flex flex-col gap-3 parah-text text-muted">
           {
@@ -79,67 +72,158 @@ const phaseTones = {
       </div>
     </div>
 
-    <div>
-      {
-        /*
-        The card is as tall as its tallest state, so opening an item never moves what follows.
-        The live list shares one grid cell with an invisible sizer: the same rows, all closed,
-        followed by every module's detail stacked in one cell, so it is as tall as the closed
-        list plus the longest detail. The sizer is inert and hidden from assistive tech, and has
-        no `name`, so it never joins the live exclusive group.
-      */
-      }
-      <div class="grid rounded-card bg-white/60 shadow-card">
+    <div data-steps>
+      <!-- The three steps. Choosing one swaps the list below, so no one scrolls through all thirteen. -->
+      <div
+        role="tablist"
+        aria-label="Program steps"
+        data-step-tabs
+        class="mb-3 grid grid-cols-3 gap-2 md:gap-3"
+      >
         {
-          lists.map((list) => (
-            <div
+          steps.map((step) => (
+            <button
+              type="button"
+              role="tab"
+              id={`step-tab-${step.index}`}
+              aria-controls={`step-panel-${step.index}`}
+              aria-selected={step.index === 0 ? 'true' : 'false'}
+              tabindex={step.index === 0 ? 0 : -1}
               class:list={[
-                'col-start-1 row-start-1 p-2 md:p-3',
-                !list.live && 'pointer-events-none invisible',
+                'group/step flex min-w-0 cursor-pointer flex-col items-start gap-2 rounded-card bg-white p-3 text-left text-navy-900 shadow-card ring-1 ring-navy-900/5 transition duration-200 hover:-translate-y-0.5 hover:ring-navy-900/25 aria-selected:text-white aria-selected:ring-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-4',
+                selectedTones[step.tone],
               ]}
-              aria-hidden={list.live ? undefined : 'true'}
-              inert={!list.live}
+            >
+              <span class="flex size-6 items-center justify-center rounded-full bg-canvas text-xs font-bold text-navy-800 transition-colors duration-200 group-aria-selected/step:bg-white/20 group-aria-selected/step:text-white">
+                {step.index + 1}
+              </span>
+              <span class="flex min-w-0 flex-col gap-1">
+                <span class="font-pry parah-text leading-tight font-bold text-navy-900! transition-colors duration-200 group-aria-selected/step:text-white!">
+                  {step.name}
+                </span>
+                <span class="text-xs leading-tight font-medium text-muted transition-colors duration-200 group-aria-selected/step:text-white">
+                  {step.weeks}
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid rounded-card bg-white/60 shadow-card">
+        <div class="col-start-1 row-start-1 p-2 md:p-3">
+          {
+            steps.map((step) => (
+              <div
+                role="tabpanel"
+                id={`step-panel-${step.index}`}
+                aria-labelledby={`step-tab-${step.index}`}
+                hidden={step.index !== 0}
+                data-step-panel
+              >
+                <ol class="flex flex-col gap-1">
+                  {step.modules.map((module, position) => (
+                    <li>
+                      <details
+                        name={`modules-${step.index}`}
+                        open={position === 0}
+                        class="accordion-item group rounded-control transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-card"
+                      >
+                        <summary class="flex cursor-pointer items-center gap-3 rounded-control p-3 transition-colors duration-200 hover:bg-white/70 md:gap-4 md:p-4">
+                          <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-canvas text-xs font-bold text-navy-800 transition-colors duration-300 group-open:bg-action group-open:text-white">
+                            {module.number}
+                          </span>
+                          <span class="flex min-w-0 flex-1 flex-col">
+                            <span class="parah-big-text font-bold text-navy-900">
+                              {module.title}
+                            </span>
+                            <span class="desc-text text-muted md:text-sm">{module.summary}</span>
+                          </span>
+                          <Icon
+                            name="chevron-down"
+                            class="text-faint transition duration-300 group-open:rotate-180 group-hover:text-navy-900"
+                          />
+                        </summary>
+                        <p class={detailClass}>{module.detail}</p>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+                <div data-step-nav class="mt-3 grid grid-cols-2 gap-2">
+                  {step.prev && (
+                    <button
+                      type="button"
+                      data-step-prev
+                      class:list={['group/prev justify-start text-left', stepButtonClass]}
+                    >
+                      <Icon
+                        name="arrow-left"
+                        class="size-4 shrink-0 text-action transition-transform duration-200 group-hover/prev:-translate-x-0.5 motion-reduce:transition-none"
+                      />
+                      <span class="flex min-w-0 flex-col leading-tight">
+                        <span class="text-xs font-medium text-muted">Previous step</span>
+                        <span class="font-pry text-sm font-bold text-action">{step.prev.name}</span>
+                      </span>
+                    </button>
+                  )}
+                  {step.next && (
+                    <button
+                      type="button"
+                      data-step-next
+                      class:list={[
+                        'group/next col-start-2 justify-end text-right',
+                        stepButtonClass,
+                      ]}
+                    >
+                      <span class="flex min-w-0 flex-col leading-tight">
+                        <span class="text-xs font-medium text-muted">Next step</span>
+                        <span class="font-pry text-sm font-bold text-action">{step.next.name}</span>
+                      </span>
+                      <Icon
+                        name="arrow-right"
+                        class="size-4 shrink-0 text-action transition-transform duration-200 group-hover/next:translate-x-0.5 motion-reduce:transition-none"
+                      />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))
+          }
+          <p class="px-3 pt-3 pb-2 desc-text text-muted">{footnote}</p>
+        </div>
+
+        <!--
+          One invisible copy of each step, in the same cell. The box is as tall as the tallest step
+          with its longest note showing, so it never jumps when you switch step or open an item.
+        -->
+        {
+          steps.map((step) => (
+            <div
+              class="pointer-events-none invisible col-start-1 row-start-1 p-2 md:p-3"
+              aria-hidden="true"
+              inert
             >
               <ol class="flex flex-col gap-1">
-                {modules.map((module, index) => (
+                {step.modules.map((module) => (
                   <li>
-                    <details
-                      name={list.live ? 'modules' : undefined}
-                      open={list.live && index === openIndex}
-                      class="accordion-item group rounded-control transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-card"
-                    >
-                      <summary class="flex cursor-pointer items-center gap-3 rounded-control p-3 md:gap-4 md:p-4">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-canvas text-xs font-bold text-navy-800 transition-colors duration-300 group-open:bg-action group-open:text-white">
-                          {module.number}
-                        </span>
-                        <span class="flex min-w-0 flex-1 flex-col">
-                          <span class="parah-big-text font-bold text-navy-900">{module.title}</span>
-                          <span class="desc-text text-muted md:text-sm">{module.summary}</span>
-                        </span>
-                        <Icon
-                          name="chevron-down"
-                          class="text-faint transition-transform duration-300 group-open:rotate-180"
-                        />
-                      </summary>
-                      {list.live && (
-                        <p class="px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
-                          {module.detail}
-                        </p>
-                      )}
-                    </details>
+                    <div class="flex items-center gap-3 p-3 md:gap-4 md:p-4">
+                      <span class="size-9 shrink-0" />
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="parah-big-text font-bold">{module.title}</span>
+                        <span class="desc-text md:text-sm">{module.summary}</span>
+                      </span>
+                      <Icon name="chevron-down" />
+                    </div>
                   </li>
                 ))}
               </ol>
-              {!list.live && (
-                <div class="grid">
-                  {modules.map((module) => (
-                    <p class="col-start-1 row-start-1 px-3 pb-4 pl-[3.75rem] parah-text leading-relaxed text-muted md:px-4 md:pl-[4.75rem]">
-                      {module.detail}
-                    </p>
-                  ))}
-                </div>
-              )}
-              <p class="px-3 pt-3 pb-2 desc-text text-faint">{footnote}</p>
+              <div class="grid">
+                {step.modules.map((module) => (
+                  <p class:list={['col-start-1 row-start-1', detailClass]}>{module.detail}</p>
+                ))}
+              </div>
+              <div class="mt-3 h-12" />
+              <p class="px-3 pt-3 pb-2 desc-text">{footnote}</p>
             </div>
           ))
         }
@@ -147,3 +231,22 @@ const phaseTones = {
     </div>
   </div>
 </Section>
+
+<noscript>
+  <!-- Without script the steps cannot switch, so show every step and hide the buttons. -->
+  <style>
+    [data-step-panel][hidden] {
+      display: block !important;
+    }
+    [data-step-tabs],
+    [data-step-nav] {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { initStepTabs } from '../lib/step-tabs';
+
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach(initStepTabs);
+</script>

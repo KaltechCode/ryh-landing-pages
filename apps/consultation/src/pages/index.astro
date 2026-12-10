@@ -6,7 +6,7 @@ import ComparisonTable from '@ryh/ui/sections/ComparisonTable.astro';
 import CtaBand from '@ryh/ui/sections/CtaBand.astro';
 import HeroArch from '@ryh/ui/sections/HeroArch.astro';
 import PillarColumns from '@ryh/ui/sections/PillarColumns.astro';
-import PricingTiers from '@ryh/ui/sections/PricingTiers.astro';
+import ServiceOffer from '@ryh/ui/sections/ServiceOffer.astro';
 import StatStrip from '@ryh/ui/sections/StatStrip.astro';
 import StoryCarousel from '@ryh/ui/sections/StoryCarousel.astro';
 import TopicBand from '@ryh/ui/sections/TopicBand.astro';
@@ -25,6 +25,6 @@ const home = createHome(link);
   <ApproachCards {...home.approach} />
   <StoryCarousel {...home.stories} />
   <TopicBand {...home.topics} />
-  <PricingTiers {...home.pricing} />
+  <ServiceOffer {...home.offer} />
   <CtaBand {...home.closing} />
 </BaseLayout>

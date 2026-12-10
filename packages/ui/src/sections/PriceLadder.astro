@@ -27,10 +27,10 @@ const heights = ['md:min-h-28', 'md:min-h-36', 'md:min-h-44', 'md:min-h-60', 'md
       steps.map((step, index) => (
         <li
           class:list={[
-            'flex flex-col justify-end gap-1 rounded-panel p-4 400:p-7 md:p-5',
+            'lift flex flex-col justify-end gap-1 rounded-panel p-4 400:p-7 md:p-5',
             step.featured
-              ? 'order-first col-span-2 bg-action text-white shadow-float md:order-none md:col-span-1'
-              : 'bg-navy-800 text-white',
+              ? 'order-first col-span-2 bg-action text-white shadow-float hover:bg-action-hover md:order-none md:col-span-1'
+              : 'bg-navy-800 text-white hover:bg-navy-700',
             heights[index],
           ]}
         >

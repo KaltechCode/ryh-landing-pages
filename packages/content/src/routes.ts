@@ -1,4 +1,4 @@
-import type { Linker } from '@ryh/sites';
+import { sites, type Linker } from '@ryh/sites';
 
 /**
  * Where every call to action goes. Change a destination here and all three pages follow.
@@ -34,3 +34,10 @@ export const channels = {
   tiktok: 'https://www.tiktok.com/@dr.dieter',
   instagram: 'https://www.instagram.com/reclaimyourhealthsolutions/',
 } as const;
+
+/**
+ * The origin of the site being built, read from `PUBLIC_SITE_URL` in the env file. When the
+ * variable is not set it falls back to the local coaching origin, as the Astro env schema does.
+ */
+export const main_url: string =
+  import.meta.env.PUBLIC_SITE_URL ?? 'https://ryh-client.onrender.com/courses';

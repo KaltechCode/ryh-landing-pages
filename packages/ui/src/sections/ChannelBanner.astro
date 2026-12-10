@@ -32,7 +32,7 @@ const { badge, title, body, facts, actions, note, video, videoTag } = Astro.prop
       <dl class="grid w-full grid-cols-1 gap-2 400:grid-cols-3 my-7">
         {
           facts.map((fact) => (
-            <div class="rounded-control bg-white/10 p-3">
+            <div class="rounded-control bg-white/10 p-3 transition-colors duration-200 hover:bg-white/20">
               <dd class="parah-big-text">{fact.value}</dd>
               <dt class="section-eyebrow text-gray-100">{fact.label}</dt>
             </div>

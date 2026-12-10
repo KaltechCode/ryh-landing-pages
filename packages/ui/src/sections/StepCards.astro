@@ -30,7 +30,7 @@ const { id, eyebrow, title, note, steps } = Astro.props;
       steps.map((step) => (
         <li
           class:list={[
-            'flex flex-col gap-3 w-full self-stretch mobile-landscape:gap-7 rounded-card p-6 shadow-card 400:aspect-16/10 400:p-10 big-mobile:aspect-16/10 big-mobile:p-10 xl:aspect-16/11',
+            'lift flex flex-col gap-3 w-full self-stretch mobile-landscape:gap-7 rounded-card p-6 shadow-card 400:aspect-16/10 400:p-10 big-mobile:aspect-16/10 big-mobile:p-10 xl:aspect-16/11',
             step.highlight ? 'band-dark bg-navy-900 text-white' : 'bg-white text-navy-900',
           ]}
         >
@@ -60,10 +60,13 @@ const { id, eyebrow, title, note, steps } = Astro.props;
           </p>
           <a
             href={step.link.href}
-            class="mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold text-action hover:underline"
+            class="group mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold text-action hover:underline"
           >
             {step.link.label}
-            <Icon name="arrow-right" />
+            <Icon
+              name="arrow-right"
+              class="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+            />
           </a>
         </li>
       ))

@@ -4,21 +4,37 @@
  */
 
 export type IconName =
+  | 'arrow-left'
   | 'arrow-right'
+  | 'bell'
+  | 'calendar'
+  | 'calendar-check'
   | 'check'
   | 'chevron-down'
   | 'chevron-left'
   | 'chevron-right'
+  | 'clipboard'
   | 'clock'
+  | 'copy'
+  | 'credit-card'
   | 'facebook'
+  | 'file-text'
+  | 'home'
   | 'instagram'
   | 'lock'
+  | 'mail'
+  | 'map-pin'
   | 'menu'
+  | 'message-square'
   | 'music'
+  | 'phone'
   | 'play'
   | 'shield-check'
   | 'star'
+  | 'target'
   | 'tiktok'
+  | 'user'
+  | 'users'
   | 'video'
   | 'x'
   | 'youtube';
@@ -62,6 +78,22 @@ export interface TimelinePoint {
   accent?: boolean;
 }
 
+export interface HistoryEntry {
+  /** The label above the title, for example `2019` or `June 2025`. */
+  period: string;
+  title: string;
+  body: string;
+  tags?: string[];
+}
+
+/** One way to reach the team. `href` makes the value a mailto or tel link. */
+export interface ContactDetail {
+  icon: IconName;
+  label: string;
+  value: string;
+  href?: string;
+}
+
 export interface Stat {
   value: string;
   label: string;
@@ -98,6 +130,21 @@ export interface CourseModule {
   title: string;
   summary: string;
   detail: string;
+}
+
+/** One step of the program. It holds the modules numbered from `from` to `to`. */
+export interface CoursePhase {
+  name: string;
+  weeks: string;
+  tone: 'navy' | 'orange' | 'green';
+  from: number;
+  to: number;
+}
+
+/** One line in the list of what a service includes. */
+export interface OfferFeature {
+  icon: IconName;
+  text: string;
 }
 
 export interface PricingTier {

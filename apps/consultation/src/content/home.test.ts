@@ -21,12 +21,12 @@ describe('consultation content', () => {
   it('keeps the booking calls to action on this page', () => {
     expect(home.hero.actions[0]?.href).toBe('#pricing');
     expect(home.closing.actions[0]?.href).toBe('#pricing');
-    expect(home.pricing.id).toBe('pricing');
+    expect(home.offer.id).toBe('pricing');
   });
 
   it('names a section id for every in-page link', () => {
     const ids = new Set(
-      [home.approach.id, home.pillars.id, home.stories.id, home.pricing.id].map((id) => `#${id}`),
+      [home.approach.id, home.pillars.id, home.stories.id, home.offer.id].map((id) => `#${id}`),
     );
     for (const item of createShell(link).header.nav.filter((entry) => entry.href.startsWith('#'))) {
       expect(ids.has(item.href)).toBe(true);

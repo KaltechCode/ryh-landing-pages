@@ -1,0 +1,58 @@
+import { createRoutes } from '@ryh/content';
+import type { Linker } from '@ryh/sites';
+
+/**
+ * Where the contact form posts, on the Kong gateway. The route must exist there (comms service)
+ * and accept JSON: name, email, phone?, requestType, message?, consent.
+ */
+export const CONTACT_PATH = '/comms/contact';
+
+/** The team's public contact details. These are placeholders until the real ones are supplied. */
+const contact = {
+  email: 'hello@reclaim.example',
+  phone: '(817) 555-0100',
+  hours: 'Mon–Fri, 8 am – 6 pm CT',
+  clinic: 'Fort Worth, Texas · consultations are online',
+} as const;
+
+export function createContactPage(link: Linker, endpoint: string) {
+  const routes = createRoutes(link);
+
+  return {
+    meta: {
+      title: 'Contact the Reclaim team',
+      description:
+        'Ask about a consultation, the 12-week coaching program or a course. The care team replies within one working day.',
+    },
+    eyebrow: 'Contact us',
+    title: 'Talk to the Reclaim team',
+    intro:
+      'Questions about a consultation, the 12-week coaching program or a course? Send us a note. A member of the care team reads every request and replies within one working day.',
+    details: [
+      { icon: 'mail', label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
+      {
+        icon: 'phone',
+        label: 'Phone',
+        value: contact.phone,
+        href: `tel:+1${contact.phone.replace(/\D/g, '')}`,
+      },
+      { icon: 'clock', label: 'Hours', value: contact.hours },
+      { icon: 'map-pin', label: 'Clinic', value: contact.clinic },
+    ],
+    image: {
+      src: '/images/contact.png',
+      alt: 'Two women laughing together on a walk outdoors.',
+      width: 485,
+      height: 185,
+    },
+    form: {
+      title: 'Send us a request',
+      note: 'All fields except phone and additional info are required.',
+      endpoint,
+      submitLabel: 'Send request',
+      consent: 'I agree that Reclaim can contact me about this request.',
+      privacy: { label: 'privacy notice', href: routes.privacy },
+      fallbackEmail: contact.email,
+    },
+  } as const;
+}

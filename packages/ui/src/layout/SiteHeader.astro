@@ -3,6 +3,7 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
 import type { Link, Tone } from '../types';
+import { main_url } from '../../../../packages/content/src/routes';
 
 interface Props {
   tone: Tone;
@@ -19,13 +20,20 @@ const shell = dark
   ? 'band-dark bg-navy-900/95 text-white border-white/10'
   : 'bg-canvas/95 text-navy-900 border-line';
 const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:text-action';
+/** A line draws in under the link on hover. It is a background, so the link does not move. */
+const navUnderline =
+  'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-bottom-left bg-no-repeat transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] motion-reduce:transition-none';
 ---
 
 <header class:list={['sticky top-0 z-40 border-b backdrop-blur', shell]} data-site-header>
   <div
     class="mx-auto flex items-center justify-between ipad-landscape:gap-2 gap-4 py-3 w-[95%] xl:w-[90%] xl:py-5 4k:w-[85%] 5k:w-[80%]"
   >
-    <a href={homeHref} class="shrink-0" aria-label="Reclaim Your Health, home">
+    <a
+      href={main_url}
+      class="shrink-0 transition-opacity duration-200 hover:opacity-75"
+      aria-label="Reclaim Your Health, home"
+    >
       <Logo variant={dark ? 'light' : 'dark'} />
     </a>
 
@@ -34,7 +42,7 @@ const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class:list={['transition-colors', linkTone]}>
+              <a href={item.href} class:list={[navUnderline, linkTone]}>
                 {item.label}
               </a>
             </li>
@@ -44,7 +52,7 @@ const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:
     </nav>
 
     <div class="hidden items-center gap-4 lg:flex">
-      <a href={signIn.href} class:list={['link-text', linkTone]}>{signIn.label}</a>
+      <a href={signIn.href} class:list={['link-text', navUnderline, linkTone]}>{signIn.label}</a>
       <Button href={cta.href} class="min-h-10 px-4 py-2 text-sm">{cta.label}</Button>
     </div>
 
