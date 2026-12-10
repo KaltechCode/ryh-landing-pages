@@ -289,7 +289,6 @@ export function createHome(link: Linker) {
     },
     coachingDashboard: {
       id: 'coaching',
-      number: '05',
       title: 'Coached by a physician, live',
       body: 'Weekly group coaching with a licensed MD and a small cohort of 12, plus a private community between sessions.',
       points: ['Live weekly sessions', '12 places per cohort', 'Private member community'],
