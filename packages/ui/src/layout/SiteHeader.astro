@@ -13,7 +13,7 @@ interface Props {
   homeHref?: string;
 }
 
-const { tone, nav, signIn, cta, homeHref = '/' } = Astro.props;
+const { tone, nav, signIn, cta } = Astro.props;
 const dark = tone === 'dark';
 
 const shell = dark

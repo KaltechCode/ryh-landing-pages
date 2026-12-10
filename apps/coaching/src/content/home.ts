@@ -16,7 +16,6 @@ import type {
   StorySlide,
   WheelNode,
 } from '@ryh/ui/types';
-import { main_url } from '../../../../packages/content/src/routes';
 
 /**
  * Everything the 12-week coaching page says. No markup here and no hardcoded origins.

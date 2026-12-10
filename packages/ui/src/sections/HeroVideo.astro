@@ -68,7 +68,7 @@ const { badge, title, body, cta, latestLabel, playlistTitle, videos } = Astro.pr
       <h2 class="box-title font-bold">{playlistTitle}</h2>
       <div class="-mx-2 flex flex-col gap-2">
         {
-          videos.slice(0, 3).map((video, index) => (
+          videos.slice(0, 3).map((video) => (
             <div>
               <a
                 href={video.url}

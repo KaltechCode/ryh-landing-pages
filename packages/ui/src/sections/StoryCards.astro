@@ -1,7 +1,5 @@
 ---
 import Section from '../layout/Section.astro';
-import Chip from '../ui/Chip.astro';
-import Icon from '../ui/Icon.astro';
 import type { StorySlide } from '../types';
 
 interface Props {
@@ -23,9 +21,6 @@ const slides = [
   ...stories.map((story, index) => ({ story, index, clone: false })),
   ...stories.map((story, index) => ({ story, index, clone: true })),
 ];
-
-const controlClass =
-  'group inline-flex size-11 cursor-pointer items-center justify-center rounded-full shadow-card transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 ---
 
 <Section tone="white" id={id}>

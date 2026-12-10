@@ -13,11 +13,9 @@ import StepCards from '@ryh/ui/sections/StepCards.astro';
 import StoryCards from '@ryh/ui/sections/StoryCards.astro';
 import { createHome, createShell } from '../content/home';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { main_url } from '../../../../packages/content/src/routes';
+
 const link = createLinker('coaching', PUBLIC_SITE_URL);
 const home = createHome(link);
-
-console.log(main_url);
 ---
 
 <BaseLayout title={home.meta.title} description={home.meta.description} shell={createShell(link)}>

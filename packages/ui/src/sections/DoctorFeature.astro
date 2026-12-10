@@ -1,6 +1,5 @@
 ---
 import Section from '../layout/Section.astro';
-import Button from '../ui/Button.astro';
 import Heading from '../ui/Heading.astro';
 import type { Link, TimelinePoint } from '../types';
 
@@ -17,7 +16,7 @@ interface Props {
   note: string;
 }
 
-const { id, eyebrow, title, body, portrait, tag, caption, timeline, cta, note } = Astro.props;
+const { id, eyebrow, title, body, portrait, tag, caption, timeline } = Astro.props;
 ---
 
 <Section tone="white" id={id}>

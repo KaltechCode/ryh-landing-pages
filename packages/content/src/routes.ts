@@ -1,4 +1,4 @@
-import { sites, type Linker } from '@ryh/sites';
+import type { Linker } from '@ryh/sites';
 
 /**
  * Where every call to action goes. Change a destination here and all three pages follow.
