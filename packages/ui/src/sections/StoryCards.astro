@@ -1,20 +1,31 @@
 ---
 import Section from '../layout/Section.astro';
 import Chip from '../ui/Chip.astro';
-import Heading from '../ui/Heading.astro';
-import type { Story } from '../types';
+import Icon from '../ui/Icon.astro';
+import type { StorySlide } from '../types';
 
 interface Props {
   id?: string;
   eyebrow: string;
   title: string;
   note: string;
-  stories: Story[];
-  /** Index of the card shown on a dark background. */
-  featuredIndex?: number;
+  stories: StorySlide[];
 }
 
-const { id, eyebrow, title, note, stories, featuredIndex = 1 } = Astro.props;
+const { id, eyebrow, title, note, stories } = Astro.props;
+
+/**
+ * The track holds every story twice. Past the last one the carousel shows the copies, which look
+ * exactly like the first ones, and then jumps back to the start unseen. That is what makes it
+ * loop with no rewind. The copies are hidden from screen readers and from the keyboard.
+ */
+const slides = [
+  ...stories.map((story, index) => ({ story, index, clone: false })),
+  ...stories.map((story, index) => ({ story, index, clone: true })),
+];
+
+const controlClass =
+  'group inline-flex size-11 cursor-pointer items-center justify-center rounded-full shadow-card transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 ---
 
 <Section tone="white" id={id}>
@@ -25,49 +36,154 @@ const { id, eyebrow, title, note, stories, featuredIndex = 1 } = Astro.props;
     </div>
     <p class="max-w-xs xl:max-w-[20rem] parah-text leading-relaxed text-muted">{note}</p>
   </div>
-  <ul
-    class="mt-8 grid gap-7 md:mt-10 md:grid-cols-2 lg:grid-cols-3 mobile-landscape:grid-cols-2 big-mobile:grid-cols-2 big-mobile:mt-16 big-mobile:py-7"
+
+  <div
+    data-carousel
+    data-count={stories.length}
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Member stories"
+    class="isolate mt-8 md:mt-10"
   >
-    {
-      stories.map((story, index) => {
-        const dark = index === featuredIndex;
-        return (
-          <li
-            class:list={[
-              'lift flex flex-col gap-7 rounded-card p-6',
-              dark ? 'band-dark bg-navy-900 text-white' : 'bg-canvas text-navy-900',
-            ]}
-          >
-            <span class="font-serif section-title leading-none text-action" aria-hidden="true">
-              &ldquo;
-            </span>
-            <blockquote class="parah-text leading-snug">{story.quote}</blockquote>
-            <ul class="flex flex-wrap gap-2">
-              {story.tags.map((tag) => (
-                <li>
-                  <Chip tone={dark ? 'outline-dark' : 'white'} class="font-thin! section-eyebrow!">
-                    {tag}
-                  </Chip>
-                </li>
-              ))}
-            </ul>
-            <div class="mt-auto flex items-center gap-3 pt-2">
-              <span
-                class="flex size-10 items-center justify-center rounded-full bg-action desc-text text-white"
-                aria-hidden="true"
-              >
-                {story.name.slice(0, 1)}
-              </span>
-              <p class="desc-text">
-                <span class="block font-bold">{story.name}</span>
-                <span class:list={['block text-xs', dark ? 'text-gray-100' : 'text-muted']}>
-                  {story.place ?? story.role}
-                </span>
-              </p>
-            </div>
-          </li>
-        );
-      })
-    }
-  </ul>
+    <div data-carousel-viewport class="touch-pan-y overflow-x-clip pt-6 pb-12">
+      <ul data-carousel-track class="story-track grid" aria-live="off">
+        {
+          slides.map(({ story, index, clone }) => (
+            <li
+              data-center="false"
+              data-carousel-clone={clone ? '' : undefined}
+              role={clone ? undefined : 'group'}
+              aria-roledescription={clone ? undefined : 'slide'}
+              aria-label={clone ? undefined : `${index + 1} of ${stories.length}`}
+              aria-hidden={clone ? 'true' : undefined}
+              inert={clone}
+              class="group/slide relative flex min-w-0 flex-col overflow-hidden rounded-panel bg-canvas shadow-card transition-shadow duration-500 ease-out motion-reduce:transition-none lg:data-[center=true]:z-10 lg:data-[center=true]:shadow-float"
+            >
+              <img
+                src={story.image.src}
+                alt={story.image.alt}
+                width={story.image.width}
+                height={story.image.height}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="aspect-5/4 w-full bg-white object-contain transition-[aspect-ratio] duration-500 ease-out select-none motion-reduce:transition-none lg:group-data-[center=true]/slide:aspect-square"
+              />
+              {/* <div class="flex flex-1 flex-col gap-3 p-5">
+                <p class="parah-big-text font-bold text-navy-900">{story.name}</p>
+                <ul class="flex flex-wrap gap-2">
+                  {story.tags.map((tag) => (
+                    <li>
+                      <Chip tone="white" class="font-semibold!">
+                        {tag}
+                      </Chip>
+                    </li>
+                  ))}
+                </ul>
+              </div> */}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- <div data-carousel-controls class="mt-2 flex items-center justify-center gap-3"> -->
+    <!-- <button
+        type="button"
+        data-carousel-prev
+        aria-label="Previous story"
+        class:list={[controlClass, 'bg-white text-navy-900 ring-1 ring-navy-900/10']}
+      >
+        <Icon
+          name="chevron-left"
+          class="transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+        />
+      </button> -->
+    <!-- <button
+        type="button"
+        data-carousel-toggle
+        aria-label="Pause the slideshow"
+        aria-pressed="false"
+        class:list={[controlClass, 'bg-white text-navy-900 ring-1 ring-navy-900/10']}
+      >
+        <span data-icon-pause><Icon name="pause" filled class="size-4" /></span>
+        <span data-icon-play hidden><Icon name="play" filled class="size-4" /></span>
+      </button> -->
+    <!-- <button
+        type="button"
+        data-carousel-next
+        aria-label="Next story"
+        class:list={[controlClass, 'bg-navy-900 text-white']}
+      >
+        <Icon
+          name="chevron-right"
+          class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </button> -->
+    <!-- </div> -->
+  </div>
 </Section>
+
+<noscript>
+  <!-- Without script nothing moves, so the stories scroll sideways and the copies are dropped. -->
+  <style>
+    [data-carousel-viewport] {
+      overflow-x: auto !important;
+    }
+    [data-carousel-track] {
+      transform: none !important;
+    }
+    [data-carousel-clone],
+    [data-carousel-controls] {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<style>
+  /*
+   * The slides sit in a grid with one column per slide. How wide a column is follows how many
+   * show: `--visible` is 1, 2 or 3 and the sum below shares the row between them and the gaps.
+   * `--i` is the slide at the left edge, set by script, and the track slides left by that many.
+   */
+  .story-track {
+    --visible: 1;
+    --gap: 1.25rem;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
+    gap: var(--gap);
+    transform: translateX(calc(var(--i, 0) * -1 * (100% + var(--gap)) / var(--visible)));
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 48rem) {
+    .story-track {
+      --visible: 2;
+      --gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .story-track {
+      --visible: 3;
+      --gap: 2rem;
+      /*
+       * Slides keep their own height and share a bottom edge, so the taller middle one grows
+       * upward. The row is as tall as that slide, so nothing spills into the next section.
+       */
+      align-items: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-track {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { initCarousel } from '../lib/carousel';
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+</script>

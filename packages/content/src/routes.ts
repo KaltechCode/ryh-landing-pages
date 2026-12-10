@@ -39,5 +39,4 @@ export const channels = {
  * The origin of the site being built, read from `PUBLIC_SITE_URL` in the env file. When the
  * variable is not set it falls back to the local coaching origin, as the Astro env schema does.
  */
-export const main_url: string =
-  import.meta.env.PUBLIC_SITE_URL ?? 'https://ryh-client.onrender.com/courses';
+export const main_url: string = import.meta.env.PUBLIC_SITE_URL ?? '/';

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { createLinker } from '@ryh/sites';
 import { stripRich } from '@ryh/ui/lib/rich';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +24,23 @@ describe('coaching content', () => {
     phases.slice(1).forEach((phase, index) => {
       expect(phase.from).toBe(phases[index]!.to + 1);
     });
+  });
+
+  it('has the five member stories, each with a picture that exists and describes itself', () => {
+    const { stories } = home.stories;
+    expect(stories.map((story) => story.name)).toEqual([
+      'Belinda',
+      'Kim',
+      'Sheradon',
+      'Jim',
+      'Keith',
+    ]);
+    expect(new Set(stories.map((story) => story.id)).size).toBe(stories.length);
+    for (const story of stories) {
+      expect(existsSync(new URL(`../../public${story.image.src}`, import.meta.url))).toBe(true);
+      expect(story.image.alt.length).toBeGreaterThan(20);
+      expect(story.tags.length).toBeGreaterThan(0);
+    }
   });
 
   it('marks exactly one step as the highlighted one', () => {

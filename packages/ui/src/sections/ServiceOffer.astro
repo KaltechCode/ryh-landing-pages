@@ -32,16 +32,15 @@ const { id, eyebrow, title, body, features, cta, price, image, aside, footnote }
   id={id}
   spacing="none"
   class="relative isolate overflow-hidden py-10 md:py-12 lg:py-14 4k:py-20"
-  containerClass="grid gap-x-5 gap-y-8 lg:grid-cols-[1.84fr_1fr]"
+  containerClass="grid gap-x-5 gap-y-8 lg:grid-cols-2"
 >
-  <!-- Soft diagonal light across the dark background. -->
   <div
     aria-hidden="true"
-    class="no-reveal pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(115deg,transparent_28%,rgb(255_255_255/0.05)_38%,transparent_46%,transparent_62%,rgb(255_255_255/0.04)_70%,transparent_76%)]"
+    class="no-reveal pointer-events-none bg-navy-800/85 absolute inset-0 -z-10 bg-[linear-gradient(115deg,transparent_28%,rgb(255_255_255/0.05)_38%,transparent_46%,transparent_62%,rgb(255_255_255/0.04)_70%,transparent_76%)]"
   >
   </div>
 
-  <div class="flex min-w-0 flex-col gap-6 lg:gap-7">
+  <div class="flex min-w-0 flex-col gap-6 bg-muted/20 rounded-panel p-5">
     <div class="flex flex-col gap-3">
       <p class="font-pry section-eyebrow font-bold tracking-[0.1em] text-action-hover uppercase">
         {eyebrow}
@@ -71,19 +70,25 @@ const { id, eyebrow, title, body, features, cta, price, image, aside, footnote }
     </ul>
 
     <div
-      class="flex mt-7 w-max flex-col gap-4 rounded-control border border-white/25 p-4 transition-colors duration-200 hover:border-white/50 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+      class="flex mt-7 w-fuull items-center gap-7 rounded-control border bg-white/15 p-4 transition-colors duration-200 hover:border-white/50 sm:flex-row sm:items-center sm:gap-6 py-7 p-x5"
     >
       <Button
         href={cta.href}
-        class="w-full min-h-12 bg-action-hover px-7 text-white hover:bg-action-active sm:w-auto"
+        class="w-max min-h-12 bg-action-hover px-6 py-3 text-white hover:bg-action-active sm:w-auto"
       >
         {cta.label}
       </Button>
-      <p class="font-pry text-base font-bold text-white">{price}</p>
+
+      <Button
+        href={cta.href}
+        class="w-max min-h-12 bg-white text-muted px-6 py-3 hover:bg-action-active hover:text-white sm:w-auto"
+      >
+        {price}
+      </Button>
     </div>
   </div>
 
-  <div class="flex min-w-0 flex-col gap-5">
+  <div class="flex min-w-0 flex-col gap-5 p-5 bg-white/15 rounded-panel">
     <!-- The photo keeps its own shape and only grows if the text beside it is taller. -->
     <div
       class="group relative aspect-325/294 flex-auto overflow-hidden rounded-card bg-navy-800 hidden lg:block"

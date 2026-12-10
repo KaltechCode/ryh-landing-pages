@@ -89,17 +89,6 @@ const { id, eyebrow, title, body, portrait, tag, caption, timeline, cta, note } 
           ))
         }
       </ol>
-      <div class="flex flex-col items-start gap-3 400:flex-row 400:items-center 400:gap-3 mt-10">
-        <Button
-          href={cta.href}
-          variant="dark"
-          icon="arrow-right"
-          class="min-h-10.5 px-5 link-text [&_svg]:size-4 min-w-fit"
-        >
-          {cta.label}
-        </Button>
-        <p class="font-pry section-eyebrow font-light text-faint">{note}</p>
-      </div>
     </div>
   </div>
 </Section>

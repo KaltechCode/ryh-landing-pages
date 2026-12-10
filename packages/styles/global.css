@@ -573,10 +573,10 @@
     font-size: clamp(1rem, 1rem + 0.8vw, 2rem);
   }
   @media (min-width: 1800px) and (max-width: 2000px) {
-    font-size: clamp(1rem, 0.8rem + 0.7vw, 2rem);
+    font-size: clamp(1rem, 0.6rem + 0.7vw, 1.8rem);
   }
   @media (min-width: 2000px) {
-    font-size: clamp(0.6rem, 1rem + 0.7vw, 2.7rem);
+    font-size: clamp(0.6rem, 1rem + 0.7vw, 1.8rem);
   }
 }
 
@@ -738,22 +738,6 @@
   [data-motion='on'] .reveal-children > :is(ul, ol) > li[data-shown] {
     opacity: 1;
     translate: 0 0;
-  }
-
-  /*
-   * A slow, endless zoom in and out. It animates `transform`, so it stacks with the `scale` a
-   * hover adds and with the `translate` the scroll reveal uses. Reduced motion keeps it still.
-   */
-  @media (prefers-reduced-motion: no-preference) {
-    .zoom-loop {
-      animation: zoom-loop 6s ease-in-out infinite;
-    }
-  }
-
-  @keyframes zoom-loop {
-    50% {
-      transform: scale(1.06);
-    }
   }
 
   @keyframes rise {

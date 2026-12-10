@@ -3,7 +3,6 @@ import {
   createRoutes,
   doctor,
   pricingFootnote,
-  stories,
   storiesDisclaimer,
 } from '@ryh/content';
 import { sites, type Linker } from '@ryh/sites';
@@ -14,6 +13,7 @@ import type {
   OfferFeature,
   ShellContent,
   Step,
+  StorySlide,
   WheelNode,
 } from '@ryh/ui/types';
 import { main_url } from '../../../../packages/content/src/routes';
@@ -55,6 +55,69 @@ const wheelNodes: WheelNode[] = [
   { label: 'Alcohol' },
   { label: 'Medications' },
   { label: 'Life stage' },
+];
+
+/**
+ * The member stories carousel. Each picture is a finished before and after with its own words, so
+ * the chips and the alt text repeat only what the picture already says. Sizes are the real file
+ * sizes, which lets the browser reserve the space before the picture loads.
+ */
+const memberStories: StorySlide[] = [
+  {
+    id: 'belinda',
+    name: 'Belinda',
+    tags: ['Before and after'],
+    image: {
+      src: '/images/Belinda.jpeg',
+      alt: 'Belinda before, left, and after, right: the same woman, now smiling.',
+      width: 1198,
+      height: 955,
+    },
+  },
+  {
+    id: 'kim',
+    name: 'Kim',
+    tags: ['Down 18+ lb', 'Blood pressure down', 'IBS gone'],
+    image: {
+      src: '/images/Kim-Hashimotos.jpeg',
+      alt: 'Kim before and after. After: blood pressure down, triglycerides normal, IBS and inflammation gone, blood sugar stable, more energy and focus, down 18 or more pounds.',
+      width: 1402,
+      height: 1122,
+    },
+  },
+  {
+    id: 'sheradon',
+    name: 'Sheradon',
+    tags: ['Off 3 antidepressants', 'IBS gone'],
+    image: {
+      src: '/images/Sheradon.jpeg',
+      alt: 'Sheradon before and after. Years of depression, anxiety and IBS. After two years she is off three antidepressants, with no more IBS, chronic fatigue or inflammation, and regulated hormones.',
+      width: 1882,
+      height: 1576,
+    },
+  },
+  {
+    id: 'jim',
+    name: 'Jim',
+    tags: ['A1c 12.2% → 4.8%', 'No more meds'],
+    image: {
+      src: '/images/Jim.JPG',
+      alt: 'Jim before and after. A1c was 12.2 percent, now 4.8 percent. No more high blood pressure, IBS, acid reflux, migraines or insomnia, down 2 pant sizes and 2 shirt sizes.',
+      width: 2048,
+      height: 2048,
+    },
+  },
+  {
+    id: 'keith',
+    name: 'Keith',
+    tags: ['Down 100 lb', 'Reversed type 2'],
+    image: {
+      src: '/images/Keith.png',
+      alt: 'Keith before and after, next to a bin of the medicines he stopped. Down 100 pounds, reversed type 2 diabetes, off 15 medicines and 108 units of insulin a day.',
+      width: 1536,
+      height: 1024,
+    },
+  },
 ];
 
 const modules: CourseModule[] = [
@@ -308,8 +371,8 @@ export function createHome(link: Linker) {
       body: 'Each week pairs a short lesson with one small experiment you run in your own life, then bring back to the group.',
       phases: [
         { name: 'Understand', weeks: 'Weeks 0–4', tone: 'navy', from: 0, to: 4 },
-        { name: 'Reset', weeks: 'Weeks 5–8', tone: 'orange', from: 5, to: 8 },
-        { name: 'Sustain', weeks: 'Weeks 9–12', tone: 'green', from: 9, to: 12 },
+        { name: 'Reset', weeks: 'Weeks 5–8', tone: 'navy', from: 5, to: 8 },
+        { name: 'Sustain', weeks: 'Weeks 9–12', tone: 'navy', from: 9, to: 12 },
       ] satisfies CoursePhase[],
       included: {
         title: 'What is included',
@@ -330,7 +393,7 @@ export function createHome(link: Linker) {
       eyebrow: 'Member stories',
       title: 'Weight was only the start.',
       note: storiesDisclaimer,
-      stories,
+      stories: memberStories,
     },
     /** The price and what the Reset includes. `pricing` is the id the page's buttons jump to. */
     offer: {

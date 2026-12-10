@@ -49,16 +49,16 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
       </div>
     </div>
 
-    <div class="mt-8 grid gap-7 xl:gap-10 xl:grid-cols-[1.7fr_1fr] md:mt-10">
-      <div aria-live="polite" data-reveal class="min-w-0">
+    <div class="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-4 lg:gap-8 xl:gap-10">
+      <div aria-live="polite" data-reveal class="min-w-0 lg:col-span-3">
         {
           stories.map((story, index) => (
             <article
               data-select-panel
               hidden={index !== 0}
-              class="band-dark grid h-full overflow-hidden rounded-card bg-navy-900 text-white shadow-card md:min-h-[clamp(18rem,25vw,30rem)] md:grid-cols-[0.8fr_1.2fr]"
+              class="band-dark grid h-full overflow-hidden rounded-card bg-navy-900 text-white shadow-card md:min-h-[clamp(18rem,25vw,30rem)] md:grid-cols-2 xl:grid-cols-3"
             >
-              <div class="relative aspect-[6/5] bg-linear-to-br from-navy-700 to-navy-800 md:aspect-auto">
+              <div class="relative aspect-[6/5] bg-linear-to-br from-navy-700 to-navy-800 md:aspect-auto xl:col-span-2">
                 {story.image && (
                   <img
                     src={story.image.src}
@@ -70,7 +70,7 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
                   />
                 )}
               </div>
-              <div class="flex flex-col justify-center gap-4 p-6 md:p-8">
+              <div class="flex min-w-0 flex-col justify-center gap-4 p-6 md:p-8 xl:col-span-1">
                 <ul class="flex flex-wrap gap-2">
                   {story.tags.map((tag, tagIndex) => (
                     <li>
@@ -99,10 +99,12 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
         }
       </div>
 
-      <ul class="mt-6 flex flex-col gap-2 md:mt-0 md:gap-5 xl:h-full">
+      <ul
+        class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:col-span-1 lg:grid-cols-1 lg:auto-rows-fr lg:gap-5"
+      >
         {
           stories.map((story, index) => (
-            <li data-reveal class="xl:flex-1">
+            <li data-reveal class="min-w-0">
               <button
                 type="button"
                 data-select-trigger

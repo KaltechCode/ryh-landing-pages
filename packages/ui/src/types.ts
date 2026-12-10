@@ -28,6 +28,7 @@ export type IconName =
   | 'message-square'
   | 'music'
   | 'phone'
+  | 'pause'
   | 'play'
   | 'shield-check'
   | 'star'
@@ -123,6 +124,16 @@ export interface Story {
   tags: string[];
   summary: string;
   image?: { src: string; alt: string };
+}
+
+/** One slide of the member story carousel. The picture is a before and after with its own words. */
+export interface StorySlide {
+  id: string;
+  name: string;
+  /** What the picture says, in a few short chips under it. */
+  tags: string[];
+  /** Describes the picture for screen readers, including the words printed on it. */
+  image: { src: string; alt: string; width: number; height: number };
 }
 
 export interface CourseModule {

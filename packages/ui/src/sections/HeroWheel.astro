@@ -79,10 +79,10 @@ const placed = wheel.nodes.map((node, index) => {
     </div>
 
     <figure
+      data-wheel
       class="mx-auto hidden xl:flex w-full xl:max-w-[35.5rem] 2xl:max-w-[45.5rem] flex-col items-center [container-type:inline-size] hover:scale-105 transition-transform duration-300 ease-out motion-reduce:transition-none"
     >
-      <!-- The hero entrance animates the figure, so the endless zoom lives one level in. -->
-      <div class="zoom-loop flex w-full flex-col items-center">
+      <div class="flex w-full flex-col items-center">
         <div
           class="relative aspect-square w-full bg-[radial-gradient(circle_closest-side,#ffe3d8_54%,rgb(255_227_216/0)_98%)]"
           role="img"
@@ -92,6 +92,7 @@ const placed = wheel.nodes.map((node, index) => {
             class="absolute inset-[21.9%] rounded-full bg-white shadow-[0_0_0_1px_#ebe6ec,0_1.6rem_3rem_-1.5rem_rgb(255_92_40/0.2)]"
           >
           </div>
+          <p class="text-center text-white">Metabolic Driver</p>
 
           <svg
             viewBox={`0 0 ${size} ${size}`}
@@ -108,24 +109,30 @@ const placed = wheel.nodes.map((node, index) => {
               stroke-linecap="round"
               stroke-dasharray="0.1 7"></circle>
             {
-              placed.map((node) => (
+              placed.map((node, index) => (
                 <line
+                  data-wheel-spoke
+                  data-i={index}
+                  data-active={node.active ? 'true' : 'false'}
                   x1={node.spoke.x1.toFixed(2)}
                   y1={node.spoke.y1.toFixed(2)}
                   x2={node.spoke.x2.toFixed(2)}
                   y2={node.spoke.y2.toFixed(2)}
-                  stroke={node.active ? '#ff5c28' : '#e6e3ea'}
                   stroke-width="2"
+                  class="stroke-[#e6e3ea] transition-[stroke] duration-300 data-[active=true]:stroke-[#ff5c28] motion-reduce:transition-none"
                 />
               ))
             }
             {
-              placed.map((node) => (
+              placed.map((node, index) => (
                 <circle
+                  data-wheel-dot
+                  data-i={index}
+                  data-active={node.active ? 'true' : 'false'}
                   cx={node.spoke.x2.toFixed(2)}
                   cy={node.spoke.y2.toFixed(2)}
                   r="5.5"
-                  fill={node.active ? '#ff5c28' : '#b1aec5'}
+                  class="fill-[#b1aec5] transition-[fill] duration-300 data-[active=true]:fill-[#ff5c28] motion-reduce:transition-none"
                 />
               ))
             }
@@ -135,27 +142,27 @@ const placed = wheel.nodes.map((node, index) => {
             class="absolute inset-[33.67%] flex flex-col items-center justify-center rounded-full bg-navy-900 text-center text-white"
           >
             <span
+              data-wheel-value
               class="font-pry text-[length:max(1.5rem,8.4cqw)] leading-none font-extrabold tracking-tight"
             >
               {wheel.centerValue}
             </span>
             <span
-              class="mt-[2.3cqw] font-pry text-sm 2xl:text-lg leading-none font-normal text-gray-100"
+              data-wheel-label
+              class="mt-[2.3cqw] max-w-[85%] font-pry text-sm 2xl:text-lg leading-none font-normal text-gray-100"
             >
               {wheel.centerLabel}
             </span>
           </div>
 
           {
-            placed.map((node) => (
+            placed.map((node, index) => (
               <span
+                data-wheel-node
+                data-i={index}
+                data-active={node.active ? 'true' : 'false'}
                 style={`left:${node.left.toFixed(2)}%;top:${node.top.toFixed(2)}%`}
-                class:list={[
-                  'absolute inline-flex h-[2.56em] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full px-[1.05em] font-pry text-[13px] 2xl:text-[16px] leading-none font-bold whitespace-nowrap transition duration-200 ease-out hover:z-10 hover:scale-110 motion-reduce:transition-none',
-                  node.active
-                    ? 'bg-action text-white shadow-[0_0.4em_0.9em_-0.4em_rgb(255_92_40/0.5)] hover:bg-action-hover'
-                    : 'bg-white text-navy-900 shadow-[0_0_0_1px_#f0edf3,0_0.3em_0.9em_-0.3em_rgb(35_31_64/0.18)] hover:bg-peach hover:text-action',
-                ]}
+                class="absolute inline-flex h-[2.56em] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white px-[1.05em] font-pry text-[13px] 2xl:text-[16px] leading-none font-bold whitespace-nowrap text-navy-900 shadow-[0_0_0_1px_#f0edf3,0_0.3em_0.9em_-0.3em_rgb(35_31_64/0.18)] transition duration-200 ease-out hover:z-10 hover:scale-110 hover:bg-peach hover:text-action data-[active=true]:bg-action data-[active=true]:text-white data-[active=true]:shadow-[0_0.4em_0.9em_-0.4em_rgb(255_92_40/0.5)] data-[active=true]:hover:bg-action-hover data-[active=true]:hover:text-white motion-reduce:transition-none"
               >
                 {node.label}
               </span>
@@ -173,3 +180,9 @@ const placed = wheel.nodes.map((node, index) => {
     </figure>
   </div>
 </Section>
+
+<script>
+  import { initWheel } from '../lib/init-wheel';
+
+  document.querySelectorAll<HTMLElement>('[data-wheel]').forEach(initWheel);
+</script>
