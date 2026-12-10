@@ -21,16 +21,16 @@ export function createFooter(link: Linker): FooterContent {
       {
         title: 'Services',
         links: [
-          { label: '30-min Fit Consultation', href: routes.consultation },
-          { label: '75-min Strategy Session', href: routes.book },
-          { label: '12-week Metabolic Reset', href: routes.coaching },
+          { label: 'Fit Consultation', href: routes.consultation },
+          { label: 'Strategy Session', href: routes.book },
+          { label: 'Metabolic Reset', href: routes.coaching },
         ],
       },
       {
         title: 'Courses',
         links: [
-          { label: 'Complete Metabolic Course', href: routes.program },
-          { label: 'Stubborn Weight Masterclass', href: routes.masterclass },
+          { label: 'Metabolic Course', href: routes.program },
+          { label: 'Weight Masterclass', href: routes.masterclass },
           { label: 'All courses', href: routes.media },
         ],
       },

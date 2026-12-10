@@ -26,12 +26,8 @@ export function createShell(link: Linker): ShellContent {
     header: {
       tone: 'light',
       nav: [
-        { label: 'How it works', href: '#how' },
-        { label: 'Curriculum', href: '#curriculum' },
-        { label: 'Dr. Dieter', href: '#doctor' },
-        { label: 'Stories', href: '#stories' },
-        { label: 'Pricing', href: '#pricing' },
-        { label: 'Media', href: routes.media },
+        { label: 'Home', href: '/' },
+        { label: 'Contact', href: '/contact' },
       ],
       signIn: { label: 'Sign in', href: routes.signIn },
       cta: { label: 'Join the Reset', href: '#pricing' },
