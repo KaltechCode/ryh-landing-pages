@@ -22,6 +22,8 @@ export function createRoutes(link: Linker) {
     terms: link({ site: 'coaching', path: '/terms' }),
     /** Identity emails the sign-in link to the coaching origin, so this page explains how to use it. */
     signIn: link({ site: 'coaching', path: '/auth/sign-in-link' }),
+    /** Same-site contact page on whichever landing is being built. */
+    contact: '/contact',
   } as const;
 }
 

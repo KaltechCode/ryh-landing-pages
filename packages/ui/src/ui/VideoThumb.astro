@@ -54,7 +54,10 @@ const { lines, accentLine, play = true, class: className, textClass } = Astro.pr
   </div>
   {
     play && (
-      <span class="absolute right-[5%] bottom-[8%] flex size-[12cqw] min-h-8 min-w-8 items-center justify-center rounded-full bg-white text-action shadow-float transition duration-300 ease-out group-hover:scale-110 group-hover/thumb:scale-110 group-hover:bg-action group-hover:text-white group-hover/thumb:bg-action group-hover/thumb:text-white motion-reduce:transition-none">
+      <span
+        data-video-play
+        class="absolute right-[5%] bottom-[8%] flex size-[12cqw] min-h-8 min-w-8 items-center justify-center rounded-full bg-white text-action shadow-float transition duration-300 ease-out group-hover:scale-110 group-hover/thumb:scale-110 group-hover:bg-action group-hover:text-white group-hover/thumb:bg-action group-hover/thumb:text-white motion-reduce:transition-none"
+      >
         <Icon name="play" filled class="size-[40%] translate-x-[8%]" />
       </span>
     )

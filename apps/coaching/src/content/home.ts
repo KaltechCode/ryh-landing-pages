@@ -34,7 +34,7 @@ export function createShell(link: Linker): ShellContent {
       tone: 'light',
       nav: [
         { label: 'Home', href: '/' },
-        { label: 'Contact', href: '/contact' },
+        { label: 'Contact', href: routes.contact },
       ],
       signIn: { label: 'Sign in', href: routes.signIn },
       cta: { label: 'Join the Reset', href: '#pricing' },

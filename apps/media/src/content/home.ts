@@ -16,11 +16,8 @@ export function createShell(link: Linker): ShellContent {
     header: {
       tone: 'dark',
       nav: [
-        { label: 'Watch', href: '#platforms' },
-        { label: 'Live', href: '#episodes' },
-        { label: 'Masterclass', href: '#masterclass' },
-        { label: 'Coaching', href: routes.coaching },
-        { label: 'Consultation', href: routes.consultation },
+        { label: 'Home', href: '/' },
+        { label: 'Contact', href: routes.contact },
       ],
       signIn: { label: 'Sign in', href: routes.signIn },
       cta: { label: 'Get the Masterclass', href: '#masterclass' },
@@ -125,10 +122,10 @@ export function createHome(link: Linker) {
   const ladder: LadderStep[] = [
     { price: '$0', name: 'Watch free', note: 'Every episode, on every platform' },
     { price: '$97', name: 'Masterclass', note: 'One evening, recorded' },
-    { price: '$149', name: 'Fit Consultation', note: '30 minutes with Dr. Dieter' },
+    { price: '$149', name: 'Course', note: 'Watch a collection of episodes' },
     {
       price: '$1,497',
-      name: '12-Week Metabolic Reset',
+      name: 'Libray access',
       note: 'or 3 × $549',
       featured: true,
       badge: 'Most popular',
@@ -215,8 +212,8 @@ export function createHome(link: Linker) {
       title: 'Start free. {Step up when you are ready.}',
       steps: ladder,
       actions: [
-        { label: 'Why weight stuck', href: routes.enroll, variant: 'primary' },
-        { label: 'Consultation', href: routes.book, variant: 'light' },
+        { label: 'Masterclass', href: routes.enroll, variant: 'primary' },
+        { label: 'Course', href: routes.book, variant: 'light' },
       ] satisfies Cta[],
     },
   };

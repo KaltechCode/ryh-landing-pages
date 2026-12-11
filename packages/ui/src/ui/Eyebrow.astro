@@ -1,11 +1,21 @@
 ---
+import type { Tone } from '../types';
+
 interface Props {
+  tone?: Tone;
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { tone = 'light', class: className } = Astro.props;
+const dark = tone === 'dark';
 ---
 
-<p class:list={['section-eyebrow font-medium tracking-[0.16em] text-action uppercase', className]}>
+<p
+  class:list={[
+    'section-eyebrow w-max rounded-panel px-3 py-1.5 font-medium tracking-[0.16em] uppercase',
+    dark ? 'bg-white/10 text-white' : 'bg-navy-800/5 text-action',
+    className,
+  ]}
+>
   <slot />
 </p>

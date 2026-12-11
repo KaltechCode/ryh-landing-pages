@@ -429,10 +429,10 @@
     font-size: clamp(0.6rem, 0.5rem + 0.8vw, 1rem);
   }
   @media (min-width: 1800px) and (max-width: 2000px) {
-    font-size: clamp(0.6rem, 0.5rem + 1.5vw, 1rem);
+    font-size: clamp(0.6rem, 0.5rem + 1vw, 1rem);
   }
   @media (min-width: 2000px) {
-    font-size: clamp(0.6rem, 0.5rem + 0.6vw, 1rem);
+    font-size: clamp(0.6rem, 0.5rem + 0.8vw, 1rem);
   }
 }
 @utility parah-text {
@@ -545,7 +545,7 @@
 @utility box-title {
   font-size: clamp(1rem, 0.8rem + 2vw, 1.5rem);
   line-height: 1.08;
-  font-weight: 500;
+  font-weight: 500 !important;
   letter-spacing: -0.03em;
   font-family: var(--font-pry);
   @media (max-width: 768px) and (orientation: landscape) {
@@ -631,11 +631,6 @@
   }
 }
 
-/*
- * Card hover. The card rises a little and gains a shadow. It only runs where there is a real
- * hover (not on touch) and not for people who asked for reduced motion. It moves with `transform`,
- * so it never fights the scroll reveal, which uses `translate`.
- */
 @utility lift {
   transition:
     transform 250ms ease,
@@ -650,20 +645,6 @@
   }
 }
 
-/*
- * Page motion, taken from the Reclaim client site (ryh-client.onrender.com). Everything moves
- * with `opacity`, `translate` and `scale` only, so nothing shifts the layout.
- *
- *   rise    0.8s   The first section, on load. Items follow one another 120ms apart.
- *   reveal  0.6s   Every other block, as it scrolls into view (see `lib/reveal.ts`). Blocks
- *                  that arrive together are staggered by 90ms, up to four steps.
- *   swap    0.36s  A carousel or playlist panel each time it is shown.
- *   fade    0.48s  A carousel image.
- *
- * The reveal only hides anything once `data-motion="on"` is set on `<html>`, which the page
- * does for people who have not asked for reduced motion. Without that, or without script,
- * everything is simply visible.
- */
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     .hero-in > :first-child > :first-child > *,

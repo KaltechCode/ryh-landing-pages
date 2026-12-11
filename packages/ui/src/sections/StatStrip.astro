@@ -26,16 +26,16 @@ const duration = `${stats.length * 6}s`;
             data-marquee-copy={isCopy ? '' : undefined}
           >
             {stats.map((stat) => (
-              <div class="flex shrink-0 items-center gap-2">
+              <div class="flex shrink-0  items-center gap-2">
                 <dd
                   class:list={[
-                    'order-1 box-title font-extrabold whitespace-nowrap',
-                    stat.accent ? 'text-action' : 'text-white',
+                    'order-1 box-title whitespace-nowrap',
+                    stat.accent ? 'text-white' : 'text-white',
                   ]}
                 >
                   {stat.value}
                 </dd>
-                <dt class="order-2 mb-1 parah-text leading-tight whitespace-nowrap text-gray-100 mobile-landscape:mt-1 mobile-landscape:mb-0 md:mt-1 md:mb-0">
+                <dt class="order-2 mb-1 desc-text leading-tight whitespace-nowrap text-gray-100 mobile-landscape:mt-1 mobile-landscape:mb-0 md:mt-1 md:mb-0.5">
                   {stat.label}
                 </dt>
               </div>

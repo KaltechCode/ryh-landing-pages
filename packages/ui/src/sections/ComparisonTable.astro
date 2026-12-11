@@ -17,14 +17,6 @@ const { id, title, columns, rows } = Astro.props;
 <Section tone="canvas" id={id}>
   <Heading title={title} align="center" class="mx-auto 2xl:w-[50%]!" />
 
-  <!--
-    One card per topic, built with flex and grid only. The two answers sit in their own panels
-    and each panel carries its own label, so nothing depends on column alignment:
-    - phones: cards stack, panels stack
-    - sm: cards stack, panels sit side by side
-    - md: cards in two columns, panels stack (an odd last card spans both columns)
-    - xl: one card per row, topic on the left and the two panels on the right
-  -->
   <ul
     class="mx-auto mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5 xl:grid-cols-1 [&>li:last-child:nth-child(odd)]:md:col-span-2 xl:[&>li:last-child:nth-child(odd)]:col-span-1"
   >

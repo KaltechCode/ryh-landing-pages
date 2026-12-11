@@ -39,7 +39,7 @@ export function createFooter(link: Linker): FooterContent {
         links: [
           { label: 'About', href: routes.about },
           { label: 'Our physician', href: routes.physician },
-          { label: 'Contact', href: routes.book },
+          { label: 'Contact', href: routes.contact },
         ],
       },
       {

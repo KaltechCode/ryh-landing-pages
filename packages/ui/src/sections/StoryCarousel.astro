@@ -16,7 +16,7 @@ interface Props {
 const { id, eyebrow, title, stories, footnote } = Astro.props;
 ---
 
-<Section tone="canvas" id={id}>
+<Section tone="white" id={id}>
   <div data-select-root class="no-reveal">
     <div
       data-reveal
@@ -109,7 +109,7 @@ const { id, eyebrow, title, stories, footnote } = Astro.props;
                 type="button"
                 data-select-trigger
                 aria-current={index === 0 ? 'true' : undefined}
-                class="group flex size-full items-center gap-3 rounded-card bg-white p-3 text-left shadow-card ring-1 ring-transparent transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float aria-[current=true]:ring-action motion-reduce:transition-none md:py-5"
+                class="group flex size-full items-center gap-3 bg-white p-3 text-left shadow-card ring-1 ring-transparent transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float aria-[current=true]:border-b   aria-[current=true]:border-b-action motion-reduce:transition-none md:py-5"
               >
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white transition duration-200 ease-out group-hover:scale-105 group-aria-[current=true]:bg-action motion-reduce:transition-none">
                   {story.name.slice(0, 1)}

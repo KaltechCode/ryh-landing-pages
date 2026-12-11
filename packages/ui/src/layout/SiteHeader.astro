@@ -15,14 +15,29 @@ interface Props {
 
 const { tone, nav, signIn, cta } = Astro.props;
 const dark = tone === 'dark';
+const pathname = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
+
+const normalizePath = (href: string) => {
+  const path = href.split('#')[0]?.split('?')[0] ?? href;
+  const trimmed = path.replace(/\/$/, '');
+  return trimmed === '' ? '/' : trimmed;
+};
+
+const currentPath = normalizePath(pathname);
+
+const isNavActive = (href: string) => {
+  const target = normalizePath(href);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+};
 
 const shell = dark
   ? 'band-dark bg-navy-900/95 text-white border-white/10'
   : 'bg-canvas/95 text-navy-900 border-line';
 const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:text-action';
-/** A line draws in under the link on hover. It is a background, so the link does not move. */
+/** Action underline draws in left-to-right on hover; full width when current page. */
 const navUnderline =
-  'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-bottom-left bg-no-repeat transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] motion-reduce:transition-none';
+  'bg-[linear-gradient(var(--color-white),var(--color-white))] bg-[length:0%_2px] text-white!  bg-bottom-left bg-no-repeat pb-2 text-lg! transition-[background-size,color] duration-300 ease-out hover:bg-[length:100%_2px] aria-[current=page]:bg-[length:100%_2px] motion-reduce:transition-none';
 ---
 
 <header class:list={['sticky top-0 z-40 border-b backdrop-blur', shell]} data-site-header>
@@ -38,21 +53,27 @@ const navUnderline =
     </a>
 
     <nav aria-label="Primary" class="hidden lg:block">
-      <ul class="flex items-center gap-6 link-text ipad-landscape:gap-2 xl:gap-12">
+      <ul class="flex items-center gap-6 link-text ipad-landscape:gap-12 xl:gap-12">
         {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} class:list={[navUnderline, linkTone]}>
-                {item.label}
-              </a>
-            </li>
-          ))
+          nav.map((item) => {
+            const active = isNavActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[navUnderline, linkTone]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
 
     <div class="hidden items-center gap-4 lg:flex">
-      <a href={signIn.href} class:list={['link-text', navUnderline, linkTone]}>{signIn.label}</a>
       <Button href={cta.href} class="min-h-10 px-4 py-2 text-sm">{cta.label}</Button>
     </div>
 
@@ -89,7 +110,7 @@ const navUnderline =
       class="mx-auto mt-3 flex w-[95%] flex-col gap-3 mobile-landscape:gap-2 mobile-landscape:pb-20"
     >
       {
-        [...nav, signIn].map((item, index) => (
+        [...nav].map((item, index) => (
           <a
             href={item.href}
             style={`--i:${index}`}
@@ -104,7 +125,7 @@ const navUnderline =
         ))
       }
       <div class="menu-item mt-5" style={`--i:${nav.length + 1}`}>
-        <Button href={cta.href} class="w-full mobile-landscape:max-w-[50%]">{cta.label}</Button>
+        <Button href={cta.href} class="w-max">{cta.label}</Button>
       </div>
     </nav>
   </div>

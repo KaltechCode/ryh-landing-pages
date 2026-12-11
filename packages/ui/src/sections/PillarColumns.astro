@@ -16,9 +16,9 @@ interface Props {
 const { id, eyebrow, title, cta, pillars } = Astro.props;
 ---
 
-<Section tone="navy" id={id}>
+<Section tone="white" id={id}>
   <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-    <Heading eyebrow={eyebrow} title={title} tone="dark" class="[&_h2]:max-w-xl" />
+    <Heading eyebrow={eyebrow} title={title} class="[&_h2]:max-w-xl" />
     <Button href={cta.href} icon="arrow-right" class="self-start">{cta.label}</Button>
   </div>
   <ol
@@ -26,11 +26,20 @@ const { id, eyebrow, title, cta, pillars } = Astro.props;
   >
     {
       pillars.map((pillar) => (
-        <li class="lift flex flex-col gap-3 border px-5 py-7 rounded-card border-white/15 pt-5 hover:border-white/40 hover:bg-white/5">
-          <span class="text-4xl font-extrabold text-action">{pillar.number}</span>
-          <h3 class="box-title font-medium mt-3">{pillar.title}</h3>
-          <p class="parah-text leading-relaxed text-gray-100 my-5">{pillar.body}</p>
-          <Chip tone="outline-dark" class="self-start mt-auto">
+        <li class="lift flex flex-col gap-3 border px-5 py-7 rounded-panel border-navy-800/50 pt-5 hover:border-white/40 hover:bg-navy-900 group transition-all duration-500 ">
+          <span class="parah-text font-semibold bg-navy-800 text-white  h-10.5 w-10.5 flex justify-center items-center rounded-full">
+            {pillar.number}
+          </span>
+          <h3 class="box-title font-medium mt-3 group-hover:text-white transition-all duration-500 ">
+            {pillar.title}
+          </h3>
+          <p class="parah-text leading-relaxed text-muted my-5 group-hover:text-white transition-all duration-500 ">
+            {pillar.body}
+          </p>
+          <Chip
+            tone="outline-dark"
+            class="self-start mt-auto group-hover:text-white transition-all duration-500 "
+          >
             {pillar.tag}
           </Chip>
         </li>

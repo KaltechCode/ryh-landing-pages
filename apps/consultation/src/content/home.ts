@@ -30,12 +30,8 @@ export function createShell(link: Linker): ShellContent {
     header: {
       tone: 'dark',
       nav: [
-        { label: 'Approach', href: '#approach' },
-        { label: 'Pillars', href: '#pillars' },
-        { label: 'Stories', href: '#stories' },
-        { label: 'Pricing', href: '#pricing' },
-        { label: 'Coaching', href: routes.coaching },
-        { label: 'Media', href: routes.media },
+        { label: 'Home', href: '/' },
+        { label: 'Contact', href: routes.contact },
       ],
       signIn: { label: 'Sign in', href: routes.signIn },
       cta: { label: 'Book a Fit Consultation', href: '#pricing' },
@@ -238,10 +234,7 @@ export function createHome(link: Linker) {
     closing: {
       title: 'Understand the cause. Then {change it.}',
       body: 'Thirty minutes with Dr. Dieter is the quickest way to see which drivers are holding your weight in place.',
-      actions: [
-        { label: 'Book a Consultation', href: '#pricing', variant: 'primary' },
-        { label: '12-Week Reset', href: routes.enroll, variant: 'light' },
-      ] satisfies Cta[],
+      actions: { label: 'Book a Consultation', href: '#pricing' },
     },
   };
 }

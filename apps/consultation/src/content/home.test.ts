@@ -20,7 +20,7 @@ describe('consultation content', () => {
 
   it('keeps the booking calls to action on this page', () => {
     expect(home.hero.actions[0]?.href).toBe('#pricing');
-    expect(home.closing.actions[0]?.href).toBe('#pricing');
+    expect(home.closing.actions.href).toBe('#pricing');
     expect(home.offer.id).toBe('pricing');
   });
 

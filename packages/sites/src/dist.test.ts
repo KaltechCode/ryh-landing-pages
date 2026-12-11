@@ -58,6 +58,14 @@ describe.each(listSites())('built $id landing', (site) => {
   it.skipIf(!built)('ships a 404 page', () => {
     expect(existsSync(join(root, 'apps', site.id, 'dist', '404.html'))).toBe(true);
   });
+
+  it.skipIf(!built)('ships a contact page at /contact', () => {
+    expect(existsSync(join(root, 'apps', site.id, 'dist', 'contact.html'))).toBe(true);
+    const html = page(site.id, 'contact.html');
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(html).toMatch(/data-contact-form/);
+    expect(html).toContain(`rel="canonical" href="${site.localOrigin}/contact"`);
+  });
 });
 
 describe('cross-site anchors', () => {

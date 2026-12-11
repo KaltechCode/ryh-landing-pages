@@ -28,10 +28,6 @@ interface Props {
 const { id, eyebrow, title, intro, details, image, form } = Astro.props;
 ---
 
-<!--
-  One column on phones in this order: heading and intro, the form, then the contact details. The
-  photo only appears from tablets up. From `lg` the form takes the right column across both rows.
--->
 <Section
   tone="canvas"
   id={id}
@@ -54,7 +50,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
     data-contact-form
     data-endpoint={form.endpoint}
     data-fallback-email={form.fallbackEmail}
-    class="rounded-card border border-line bg-white p-5 shadow-card sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start xl:p-8"
+    class="rounded-panel border border-line bg-white p-5 shadow-card sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start xl:p-8"
   >
     <div data-view="form" class="px-5 py-7 xl:px-10">
       <h2 class="font-pry box-title leading-tight font-bold tracking-[-0.02em] text-navy-900">
@@ -145,7 +141,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
             data-hint
             data-default=""
             aria-live="polite"
-            class="mt-1.5 section-text leading-snug font-medium text-red-700 empty:hidden"
+            class="mt-1.5 desc-text leading-snug font-medium text-action empty:hidden"
           >
           </p>
         </div>
@@ -155,14 +151,14 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
             data-form-error
             role="alert"
             hidden
-            class="rounded-panel border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            class="rounded-panel border border-red-200 bg-red-50 px-3 py-2 text-sm text-action"
           >
           </p>
           <button
             type="submit"
             data-submit
             data-label={form.submitLabel}
-            class="w-full cursor-pointer rounded-panel bg-action-hover px-4 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-action-active hover:shadow-lg hover:shadow-action/30 focus-visible:outline-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            class="w-full cursor-pointer link-text rounded-panel bg-action-hover px-4 py-3.5 font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-action-active hover:shadow-lg hover:shadow-action/30 focus-visible:outline-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <span data-submit-label>{form.submitLabel}</span>
           </button>

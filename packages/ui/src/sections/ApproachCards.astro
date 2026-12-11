@@ -16,13 +16,13 @@ interface Props {
 const { id, eyebrow, title, body, callout, cards } = Astro.props;
 ---
 
-<Section tone="white" id={id}>
+<Section tone="canvas" id={id}>
   <div class="grid gap-8 xl:grid-cols-[1fr_1.1fr] lg:gap-14">
     <div class="flex flex-col items-start gap-5">
       <Heading eyebrow={eyebrow} title={title} />
-      <p class="leading-relaxed text-muted md:text-lg">{body}</p>
+      <p class="leading-relaxed text-navy-800 parah-text">{body}</p>
       <p
-        class="flex items-center gap-3 rounded-card bg-canvas p-4 desc-text leading-relaxed text-navy-900"
+        class="flex items-center gap-3 rounded-card bg-canvas p-4 desc-text leading-relaxed text-muted"
       >
         <span
           class="flex size-8 shrink-0 items-center justify-center rounded-control bg-navy-900 text-white"
@@ -35,7 +35,7 @@ const { id, eyebrow, title, body, callout, cards } = Astro.props;
     <div class="grid gap-4 sm:grid-cols-2">
       {
         cards.map((card) => (
-          <div class="lift flex flex-col gap-2 rounded-card bg-canvas p-7 mobile-landscape:px-7 mobile-landscape:py-10 2xl:aspect-7/4">
+          <div class="lift flex flex-col gap-2 rounded-card bg-white p-7 mobile-landscape:px-7 mobile-landscape:py-10 2xl:aspect-7/4">
             <span class="section-eyebrow font-pry font-bold tracking-[0.14em] text-action uppercase">
               {card.tag}
             </span>
