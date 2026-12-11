@@ -101,7 +101,11 @@ docker build -f apps/coaching/Dockerfile -t ryh-coaching `
 
 The same shape builds `apps/consultation/Dockerfile` and `apps/media/Dockerfile`. The runtime
 image is nginx on port 8080, running as the image's unprivileged user. Compose maps that to
-3000, 3010, and 3011.
+3000, 3010, and 3011. nginx serves `/contact` from `contact.html` via `try_files`.
+
+On Vercel each app ships a `vercel.json` with `cleanUrls: true`, so `/contact` maps to
+`contact.html` the same way. Set the project Root Directory to `apps/coaching` (or
+`consultation` / `media`) so that file is picked up.
 
 ## Conventions
 
