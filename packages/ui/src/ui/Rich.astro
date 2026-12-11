@@ -11,11 +11,11 @@ const segments = parseRich(Astro.props.text);
 {
   segments.map((segment) =>
     segment.kind === 'serif' ? (
-      <em class="font-sdy! tracking-normal mobile-landscape:section-title text-action italic">
+      <em class="font-sdy! tracking-normal mobile-landscape:section-title text-[#ff5c28] italic">
         {segment.text}
       </em>
     ) : segment.kind === 'orange' ? (
-      <span class="text-action">{segment.text}</span>
+      <span class="text-[#ff5c28]">{segment.text}</span>
     ) : (
       segment.text
     ),

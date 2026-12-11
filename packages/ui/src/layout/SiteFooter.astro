@@ -14,7 +14,7 @@ const { content, year } = Astro.props;
 
 <footer class="band-dark bg-navy-950 text-white">
   <Container class="reveal-children pt-4 pb-4 xl:pt-12 xl:pb-5">
-    <div class="grid gap-8 xl:grid-cols-[1fr_3.1fr] xl:gap-3.5">
+    <!-- <div class="grid gap-8 xl:grid-cols-[1fr_3.1fr] xl:gap-3.5">
       <div class="flex flex-col items-start gap-5">
         <Logo variant="light" class="h-9 self-start xl:h-11" />
         <p class="max-w-[19.5rem] font-pry desc-text leading-[1.55] font-light text-white">
@@ -58,13 +58,13 @@ const { content, year } = Astro.props;
           ))
         }
       </nav>
-    </div>
+    </div> -->
 
     <div
       id="legal"
       class="mt-10 border-t border-white/10 pt-6 desc-text leading-relaxed text-gray-100/80"
     >
-      <p>{content.legal}</p>
+      <p class="desc-text text-center">{content.legal}</p>
       <p class="mt-7 section-eyebrow text-center">
         &copy; {year} Reclaim Your Health. All rights reserved.
       </p>
