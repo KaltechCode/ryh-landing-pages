@@ -31,7 +31,7 @@ export function createShell(link: Linker): ShellContent {
       href: routes.enroll,
     },
     header: {
-      tone: 'light',
+      tone: 'dark',
       nav: [
         { label: 'Home', href: '/' },
         { label: 'Contact', href: routes.contact },
