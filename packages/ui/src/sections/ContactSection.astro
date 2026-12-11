@@ -36,7 +36,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
   tone="canvas"
   id={id}
   spacing="tight"
-  containerClass="grid gap-x-12 gap-y-10 lg:grid-cols-[1.3fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 xl:gap-x-[4.5%]"
+  containerClass="grid gap-x-12 gap-y-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-8 xl:gap-x-24 "
 >
   <div class="flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:gap-5">
     <p class="font-pry section-eyebrow font-bold tracking-[0.14em] text-action uppercase">
@@ -56,7 +56,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
     data-fallback-email={form.fallbackEmail}
     class="rounded-card border border-line bg-white p-5 shadow-card sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start xl:p-8"
   >
-    <div data-view="form" class="px-5 py-7">
+    <div data-view="form" class="px-5 py-7 xl:px-10">
       <h2 class="font-pry box-title leading-tight font-bold tracking-[-0.02em] text-navy-900">
         {form.title}
       </h2>
@@ -117,8 +117,8 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
           </label>
         </div>
 
-        <div data-field="consent" class="group flex flex-col">
-          <label class="group/check flex cursor-pointer items-start gap-3 parah-text text-muted">
+        <div data-field="consent" class="group flex flex-col justify-center">
+          <label class="group/check flex cursor-pointer items-center gap-3 parah-text text-muted">
             <input
               type="checkbox"
               name="consent"
@@ -135,7 +135,8 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                 class="size-3 scale-50 text-white opacity-0 transition duration-150 group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100 motion-reduce:transition-none"
               />
             </span>
-            <span class="transition-colors duration-200 group-hover/check:text-navy-900"
+            <span
+              class="transition-colors section-eyebrow font-pry leading-0! duration-200 group-hover/check:text-navy-900"
               >{form.consent}</span
             >
           </label>
@@ -199,7 +200,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
       <button
         type="button"
         data-again
-        class="cursor-pointer rounded-panel border border-navy-900/30 bg-white px-4 py-2.5 text-sm font-bold text-navy-900 transition-colors duration-200 hover:border-navy-900 hover:bg-canvas"
+        class="cursor-pointer rounded-panel border border-navy-900/30 bg-white px-4 py-2.5 link-text font-bold text-navy-900 transition-colors duration-200 hover:border-navy-900 hover:bg-canvas"
       >
         Send another request
       </button>

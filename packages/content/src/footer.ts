@@ -3,7 +3,7 @@ import type { FooterContent } from '@ryh/ui/types';
 import { channels, createRoutes } from './routes';
 
 export const legalNotice =
-  'Educational and coaching services only. Not medical advice and no physician-patient relationship is created. Do not stop or change medication without your prescriber. Individual results vary; no weight, lab or health outcome is promised. © 2026 Reclaim Your Health.';
+  'Educational and coaching services only. Not medical advice and no physician-patient relationship is created.';
 
 export function createFooter(link: Linker): FooterContent {
   const routes = createRoutes(link);

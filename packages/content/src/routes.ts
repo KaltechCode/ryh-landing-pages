@@ -29,7 +29,7 @@ export type Routes = ReturnType<typeof createRoutes>;
 
 /** Public channels. The Facebook address is a placeholder until the page exists. */
 export const channels = {
-  facebook: 'https://www.facebook.com/',
+  facebook: 'https://www.facebook.com/dieter.wefuan',
   youtube: 'https://www.youtube.com/@ReclaimYourHealth-y8m',
   tiktok: 'https://www.tiktok.com/@dr.dieter',
   instagram: 'https://www.instagram.com/reclaimyourhealthsolutions/',

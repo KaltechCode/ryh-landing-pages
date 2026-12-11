@@ -3,12 +3,13 @@ import Section from '../layout/Section.astro';
 import ActionRow from '../ui/ActionRow.astro';
 import Heading from '../ui/Heading.astro';
 import type { Cta } from '../types';
+import Button from '../ui/Button.astro';
 
 interface Props {
   id?: string;
   title: string;
   body: string;
-  actions: Cta[];
+  actions: { label: string; href: string };
 }
 
 const { id, title, body, actions } = Astro.props;
@@ -18,6 +19,11 @@ const { id, title, body, actions } = Astro.props;
   <div class="mx-auto flex max-w-3xl xl:max-w-[80%] flex-col items-center gap-5">
     <Heading title={title} tone="dark" align="center" class="xl:w-[80%]" />
     <p class="max-w-xl parah-text leading-relaxed text-gray-100 xl:mt-7">{body}</p>
-    <ActionRow actions={actions} fallback={['primary', 'light']} class="justify-center mt-7" />
+    <Button
+      href={actions.href}
+      class="w-max px-6 py-3 rounded-panel bg-action text-white hover:underline"
+    >
+      {actions.label}
+    </Button>
   </div>
 </Section>

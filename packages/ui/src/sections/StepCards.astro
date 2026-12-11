@@ -57,16 +57,9 @@ const { id, eyebrow, title, note, steps } = Astro.props;
           >
             {step.body}
           </p>
-          <a
-            href={step.link.href}
-            class="group mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold text-action hover:underline"
-          >
+          <p class="group mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold bg-action w-max px-6 py-3 rounded-panel text-white hover:underline">
             {step.link.label}
-            <Icon
-              name="arrow-right"
-              class="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
-            />
-          </a>
+          </p>
         </li>
       ))
     }

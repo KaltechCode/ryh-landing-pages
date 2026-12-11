@@ -209,20 +209,20 @@ export function createHome(link: Linker) {
     {
       number: '01',
       title: 'Understand it',
-      body: 'Start with the Masterclass: one evening that explains the six drivers behind a stuck scale.',
-      link: { label: 'Get the Masterclass', href: routes.masterclass },
+      body: 'Meet your cohort, learn the weekly rhythm and note which of the six drivers most likely hold your weight in place. You will see why insulin and food shape hunger, then try a first experiment that week.',
+      link: { label: 'Week 0-4', href: routes.masterclass },
     },
     {
       number: '02',
       title: 'Talk it through',
-      body: 'Book a 30-minute Fit Consultation with Dr. Dieter to see which drivers are yours.',
-      link: { label: 'Book a Fit Consultation', href: routes.book },
+      body: 'You will see how meal timing, sleep and stress change blood sugar, hunger and energy, and name the habits that undo your progress. Then you will build meals that fit your life, your culture and your drivers, with small changes you can keep.',
+      link: { label: 'Week 4 - 8', href: routes.book },
     },
     {
       number: '03',
       title: 'Change it',
-      body: 'Join the 12-week Reset. Weekly live coaching, one experiment at a time, in a group of 12.',
-      link: { label: 'See the Reset', href: '#pricing' },
+      body: 'You bring the weekly experiments into a routine you can keep, and learn what to adjust when progress stalls. Then you turn what you have learned into a 90-day Roadmap, review it with Dr. Dieter and the group, and leave with clear next steps.',
+      link: { label: 'Week 9 - 12', href: '#pricing' },
       highlight: true,
       badge: 'The program',
     },
@@ -239,7 +239,7 @@ export function createHome(link: Linker) {
       body: 'Reclaim finds what is really holding your weight in place, from blood sugar to sleep and stress, then helps you change it with a doctor, a small group and lessons that fit real life.',
       actions: [
         {
-          label: 'Join Consultation',
+          label: 'Join Coaching',
           href: '#pricing',
           variant: 'primary',
           icon: 'arrow-right',
@@ -366,7 +366,7 @@ export function createHome(link: Linker) {
     curriculum: {
       id: 'curriculum',
       eyebrow: 'The curriculum',
-      title: 'Thirteen modules. One experiment a week.',
+      title: 'Twelve modules. One experiment a week.',
       body: 'Each week pairs a short lesson with one small experiment you run in your own life, then bring back to the group.',
       phases: [
         { name: 'Understand', weeks: 'Weeks 0–4', tone: 'navy', from: 0, to: 4 },
@@ -425,10 +425,7 @@ export function createHome(link: Linker) {
     closing: {
       title: 'You do not need another diet. You need to understand *why your weight is stuck.*',
       body: 'Start with what your body is telling you, then change it with a doctor and a small group.',
-      actions: [
-        { label: 'Join the 12-Week Reset', href: '#pricing', variant: 'primary' },
-        { label: 'Book a Fit Consultation', href: routes.book, variant: 'light' },
-      ] satisfies Cta[],
+      actions: { label: 'Join the 12-Week Reset', href: '#pricing' },
     },
   };
 }

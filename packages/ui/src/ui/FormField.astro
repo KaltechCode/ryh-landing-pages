@@ -51,7 +51,7 @@ const control = [
 ---
 
 <div data-field={name} class:list={['group flex flex-col', className]}>
-  <label for={id} class="mb-2.5 parah-text font-bold text-navy-900">{label}</label>
+  <label for={id} class="mb-2.5 desc-text font-bold text-navy-900">{label}</label>
   {
     Tag === 'textarea' ? (
       <textarea
@@ -76,7 +76,7 @@ const control = [
             {emptyLabel}
           </option>
           {options.map((option) => (
-            <option value={option.value} class="text-navy-900">
+            <option value={option.value} class="text-navy-900 desc-text">
               {option.label}
             </option>
           ))}
