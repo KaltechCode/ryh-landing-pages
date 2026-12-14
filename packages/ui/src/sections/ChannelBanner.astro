@@ -39,7 +39,11 @@ const { badge, title, body, facts, actions, note, video, videoTag } = Astro.prop
           ))
         }
       </dl>
-      <ActionRow actions={actions} fallback={['primary', 'light']} />
+      <ActionRow
+        actions={actions}
+        fallback={['primary', 'light']}
+        btnClass="hover:border-navy-900 hover:bg-white hover:text-action motion-reduce:transition-non"
+      />
       <p class="desc-text text-gray-100/80 mt-7">{note}</p>
     </div>
     <div class="relative min-h-56 md:min-h-full mt-10 md:mt-0">

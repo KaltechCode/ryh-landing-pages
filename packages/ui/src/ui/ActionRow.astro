@@ -5,11 +5,12 @@ import Button from './Button.astro';
 interface Props {
   actions: Cta[];
   class?: string;
+  btnClass?: string;
   /** Applies when a call to action has no variant of its own. */
   fallback?: [Cta['variant'], Cta['variant']];
 }
 
-const { actions, class: className, fallback = ['primary', 'secondary'] } = Astro.props;
+const { actions, class: className, btnClass, fallback = ['primary', 'secondary'] } = Astro.props;
 ---
 
 <div class:list={['flex gap-3 w-full 400:flex-row', className]}>
@@ -19,6 +20,7 @@ const { actions, class: className, fallback = ['primary', 'secondary'] } = Astro
         href={action.href}
         variant={action.variant ?? fallback[index] ?? 'secondary'}
         icon={action.icon}
+        class={btnClass}
       >
         {action.label}
       </Button>

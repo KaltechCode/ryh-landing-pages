@@ -27,7 +27,12 @@ const { badge, title, body, cta, latestLabel, playlistTitle, videos } = Astro.pr
     </div>
     <div class="flex min-w-0 flex-col items-start gap-6 lg:px-5">
       <p class="parah-text leading-relaxed text-gray-100">{body}</p>
-      <Button href={cta.href} icon="arrow-right" class="ml-auto">{cta.label}</Button>
+      <Button
+        href={cta.href}
+        icon="arrow-right"
+        class="ml-auto bg-action-red hover:border-navy-900 hover:bg-white hover:text-action motion-reduce:transition-non"
+        >{cta.label}</Button
+      >
     </div>
   </div>
 
@@ -42,7 +47,7 @@ const { badge, title, body, cta, latestLabel, playlistTitle, videos } = Astro.pr
                 accentLine={video.thumb.accentLine}
                 textClass="box-title mobile-landscape:section-title md:section-title 2xl:hero-text"
               />
-              <span class="absolute top-3 left-3 rounded-full bg-action px-3 py-1 text-xs font-medium text-white">
+              <span class="absolute top-3 left-3 rounded-full bg-action-red px-3 py-1 text-xs font-medium text-white">
                 {index === 0 ? latestLabel : video.topic}
               </span>
               {video.url && (

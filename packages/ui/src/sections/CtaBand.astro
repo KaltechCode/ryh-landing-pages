@@ -19,7 +19,8 @@ const { id, title, body, actions } = Astro.props;
     <p class="max-w-xl parah-text leading-relaxed text-gray-100 xl:mt-7">{body}</p>
     <Button
       href={actions.href}
-      class="w-max px-6 py-3 rounded-panel bg-action text-white hover:underline"
+      class="w-max px-6 py-3 rounded-panel bg-action-red text-white"
+      effect="red"
     >
       {actions.label}
     </Button>

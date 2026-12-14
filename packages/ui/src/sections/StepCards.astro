@@ -36,13 +36,18 @@ const { id, eyebrow, title, note, steps } = Astro.props;
             <span
               class:list={[
                 'section-title font-extrabold',
-                step.highlight ? 'text-action' : 'text-navy-900/15',
+                step.highlight ? 'text-action-red' : 'text-navy-900/15',
               ]}
             >
               {step.number}
             </span>
             {step.badge && (
-              <span class="rounded-full bg-action px-3 pt-1 pb-2 font-sdy! h-max section-eyebrow font-bold text-white">
+              <span
+                class:list={[
+                  'rounded-full bg-action px-3 pt-1 pb-2 font-sdy! h-max section-eyebrow font-bold text-white',
+                  step.highlight ? 'bg-action-red' : 'bg-action',
+                ]}
+              >
                 {step.badge}
               </span>
             )}
@@ -56,7 +61,12 @@ const { id, eyebrow, title, note, steps } = Astro.props;
           >
             {step.body}
           </p>
-          <p class="group mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold bg-action w-max px-6 py-3 rounded-panel text-white hover:underline">
+          <p
+            class:list={[
+              'group mt-auto inline-flex items-center gap-1.5 pt-2 link-text font-bold bg-action w-max px-6 py-3 rounded-panel text-white transition-all duration-500  hover:border-black hover:bg-white hover:text-action',
+              step.highlight ? 'bg-action-red' : 'bg-action',
+            ]}
+          >
             {step.link.label}
           </p>
         </li>

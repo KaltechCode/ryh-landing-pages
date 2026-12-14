@@ -13,124 +13,256 @@ interface Props {
   caption: { left: string; right: string };
   quote: { text: string; body: string };
   entries: HistoryEntry[];
-  /** Which year is open first. Defaults to the last one. */
   openIndex?: number;
 }
 
 const { id, eyebrow, title, note, image, caption, quote, entries, openIndex } = Astro.props;
 const firstOpen = openIndex ?? 0;
 
-/** In this section an accent is italic in the action color, in the same sans as the headline. */
 const accent = (text: string) => parseRich(text);
 ---
 
 <Section
   tone="white"
   id={id}
-  containerClass="grid gap-x-10 gap-y-16 lg:gap-y-8 lg:grid-cols-2 lg:gap-x-[4.6%]"
+  spacing="none"
+  style={`--steps:${entries.length}`}
+  class="py-14 mobile-landscape:py-16 md:py-20 lg:h-[calc(100svh-var(--header-h,5rem)+var(--steps)*50svh)] lg:py-0"
+  containerClass="grid gap-x-10 gap-y-16 lg:sticky lg:top-[var(--header-h,5rem)] lg:h-[calc(100svh-var(--header-h,5rem))] gap-y-10 lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-y-0 lg:gap-x-[4.6%] lg:py-6 xl:py-8 xl:gap-16"
 >
-  <div class="flex flex-col gap-3 lg:mb-6">
-    <Eyebrow>{eyebrow}</Eyebrow>
-    <h2
-      class="font-pry text-[clamp(2rem,1.2rem+2.6vw,3.75rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-navy-900"
-    >
-      {
-        accent(title).map((part) =>
-          part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
-        )
-      }
-    </h2>
-  </div>
-  <p class="parah-text leading-[1.6] font-light text-muted lg:mb-6 lg:self-center lg:pl-[26%]">
-    {note}
-  </p>
-
-  <figure class="lg:col-start-1 lg:row-start-2">
-    <div class="group overflow-hidden rounded-card">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-        class="aspect-3/2 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
-      />
+  <div class="lg:flex lg:min-h-0 lg:flex-col lg:gap-6">
+    <div class="flex flex-col gap-3 lg:justify-center">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2
+        class="font-pry text-[clamp(2rem,1.2rem+2.6vw,3.75rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-navy-900"
+      >
+        {
+          accent(title).map((part) =>
+            part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
+          )
+        }
+      </h2>
     </div>
-    <figcaption
-      class="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 font-pry text-xs font-light text-faint"
+    <blockquote
+      class="lift flex flex-col gap-4 rounded-card bg-canvas p-6 md:p-8 xl:p-10 lg:col-start-1 lg:row-start-3 mt-10 lg:mt-0 lg:hidden"
     >
-      <span>{caption.left}</span>
-      <span>{caption.right}</span>
-    </figcaption>
-  </figure>
+      <span
+        aria-hidden="true"
+        class="block h-8 font-pry text-7xl leading-[0.9] font-extrabold text-action">&ldquo;</span
+      >
+      <p class="box-title leading-[1.3] font-semibold text-navy-900">
+        {
+          accent(quote.text).map((part) =>
+            part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
+          )
+        }
+      </p>
+      <p class="parah-text leading-[1.65] font-light text-muted">
+        {quote.body}
+      </p>
+    </blockquote>
 
-  <blockquote
-    class="lift flex flex-col gap-4 rounded-card bg-canvas p-6 md:p-8 xl:p-10 lg:col-start-1 lg:row-start-3"
-  >
-    <span
-      aria-hidden="true"
-      class="block h-8 font-pry text-7xl leading-[0.9] font-extrabold text-action">&ldquo;</span
+    <figure class="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col mt-10 lg:mt-7">
+      <div class="group overflow-hidden rounded-card lg:min-h-0 lg:flex-1">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          class="aspect-3/2 w-full object-cover lg:aspect-auto lg:h-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+        />
+      </div>
+      <figcaption
+        class="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 font-pry text-xs font-light text-faint"
+      >
+        <span>{caption.left}</span>
+        <span>{caption.right}</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="lg:flex lg:min-h-0 lg:flex-col lg:gap-4">
+    <blockquote
+      class="lift hidden flex-col gap-4 rounded-card bg-canvas p-6 md:p-8 lg:shrink-0 lg:flex lg:p-6 [@media(min-height:900px)]:lg:p-10"
     >
-    <p class="box-title leading-[1.3] font-semibold text-navy-900">
+      <span
+        aria-hidden="true"
+        class="block h-8 font-pry text-7xl leading-[0.9] font-extrabold text-action">&ldquo;</span
+      >
+      <p class="box-title leading-[1.3] font-semibold text-navy-900">
+        {
+          accent(quote.text).map((part) =>
+            part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
+          )
+        }
+      </p>
+      <p class="parah-text leading-[1.65] font-light text-muted">
+        {quote.body}
+      </p>
+    </blockquote>
+    <ol
+      data-hover-accordion
+      class="relative flex flex-col gap-10 before:absolute before:top-2 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-line lg:hidden"
+    >
       {
-        accent(quote.text).map((part) =>
-          part.kind === 'plain' ? part.text : <em class="text-action italic">{part.text}</em>,
-        )
+        entries.map((entry, index) => (
+          <li>
+            <details
+              name="history"
+              open={index === firstOpen}
+              class="accordion-item group relative"
+            >
+              <summary class="relative flex cursor-pointer flex-col gap-2 py-2 pl-8 xl:pl-10">
+                <span
+                  aria-hidden="true"
+                  class="absolute top-2.5 left-0 flex size-4 items-center justify-center rounded-full border-2 border-line bg-white transition-colors duration-300 group-open:border-action group-open:bg-action"
+                >
+                  <span class="size-1.5 rounded-full bg-faint transition-colors duration-300 group-open:bg-white" />
+                </span>
+                <span class="font-pry parah-text leading-none font-bold tracking-[0.12em] text-faint uppercase transition-colors duration-300 group-open:text-action">
+                  {entry.period}
+                </span>
+                <span class="parah-text leading-[1.25] font-bold tracking-[-0.01em] text-navy-900">
+                  {entry.title}
+                </span>
+              </summary>
+              <div class="flex flex-col gap-3 pt-1 pb-3 pl-8 xl:pl-10">
+                <p class="parah-text leading-[1.65] font-light text-muted xl:w-[80%] 400:w-[80%]">
+                  {entry.body}
+                </p>
+                {entry.tags && entry.tags.length > 0 && (
+                  <ul class="flex flex-wrap gap-2 mt-3">
+                    {entry.tags.map((tag) => (
+                      <li class="inline-flex rounded-panel px-4 py-2 font-pry link-text font-bold text-white bg-action">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </details>
+          </li>
+        ))
       }
-    </p>
-    <p class="parah-text leading-[1.65] font-light text-muted">
-      {quote.body}
-    </p>
-  </blockquote>
-
-  <ol
-    data-hover-accordion
-    class="relative flex flex-col gap-10 before:absolute before:top-2 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-line lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:justify-between lg:gap-0"
-  >
-    {
-      entries.map((entry, index) => (
-        <li>
-          <details name="history" open={index === firstOpen} class="accordion-item group relative">
-            <summary class="relative flex cursor-pointer flex-col gap-2 py-2 pl-8 xl:pl-10">
-              <span
-                aria-hidden="true"
-                class="absolute top-2.5 left-0 flex size-4 items-center justify-center rounded-full border-2 border-line bg-white transition-colors duration-300 group-open:border-action group-open:bg-action"
+    </ol>
+    <div
+      data-scroll-stack
+      class="hidden lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center"
+    >
+      <div data-scroll-stack-pin>
+        <div aria-hidden="true" class="mb-3 flex items-center">
+          {
+            entries.map((_, index) => (
+              <>
+                <span
+                  data-stack-dot
+                  data-active={index === 0 ? 'true' : 'false'}
+                  class="size-3 shrink-0 rounded-full border-2 border-line bg-white transition-colors duration-500 data-[active=true]:border-action data-[active=true]:bg-action"
+                />
+                {index < entries.length - 1 && (
+                  <span
+                    data-stack-link
+                    data-active="false"
+                    class="h-0.5 flex-1 bg-line transition-colors duration-500 data-[active=true]:bg-action"
+                  />
+                )}
+              </>
+            ))
+          }
+        </div>
+        <ol class="grid">
+          {
+            entries.map((entry, index) => (
+              <li
+                data-stack-item
+                data-active={index === 0 ? 'true' : 'false'}
+                inert={index !== 0}
+                class="col-start-1 row-start-1 translate-y-4 opacity-0 transition-[opacity,translate] duration-300 ease-out data-[active=true]:translate-y-0 data-[active=true]:opacity-100 data-[active=true]:delay-300 data-[active=true]:duration-500 motion-reduce:transition-none"
               >
-                <span class="size-1.5 rounded-full bg-faint transition-colors duration-300 group-open:bg-white" />
-              </span>
-              <span class="font-pry parah-text leading-none font-bold tracking-[0.12em] text-faint uppercase transition-colors duration-300 group-open:text-action">
-                {entry.period}
-              </span>
-              <span class="parah-text leading-[1.25] font-bold tracking-[-0.01em] text-navy-900">
-                {entry.title}
-              </span>
-              <p class="parah-text leading-[1.65] font-light text-muted xl:w-[80%] hidden lg:block  mt-3 ">
-                {entry.body}
-              </p>
-            </summary>
-            <div class="flex flex-col gap-3 pt-1 pb-3 pl-8 xl:pl-10">
-              <p class="parah-text leading-[1.65] font-light text-muted xl:w-[80%] 400:w-[80%] lg:hidden">
-                {entry.body}
-              </p>
-              {entry.tags && entry.tags.length > 0 && (
-                <ul class="flex flex-wrap gap-2 mt-3">
-                  {entry.tags.map((tag) => (
-                    <li class="inline-flex rounded-panel px-4 py-2 font-pry link-text font-bold text-white bg-action">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </details>
-        </li>
-      ))
-    }
-  </ol>
+                <div class="flex flex-col gap-2">
+                  <span class="font-pry parah-text leading-none font-bold tracking-[0.12em] text-action uppercase">
+                    {entry.period}
+                  </span>
+                  <span class="parah-text leading-[1.25] font-bold tracking-[-0.01em] text-navy-900">
+                    {entry.title}
+                  </span>
+                  <p class="parah-text mt-3 leading-[1.65] font-light text-muted xl:w-[80%]">
+                    {entry.body}
+                  </p>
+                  {entry.tags && entry.tags.length > 0 && (
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                      {entry.tags.map((tag) => (
+                        <li class="inline-flex rounded-panel bg-action px-4 py-2 font-pry link-text font-bold text-white">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
 </Section>
 
 <script>
   import { initHoverAccordion } from '../lib/hover-accordion';
-
   document.querySelectorAll<HTMLElement>('[data-hover-accordion]').forEach(initHoverAccordion);
+  const desktop = window.matchMedia('(min-width: 64rem)');
+
+  document.querySelectorAll<HTMLElement>('[data-scroll-stack]').forEach((track) => {
+    const pin = track.querySelector<HTMLElement>('[data-scroll-stack-pin]');
+    const items = [...track.querySelectorAll<HTMLElement>('[data-stack-item]')];
+    const dots = [...track.querySelectorAll<HTMLElement>('[data-stack-dot]')];
+    const links = [...track.querySelectorAll<HTMLElement>('[data-stack-link]')];
+    if (!pin || items.length === 0) return;
+
+    let current = 0;
+    let frame = 0;
+
+    const show = (next: number): void => {
+      if (next === current) return;
+      current = next;
+      items.forEach((item, i) => {
+        const active = i === next;
+        item.dataset.active = String(active);
+        item.inert = !active;
+      });
+      // Every dot up to the current entry is on; a line is on once the next dot is reached.
+      dots.forEach((dot, i) => {
+        dot.dataset.active = String(i <= next);
+      });
+      links.forEach((link, i) => {
+        link.dataset.active = String(i < next);
+      });
+    };
+
+    const section = track.closest('section');
+
+    const update = (): void => {
+      frame = 0;
+      if (!desktop.matches || !section) return;
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      const headerHeight = header?.offsetHeight ?? 0;
+      section.style.setProperty('--header-h', `${headerHeight}px`);
+      const range = section.offsetHeight - (window.innerHeight - headerHeight);
+      if (range <= 0) return;
+      const scrolled = headerHeight - section.getBoundingClientRect().top;
+      const progress = Math.min(1, Math.max(0, scrolled / range));
+      show(Math.min(items.length - 1, Math.floor(progress * items.length)));
+    };
+
+    const queue = (): void => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    desktop.addEventListener('change', queue);
+    update();
+  });
 </script>

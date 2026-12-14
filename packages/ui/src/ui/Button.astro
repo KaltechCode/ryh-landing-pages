@@ -6,10 +6,11 @@ interface Props {
   href: string;
   variant?: ButtonVariant;
   icon?: IconName;
+  effect?: string;
   class?: string;
 }
 
-const { href, variant = 'primary', icon, class: className } = Astro.props;
+const { href, variant = 'primary', icon, class: className, effect } = Astro.props;
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'btn-primary',
@@ -19,7 +20,15 @@ const variants: Record<ButtonVariant, string> = {
 };
 ---
 
-<a href={href} class:list={['btn group link-text!', variants[variant], className]}>
+<a
+  href={href}
+  class:list={[
+    'btn group link-text!',
+    variants[variant],
+    className,
+    // effect === 'red' ? 'hover:bg-action' : 'bg-action-red',
+  ]}
+>
   <slot />
   {
     icon && (
@@ -27,7 +36,7 @@ const variants: Record<ButtonVariant, string> = {
         name={icon}
         class:list={
           icon === 'arrow-right' && [
-            'transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none',
+            'transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none no-underline hover:no-underline!',
           ]
         }
       />

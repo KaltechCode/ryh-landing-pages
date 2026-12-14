@@ -32,6 +32,7 @@
   --color-muted: #5c5870;
   --color-faint: #7a768c;
   --color-action: #a23909;
+  --color-action-red: #ff5c28;
   --color-action-hover: #e84b1a;
   --color-action-active: #d04114;
   --color-peach: #fff2ef;
@@ -167,10 +168,6 @@
     color: #ffffff;
   }
 
-  .btn-primary:hover {
-    background: var(--color-action-hover);
-  }
-
   .btn-primary:active {
     background: var(--color-action-active);
   }
@@ -181,26 +178,14 @@
     box-shadow: inset 0 0 0 1px rgb(35 31 64 / 0.14);
   }
 
-  .btn-secondary:hover {
-    background: #f7f6fb;
-  }
-
   .btn-light {
     background: #ffffff;
     color: var(--color-navy-900);
   }
 
-  .btn-light:hover {
-    background: #ece9f5;
-  }
-
   .btn-dark {
     background: var(--color-navy-900);
     color: #ffffff;
-  }
-
-  .btn-dark:hover {
-    background: var(--color-navy-800);
   }
 
   /* The generated video thumbnail scales its type with its own width. */

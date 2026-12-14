@@ -59,21 +59,19 @@ const { id, eyebrow, title, body, portrait, tag, caption, timeline } = Astro.pro
               <span aria-hidden="true" class="absolute top-0.5 left-0 size-3">
                 <span
                   class:list={[
-                    'absolute left-1 size-full rounded-full',
-                    point.accent ? 'bg-action/25' : 'bg-navy-900/20',
+                    'absolute left-1 size-full rounded-full bg-navy-900 transition-colors duration-200 group-hover/point:bg-action',
+                    // point.accent ? 'bg-action/25' : 'bg-navy-900/20',
                   ]}
                 />
-                <span
+                {/* <span
                   class:list={[
-                    'absolute inset-0 rounded-full',
-                    point.accent ? 'bg-action' : 'bg-navy-900',
+                    'absolute inset-0 rounded-full bg-navy-900 group-hover/point:text-action transition-colors duration-300',
                   ]}
-                />
+                /> */}
               </span>
               <p
                 class:list={[
-                  'font-pry leading-[1.35] font-extrabold tracking-wider',
-                  point.accent ? 'text-action' : 'text-navy-900',
+                  'font-pry leading-[1.35] font-extrabold tracking-wider text-navy-900 transition-colors duration-200 group-hover/point:text-action',
                 ]}
               >
                 {point.year}

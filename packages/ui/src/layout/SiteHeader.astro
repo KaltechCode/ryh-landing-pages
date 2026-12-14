@@ -74,7 +74,11 @@ const navUnderline =
     </nav>
 
     <div class="hidden items-center gap-4 lg:flex">
-      <Button href={cta.href} class="min-h-10 px-4 py-2 text-sm">{cta.label}</Button>
+      <Button
+        href={cta.href}
+        class="min-h-10 px-4 py-2 text-sm bg-action-red text-white transition-all duration-500 hover:mt-0 hover:border-navy-900 hover:bg-white hover:text-action motion-reduce:transition-none"
+        >{cta.label}</Button
+      >
     </div>
 
     <button
