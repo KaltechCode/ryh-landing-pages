@@ -31,13 +31,14 @@ const isNavActive = (href: string) => {
   return currentPath === target || currentPath.startsWith(`${target}/`);
 };
 
+const isActiveTrue = isNavActive(nav[1]?.href ?? '');
+
 const shell = dark
   ? 'band-dark bg-navy-900/95 text-white border-white/10'
   : 'bg-canvas/95 text-navy-900 border-line';
 const linkTone = dark ? 'text-gray-100 hover:text-white' : 'text-navy-800 hover:text-action';
-/** Action underline draws in left-to-right on hover; full width when current page. */
 const navUnderline =
-  'bg-[linear-gradient(var(--color-white),var(--color-white))] bg-[length:0%_2px] text-white!  bg-bottom-left bg-no-repeat pb-2 text-lg! transition-[background-size,color] duration-300 ease-out hover:bg-[length:100%_2px] aria-[current=page]:bg-[length:100%_2px] motion-reduce:transition-none';
+  'border-b! border-b-2 bg-white/5 text-white border-action border-panel rounded-none';
 ---
 
 <header class:list={['sticky top-0 z-40 border-b backdrop-blur', shell]} data-site-header>
@@ -52,7 +53,7 @@ const navUnderline =
       <Logo variant={dark ? 'light' : 'dark'} />
     </a>
 
-    <nav aria-label="Primary" class="hidden lg:block">
+    <!-- <nav aria-label="Primary" class="hidden lg:block">
       <ul class="flex items-center gap-6 link-text ipad-landscape:gap-12 xl:gap-12">
         {
           nav.map((item) => {
@@ -71,9 +72,16 @@ const navUnderline =
           })
         }
       </ul>
-    </nav>
+    </nav> -->
 
     <div class="hidden items-center gap-4 lg:flex">
+      <Button
+        href={nav[1]?.href ?? ''}
+        class:list={[
+          'bg-transparent hover:bg-white hover:text-action link-text transition-all duration-500 motion-reduce:transition-none',
+          isActiveTrue ? navUnderline : '',
+        ]}>{nav[1]?.label}</Button
+      >
       <Button
         href={cta.href}
         class="min-h-10 px-4 py-2 text-sm bg-action-red text-white transition-all duration-500 hover:mt-0 hover:border-navy-900 hover:bg-white hover:text-action motion-reduce:transition-none"
@@ -111,23 +119,19 @@ const navUnderline =
   >
     <nav
       aria-label="Mobile"
-      class="mx-auto mt-3 flex w-[95%] flex-col gap-3 mobile-landscape:gap-2 mobile-landscape:pb-20"
+      class="mx-auto mt-3 flex w-[95%] flex-col justify-center items-center gap-3 mobile-landscape:gap-2 mobile-landscape:pb-20 h-full"
     >
-      {
-        [...nav].map((item, index) => (
-          <a
-            href={item.href}
-            style={`--i:${index}`}
-            class:list={[
-              'menu-item rounded-control px-3 py-3 mobile-landscape:py-2 link-text text-muted font-semibold',
-              linkTone,
-            ]}
-            data-menu-link
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      <a
+        href={nav[1]?.href}
+        class:list={[
+          'menu-item rounded-control px-3 py-3 mobile-landscape:py-2 link-text text-muted font-semibold',
+          linkTone,
+        ]}
+        data-menu-link
+      >
+        {nav[1]?.label}
+      </a>
+
       <div class="menu-item mt-5" style={`--i:${nav.length + 1}`}>
         <Button href={cta.href} class="w-max">{cta.label}</Button>
       </div>

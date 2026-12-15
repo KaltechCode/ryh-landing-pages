@@ -49,7 +49,7 @@ const detailClass =
 ---
 
 <Section tone="canvas" id={id}>
-  <div class="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-[7%]">
+  <div class="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-[4%]">
     <div class="flex flex-col items-start gap-5 bg-white p-5 rounded-panel xl:p-12">
       <div class="mobile-landscape:w-[83%] md:w-[70%]">
         <Heading eyebrow={eyebrow} title={title} />
@@ -74,7 +74,7 @@ const detailClass =
       </div>
     </div>
 
-    <div data-steps>
+    <div data-steps class="xl:h-full bg-white/70 xl:p-10 rounded-panel">
       <div
         role="tablist"
         aria-label="Program steps"
@@ -111,7 +111,7 @@ const detailClass =
         }
       </div>
 
-      <div class="grid rounded-card bg-white/60 shadow-card mt-5 p-5">
+      <div class="grid rounded-card bg-white/60 shadow-card mt-5 p-5 xl:mt-10">
         <div class="col-start-1 row-start-1 p-2 md:p-3">
           {
             steps.map((step) => (

@@ -21,15 +21,15 @@ const heights = ['md:min-h-28', 'md:min-h-36', 'md:min-h-44', 'md:min-h-60', 'md
 <Section tone="navy" id={id}>
   <Heading eyebrow={eyebrow} title={title} tone="dark" align="center" />
   <ol
-    class="mx-auto mt-10 grid w-full grid-cols-2 gap-7 md:mt-14 md:flex md:max-w-none md:items-end md:gap-4 md:*:flex-1"
+    class="mx-auto mt-10 xl:mt-20 grid w-full grid-cols-2 lg:grid-cols-4 xl:gap-10 4k:gap-16 grid-rows-2 lg:grid-rows-1 gap-7 md:mt-14 md:max-w-none md:gap-4"
   >
     {
       steps.map((step, index) => (
         <li
           class:list={[
-            'lift flex flex-col justify-end gap-1 rounded-panel p-4 400:p-7 md:p-5',
+            'lift flex flex-col col-span-1 row-span-1 justify-center  gap-1 rounded-panel p-4 400:p-7 md:p-5',
             step.featured
-              ? 'order-first col-span-2 bg-action text-white shadow-float hover:bg-action-hover md:order-none md:col-span-1'
+              ? 'order-last  bg-action text-white shadow-float hover:bg-action-hover col-span-1 row-span-1'
               : 'bg-navy-800 text-white hover:bg-navy-700',
             heights[index],
           ]}
@@ -51,7 +51,7 @@ const heights = ['md:min-h-28', 'md:min-h-36', 'md:min-h-44', 'md:min-h-60', 'md
   <ActionRow
     actions={actions}
     fallback={['primary', 'light']}
-    class="mt-10 400:mt-16 justify-center"
+    class="mt-10 400:mt-16 justify-center xl:mt-20"
     btnClass="hover:border-navy-900 hover:bg-white hover:text-action motion-reduce:transition-non"
   />
 </Section>
