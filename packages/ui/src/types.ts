@@ -93,6 +93,8 @@ export interface ContactDetail {
   label: string;
   value: string;
   href?: string;
+  desc?: string;
+  hrefLabel?: string;
 }
 
 export interface Stat {

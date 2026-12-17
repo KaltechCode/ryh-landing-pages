@@ -105,7 +105,6 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
           rows={4}
         />
 
-        <!-- A person never sees this field. A bot that fills it in is ignored. -->
         <div class="absolute -left-[9999px]" aria-hidden="true">
           <label>
             Leave this field empty
@@ -204,18 +203,22 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
   </div>
 
   <div class="flex flex-col gap-6 lg:col-start-1 lg:row-start-2 lg:gap-16 lg:mt-16">
-    <ul class="flex flex-col gap-7">
+    <ul
+      class="grid gap-7 grid-cols-1 big-mobile:grid-cols-2 lg:gap-8 xl:gap-10 lg:grid-cols-2 md:grid-cols-2"
+    >
       {
         details.map((detail) => (
-          <li class="group/detail flex items-center gap-3.5">
-            <span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-[#dcdaf0] text-navy-900 transition-colors duration-200 group-hover/detail:bg-action-hover group-hover/detail:text-white motion-reduce:transition-none">
-              <Icon
-                name={detail.icon}
-                class="size-[1.125rem] transition-transform duration-200 group-hover/detail:scale-110 motion-reduce:transition-none"
-              />
-            </span>
-            <div class="flex min-w-0 flex-col">
+          <li class="group/detail flex flex-col bg-white border border-navy-900/20 gap-3.5 py-8 px-4  lg:px-8 lg:py:-16 rounded-panel">
+            <div class="flex items-center gap-5">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-action-hover/5 text-white transition-colors duration-200 group-hover/detail:bg-action-hover group-hover/detail:text-white motion-reduce:transition-none">
+                <Icon
+                  name={detail.icon}
+                  class="size-[1.125rem] transition-transform duration-200 group-hover/detail:scale-110 group-hover/detail:text-white motion-reduce:transition-none text-action-red"
+                />
+              </span>
               <span class="parah-text leading-tight text-faint">{detail.label}</span>
+            </div>
+            <div class="flex min-w-0 flex-col">
               {detail.href ? (
                 <a
                   href={detail.href}
@@ -225,6 +228,25 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                 </a>
               ) : (
                 <span class="desc-text leading-snug font-bold text-navy-900">{detail.value}</span>
+              )}
+            </div>
+
+            <p>{detail?.desc}</p>
+
+            <div class="flex items-center gap-2.5">
+              {detail.href && (
+                <span class="hover:decoration-current underline decoration-transparent underline-offset-4 transition-colors duration-200">
+                  <a
+                    href={detail.href}
+                    class="desc-text leading-snug font-bold break-words text-action transition-colors duration-200 hover:text-action-red"
+                  >
+                    {detail.hrefLabel}
+                  </a>
+                  <Icon
+                    name="arrow-right"
+                    class="size-[1.125rem]!   transition-transform duration-200 text-action group-hover/detail:scale-110 motion-reduce:transition-none"
+                  />
+                </span>
               )}
             </div>
           </li>

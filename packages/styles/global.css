@@ -9,7 +9,7 @@
 @source '../ui/src';
 
 /* Extra screens beyond Tailwind's defaults. Write mobile styles first, then add up. */
-@custom-variant big-mobile (@media (min-width: 64rem) and (max-width: 47.938rem));
+@custom-variant big-mobile (@media (min-width: 37.5rem) and (max-width: 47.938rem));
 @custom-variant mobile-landscape (@media (min-width: 37.5rem) and (max-width: 62rem) and (orientation: landscape));
 @custom-variant ipad-landscape (@media (min-width: 64rem) and (max-width: 86rem) and (orientation: landscape));
 

@@ -17,10 +17,6 @@ import type {
   WheelNode,
 } from '@ryh/ui/types';
 
-/**
- * Everything the 12-week coaching page says. No markup here and no hardcoded origins.
- * `*like this*` is a serif accent and `{like this}` is a bold orange accent.
- */
 export function createShell(link: Linker): ShellContent {
   const routes = createRoutes(link);
 
