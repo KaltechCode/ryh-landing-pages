@@ -231,10 +231,9 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
               )}
             </div>
 
-            <p class="desc-text text-muted">{detail?.desc}</p>
-
-            <div class="flex items-center gap-2.5">
-              {detail.href && (
+            <p class="desc-text text-muted">{detail.desc}</p>
+            {detail.href ? (
+              <div class="flex items-center gap-2.5">
                 <span class="hover:decoration-current underline decoration-transparent underline-offset-4 transition-colors duration-200">
                   <a
                     href={detail.href}
@@ -247,8 +246,8 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                     class="size-[1.125rem]!   transition-transform duration-200 text-action group-hover/detail:scale-110 motion-reduce:transition-none"
                   />
                 </span>
-              )}
-            </div>
+              </div>
+            ) : null}
           </li>
         ))
       }
