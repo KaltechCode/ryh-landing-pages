@@ -231,7 +231,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
               )}
             </div>
 
-            <p>{detail?.desc}</p>
+            <p class="desc-text text-muted">{detail?.desc}</p>
 
             <div class="flex items-center gap-2.5">
               {detail.href && (
@@ -240,7 +240,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                     href={detail.href}
                     class="desc-text leading-snug font-bold break-words text-action transition-colors duration-200 hover:text-action-red"
                   >
-                    {detail.hrefLabel}
+                    {detail.hrefLabel && detail.hrefLabel}
                   </a>
                   <Icon
                     name="arrow-right"

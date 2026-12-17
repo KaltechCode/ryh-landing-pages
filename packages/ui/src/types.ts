@@ -93,7 +93,7 @@ export interface ContactDetail {
   label: string;
   value: string;
   href?: string;
-  desc?: string;
+  desc: string;
   hrefLabel?: string;
 }
 
