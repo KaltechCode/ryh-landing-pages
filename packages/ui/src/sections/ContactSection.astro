@@ -216,19 +216,12 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                   class="size-[1.125rem] transition-transform duration-200 group-hover/detail:scale-110 group-hover/detail:text-white motion-reduce:transition-none text-action-red"
                 />
               </span>
-              <span class="parah-text leading-tight text-faint">{detail.label}</span>
+              <span class="parah-text leading-tight text-faint ">{detail.label}</span>
             </div>
             <div class="flex min-w-0 flex-col">
-              {detail.href ? (
-                <a
-                  href={detail.href}
-                  class="desc-text leading-snug font-bold break-words text-navy-900 underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-action hover:decoration-current"
-                >
-                  {detail.value}
-                </a>
-              ) : (
-                <span class="desc-text leading-snug font-bold text-navy-900">{detail.value}</span>
-              )}
+              <span class="desc-text leading-snug font-bold text-navy-900 wrap-break-word">
+                {detail.value}
+              </span>
             </div>
 
             <p class="desc-text text-muted">{detail.desc}</p>
@@ -239,7 +232,7 @@ const { id, eyebrow, title, intro, details, image, form } = Astro.props;
                     href={detail.href}
                     class="desc-text leading-snug font-bold break-words text-action transition-colors duration-200 hover:text-action-red"
                   >
-                    {detail.hrefLabel && detail.hrefLabel}
+                    {detail.hrefLabel}
                   </a>
                   <Icon
                     name="arrow-right"
